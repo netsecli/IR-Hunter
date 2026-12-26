@@ -37,16 +37,16 @@ jobs:
         run: docker build --label git_commit=${{ github.sha }} --label org.irhunter.head=${{ github.sha }} -t irhunter:${{ steps.ver.outputs.version }}-base .
 
       - name: Build platform (PS7)
-        run: docker build --build-arg BASE_IMAGE=irhunter:${{ steps.ver.outputs.version }}-base --label git_commit=${{ github.sha }} --label org.irhunter.head=${{ github.sha }} --label org.opencontainers.image.source=https://github.com/netsecli/IR-Hunter --label org.opencontainers.image.licenses=Apache-2.0 --label org.opencontainers.image.version=${{ steps.ver.outputs.version }} -f Dockerfile.ps7 -t ghcr.io/netsecli/ir-hunter:${{ steps.ver.outputs.version }} .
+        run: docker build --build-arg BASE_IMAGE=irhunter:${{ steps.ver.outputs.version }}-base --label git_commit=${{ github.sha }} --label org.irhunter.head=${{ github.sha }} --label org.opencontainers.image.source=https://github.com/netsecli/IR-Hunter --label org.opencontainers.image.licenses=Apache-2.0 --label org.opencontainers.image.version=${{ steps.ver.outputs.version }} -f Dockerfile.ps7 -t ghcr.io/netsecli/irhunter:${{ steps.ver.outputs.version }} .
 
       - name: Build tools
-        run: docker build --label git_commit=${{ github.sha }} --label org.irhunter.head=${{ github.sha }} --label org.opencontainers.image.source=https://github.com/netsecli/IR-Hunter --label org.opencontainers.image.licenses=Apache-2.0 --label org.opencontainers.image.version=${{ steps.ver.outputs.version }} -f Dockerfile.tools -t ghcr.io/netsecli/ir-hunter-tools:${{ steps.ver.outputs.version }} .
+        run: docker build --label git_commit=${{ github.sha }} --label org.irhunter.head=${{ github.sha }} --label org.opencontainers.image.source=https://github.com/netsecli/IR-Hunter --label org.opencontainers.image.licenses=Apache-2.0 --label org.opencontainers.image.version=${{ steps.ver.outputs.version }} -f Dockerfile.tools -t ghcr.io/netsecli/irhunter-tools:${{ steps.ver.outputs.version }} .
 
       - name: Push images
         run: |
-          docker tag ghcr.io/netsecli/ir-hunter:${{ steps.ver.outputs.version }} ghcr.io/netsecli/ir-hunter:latest
-          docker tag ghcr.io/netsecli/ir-hunter-tools:${{ steps.ver.outputs.version }} ghcr.io/netsecli/ir-hunter-tools:latest
-          docker push ghcr.io/netsecli/ir-hunter:${{ steps.ver.outputs.version }}
-          docker push ghcr.io/netsecli/ir-hunter:latest
-          docker push ghcr.io/netsecli/ir-hunter-tools:${{ steps.ver.outputs.version }}
-          docker push ghcr.io/netsecli/ir-hunter-tools:latest
+          docker tag ghcr.io/netsecli/irhunter:${{ steps.ver.outputs.version }} ghcr.io/netsecli/irhunter:latest
+          docker tag ghcr.io/netsecli/irhunter-tools:${{ steps.ver.outputs.version }} ghcr.io/netsecli/irhunter-tools:latest
+          docker push ghcr.io/netsecli/irhunter:${{ steps.ver.outputs.version }}
+          docker push ghcr.io/netsecli/irhunter:latest
+          docker push ghcr.io/netsecli/irhunter-tools:${{ steps.ver.outputs.version }}
+          docker push ghcr.io/netsecli/irhunter-tools:latest
