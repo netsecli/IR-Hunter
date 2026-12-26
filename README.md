@@ -56,6 +56,16 @@
 
 ## 快速开始
 
+### 预构建镜像（GHCR，推荐）
+
+`ash
+docker pull ghcr.io/netsecli/irhunter:1.6.6
+docker pull ghcr.io/netsecli/irhunter-tools:1.6.6
+`
+
+latest 同步指向最新版本（v1.6.6）。镜像由 GitHub Actions（.github/workflows/publish-ghcr.yml）从本仓库源码构建并公开，可匿名拉取。
+
+离线镜像包也可从 [GitHub Release v1.6.6](https://github.com/netsecli/IR-Hunter/releases/tag/v1.6.6) 下载（irhunter-1.6.6-linux.tar.gz、irhunter-tools-1.6.6.tar.gz、SHA256SUMS），下载后 docker load -i <file>。
 ### 容器（正式运行形态）
 
 镜像入口：
