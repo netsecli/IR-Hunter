@@ -1,0 +1,14 @@
+{
+  "_comment": "处置目标 IOC。★ 按本次事件修改后使用；脚本本体不含这些字符串，改这里即可适配新事件。",
+  "ServiceName": "c3pool_miner",
+  "ServicePath": "C:\\Users\\Administrator\\c3pool\\nssm.exe",
+  "TaskName": "systemTesst",
+  "RunKeyPath": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+  "RunKeyName": "systems",
+  "PayloadDir": "C:\\Users\\Administrator\\c3pool",
+  "PayloadBat": "C:\\Users\\Administrator\\AppData\\systems.bat",
+  "MinerExe": "C:\\Users\\Administrator\\c3pool\\xmrig.exe",
+  "MinerProcName": "xmrig.exe",
+  "WrapperProcName": "nssm.exe",
+  "DriverFile": "C:\\Users\\Administrator\\c3pool\\WinRing0x64.sys"
+}

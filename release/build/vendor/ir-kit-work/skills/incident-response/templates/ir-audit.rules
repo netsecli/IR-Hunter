@@ -1,0 +1,72 @@
+## ir-audit.rules — 应急现场基线（Linux）
+## 目标：把「进程执行 + 持久化落地 + 审计自身」三类必查面变成可检索的 audit 记录
+## 适配：Ubuntu 22.04 (auditd 3.0.7) / 麒麟 V10 (audit 3.0.x) / CentOS 7.9 (audit 2.8.x)
+## 用法：见 ir-audit-apply.sh；本文件不覆盖发行版自带规则，只追加（-D 会清空，慎用）
+
+## ---------- 0. 全局 ----------
+## 缓冲与失败策略：8192 是常见默认；失败即记录（-f 1），避免"规则没生效还看不出来"
+-b 8192
+--backlog_wait_time 60000
+-f 1
+
+## ---------- 1. 执行面 ----------
+## 1.1 全量 execve —— 最完整，也最吵。忙机器上可注释掉，只留 1.2
+-a always,exit -F arch=b64 -S execve -k ir_exec
+
+## 1.2 临时目录执行 —— 关掉全量后也必须留（webshell/挖矿最常见落地点）
+-a always,exit -F arch=b64 -S execve -F dir=/tmp -k ir_exec_tmp
+-a always,exit -F arch=b64 -S execve -F dir=/var/tmp -k ir_exec_tmp
+-a always,exit -F arch=b64 -S execve -F dir=/dev/shm -k ir_exec_tmp
+
+## 1.3 解释器直起（无文件落地也可能跑，如 python -c / perl -e）—— 已在 1.1 覆盖时冗余
+-a always,exit -F arch=b64 -S execve -F exe=/usr/bin/python3 -k ir_exec_interp
+-a always,exit -F arch=b64 -S execve -F exe=/usr/bin/perl -k ir_exec_interp
+
+## ---------- 2. 持久化落地（写/属性变更）----------
+-w /etc/passwd -p wa -k ir_persist
+-w /etc/shadow -p wa -k ir_persist
+-w /etc/group -p wa -k ir_persist
+-w /etc/gshadow -p wa -k ir_persist
+-w /etc/sudoers -p wa -k ir_persist
+-w /etc/sudoers.d/ -p wa -k ir_persist
+-w /etc/crontab -p wa -k ir_persist
+-w /etc/cron.d/ -p wa -k ir_persist
+-w /etc/cron.hourly/ -p wa -k ir_persist
+-w /etc/cron.daily/ -p wa -k ir_persist
+-w /var/spool/cron/ -p wa -k ir_persist
+-w /etc/systemd/system/ -p wa -k ir_persist
+-w /usr/lib/systemd/system/ -p wa -k ir_persist
+-w /etc/init.d/ -p wa -k ir_persist
+-w /etc/rc.local -p wa -k ir_persist
+-w /etc/profile -p wa -k ir_persist
+-w /etc/profile.d/ -p wa -k ir_persist
+-w /etc/bash.bashrc -p wa -k ir_persist
+
+## 2.1 公钥后门（root 先覆盖；其他用户用 apply.sh --all-users 生成）
+-w /root/.ssh/authorized_keys -p wa -k ir_persist
+
+## 2.2 动态库劫持（ld.so.preload 是"一次写入、全局生效"的经典后门）
+-w /etc/ld.so.preload -p wa -k ir_persist
+-w /etc/ld.so.conf -p wa -k ir_persist
+-w /etc/ld.so.conf.d/ -p wa -k ir_persist
+-w /etc/ld.so.cache -p wa -k ir_persist
+
+## 2.3 SSH 配置（改 PermitRootLogin / AuthorizedKeysFile 也是持久化）
+-w /etc/ssh/sshd_config -p wa -k ir_persist
+
+## ---------- 3. 内核模块 ----------
+-a always,exit -F arch=b64 -S init_module -S finit_module -S delete_module -k ir_module
+-w /etc/modprobe.d/ -p wa -k ir_module
+-w /lib/modules/ -p wa -k ir_module
+
+## ---------- 4. 时间与主机身份篡改 ----------
+-a always,exit -F arch=b64 -S clock_settime -S settimeofday -k ir_time
+-a always,exit -F arch=b64 -S sethostname -S setdomainname -k ir_time
+
+## ---------- 5. 审计自身防篡改 ----------
+## ★ 不要 watch /var/log/audit/ —— auditd 写自己的日志会产生自反馈风暴（实测会灌满）
+-w /etc/audit/ -p wa -k ir_audit_tamper
+-w /etc/audit/rules.d/ -p wa -k ir_audit_tamper
+-w /sbin/auditctl -p x -k ir_audit_tamper
+-w /sbin/auditd -p x -k ir_audit_tamper
+-a always,exit -F arch=b64 -S add_key -S keyctl -k ir_keyring

@@ -1,0 +1,13 @@
+{
+  "_comment": "Web 后门事件 IOC。★ 按本次事件修改后使用；脚本本体不含这些字符串，换事件只改这里。",
+  "TaskNames": [
+    "Attack@Flag",
+    "GetShell&flag"
+  ],
+  "BackdoorUser": "hack6618$",
+  "WebshellPaths": [
+    "D:\\phpstudy_pro\\WWW\\zb_users\\theme\\aymFreeFive\\template\\404.php",
+    "D:\\phpstudy_pro\\WWW\\zb_users\\theme\\aymFreeFive\\template\\post-safe.php"
+  ],
+  "PayloadBat": "C:\\Users\\hack6618$\\Downloads\\system.bat"
+}

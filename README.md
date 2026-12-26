@@ -8,6 +8,28 @@
 
 > 仅用于已获得授权的资产。请遵守所在组织的安全合规要求与 [LICENSE](LICENSE)。
 
+## 平台 Web 页面
+
+暗 / 亮双主题、中 / 英双语，1600×1000 桌面视口如下（截图中的靶机地址、账号等做了展示脱敏）。
+
+![工作台](docs/screenshots/01-workbench-dark.png)
+
+**研判明细 · 案件简报**（暗 / 浅）：
+
+| 暗色 | 浅色 |
+|---|---|
+| ![案件简报](docs/screenshots/02-case-brief-dark.png) | ![案件简报浅色](docs/screenshots/06-case-brief-light.png) |
+
+**结论与覆盖**：结论三态（已证实 / 高度可疑 / 待验证）可点击并按状态筛选；覆盖账本按已读 / 部分读 / 已放弃分色。
+
+| 三态筛选 | 覆盖账本 |
+|---|---|
+| ![结论三态筛选](docs/screenshots/03-claims-confirmed.png) | ![覆盖账本](docs/screenshots/04-coverage-colors.png) |
+
+**高危执行审批**：页内弹窗填写申请事由，提交后需另一名成员批准。
+
+![申请高危执行审批](docs/screenshots/05-approval-modal.png)
+
 ## 核心能力
 
 - **8 阶段应急响应流程**：环境检查 → 工具试跑 → 方案确认 → 判定依据 → 现场取证 → 证据比对 → 攻击链路 → 交付检验。
@@ -45,7 +67,7 @@ python /app/app/ir_ui.py --host 0.0.0.0 --port 8765 \
 
 首次启动用环境变量 `IR_HUNTER_INIT_PASSWORD` 传入初始口令（不写文件、不进命令行）；之后通过登录页进入。绑非回环地址必须 `--auth on`；绑 `127.0.0.1` 可使用单机免登录模式。
 
-> 说明：`Dockerfile` 的构建上下文还需要**猎影工具链包** `release/build/vendor/ir-kit-work/`（不随本仓库分发）。把该目录放入构建上下文后，按 `Dockerfile` → `Dockerfile.ps7` → `Dockerfile.tools` 的顺序构建即可。
+> 本仓库已包含 `release/build/vendor/ir-kit-work/` 工具链，可直接作为 Docker 构建上下文；按 `Dockerfile` → `Dockerfile.ps7` → `Dockerfile.tools` 的顺序构建。
 
 常用环境变量：
 
@@ -74,8 +96,8 @@ python3 release/qa/test_captcha.py                           # 期望 pass=12 fa
 
 ## 许可
 
-授权条款见 [LICENSE](LICENSE) 与 [NOTICE.md](NOTICE.md)。本仓库为作者公开发布的**源可见（source-available）**快照；现有授权声明未变更为 MIT/Apache 等开源许可证。未经作者书面许可，不得整体或部分复制后重新发布、转售或包装为自有产品。引用请保留作者署名「安全孺子牛」与版本号。
+本项目采用 **Apache License 2.0** 授权，全文见 [LICENSE](LICENSE)；署名与第三方声明见 [NOTICE.md](NOTICE.md)。再分发或引用时请保留 `LICENSE`、`NOTICE.md`、作者署名「安全孺子牛」及版本号。
 
 ## 公开快照说明
 
-本仓库由内部 v1.6.6 源码树导出，只包含核心源码、容器构建文件、工具服务、采集补丁与 3 个静态自检脚本。**不包含**：`/cases` 与 `/data` 运行数据、凭据/密钥、内部 STATE 与验收记录、历史测试快照、内网环境说明、猎影工具链 vendor 包。
+本仓库由内部 v1.6.6 源码树导出，包含核心源码、容器构建文件、工具服务、采集补丁、`release/build/vendor/ir-kit-work/` 工具链与 3 个静态自检脚本。**不包含**：`/cases` 与 `/data` 运行数据、凭据/密钥、内部 STATE 与验收记录、历史测试快照、内网环境说明。

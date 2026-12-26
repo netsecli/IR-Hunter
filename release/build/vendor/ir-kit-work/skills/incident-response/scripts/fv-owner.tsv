@@ -1,0 +1,1713 @@
+# V 编号 -> 归属现场文档（有向接线判定的唯一依据）
+# 列：v <TAB> owner <TAB> src <TAB> note
+#   owner='-' 表示显式豁免（结论已被后续条目推翻，不单独接线）
+#   src: solo=单篇引用直接采纳 · rule=按主题选定 · fallback=多篇引用取首篇
+#        metaonly=仅被元层文档引用（须复核） · todo=待人工裁决
+1	linux-cookbook-errata.md	manual	fallback 错位，人工裁决
+2	linux-cookbook-errata.md	manual	fallback 错位，人工裁决
+3	linux-cookbook-errata.md	manual	fallback 错位，人工裁决
+4	linux-cookbook-errata.md	manual	fallback 错位，人工裁决
+5	linux-cookbook-errata.md	manual	fallback 错位，人工裁决
+6	linux-cookbook-errata.md	manual	fallback 错位，人工裁决
+7	linux-cookbook-errata.md	manual	fallback 错位，人工裁决
+8	linux-cookbook-errata.md	manual	fallback 错位，人工裁决
+9	linux-ir-checklist.md	rule	多篇引用，按主题选定
+10	linux-cookbook-errata.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+11	linux-ir-checklist.md	fit	v2.9.41 owner-fit：§十六.2「第 92 项 · V-11」为本命专节（原 errata 仅勘误里提及）
+12	linux-cookbook-errata.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+13	linux-ir-checklist.md	manual	mountinfo 三方比对写在清单第 94 项（该行判据列已引 V-13）
+14	linux-cookbook-errata.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+15	linux-ir-checklist.md	fit	v2.9.41 owner-fit：§十六.5「第 95 项 · V-15」为本命专节（原 errata 为勘误本体）
+16	linux-cookbook-errata.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+17	ir-kit-bootstrap.md	manual	busybox 静态链接双机可用写在 §〇之三 补件清单
+18	linux-ir-checklist.md	rule	多篇引用，按主题选定
+19	linux-ir-checklist.md	rule	多篇引用，按主题选定
+20	linux-ir-checklist.md	solo	
+21	offline-ir-playbook.md	manual	fallback 错位，人工裁决
+22	linux-ir-checklist.md	solo	
+23	linux-ir-checklist.md	rule	多篇引用，按主题选定
+24	linux-ir-checklist.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+25	offline-ir-playbook.md	manual	PYTHONPATH 路线写在离线手册 §五，原 fallback 指向 Linux 清单属误归
+26	offline-ir-playbook.md	manual	fallback 错位，人工裁决
+27	offline-ir-playbook.md	manual	fallback 错位，人工裁决
+28	offline-ir-playbook.md	manual	unshare -n 验证方法写在离线手册 §七
+29	offline-ir-playbook.md	manual	fallback 错位，人工裁决
+30	linux-ir-checklist.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+31	offline-ir-playbook.md	solo	
+32	offline-ir-playbook.md	solo	
+33	offline-ir-playbook.md	solo	
+34	ir-kit-bootstrap.md	manual	七个坑写在 §8bis（构建期/适配期坑），原 solo 指向离线作业手册属误归
+35	ir-kit-bootstrap.md	manual	七个坑写在 §8bis（构建期/适配期坑），原 solo 指向离线作业手册属误归
+36	ir-kit-bootstrap.md	manual	七个坑写在 §8bis（构建期/适配期坑），原 solo 指向离线作业手册属误归
+37	ir-kit-bootstrap.md	manual	七个坑写在 §8bis（构建期/适配期坑），原 solo 指向离线作业手册属误归
+38	ir-kit-bootstrap.md	manual	七个坑写在 §8bis（构建期/适配期坑），原 solo 指向离线作业手册属误归
+39	ir-kit-bootstrap.md	manual	七个坑写在 §8bis（构建期/适配期坑），原 solo 指向离线作业手册属误归
+40	ir-kit-bootstrap.md	manual	七个坑写在 §8bis（构建期/适配期坑），原 solo 指向离线作业手册属误归
+41	offline-ir-playbook.md	solo	
+47	offline-ir-playbook.md	solo	
+48	true-positive-recall-kernel7.md	solo	
+49	true-positive-recall-kernel7.md	solo	
+50	offline-ir-playbook.md	solo	
+51	offline-ir-playbook.md	solo	
+52	true-positive-recall-kernel7.md	solo	
+53	true-positive-recall-kernel7.md	solo	
+54	true-positive-recall-kernel7.md	solo	
+55	true-positive-recall-kernel7.md	solo	
+56	true-positive-recall-kernel7.md	solo	
+57	linux-ir-checklist.md	solo	
+58	linux-ir-checklist.md	solo	
+59	lkm-kernel-hide-mechanism.md	solo	
+60	database-forensics.md	solo	
+61	database-forensics.md	solo	
+62	database-forensics.md	solo	
+63	database-forensics.md	solo	
+64	phishing-email-forensics.md	solo	
+65	ddos-response.md	solo	
+66	ddos-response.md	solo	
+67	ddos-response.md	solo	
+68	cross-kernel-isf-and-memory-analysis.md	rule	多篇引用，按主题选定
+69	windows-eventlog-forensics.md	solo	
+70	true-positive-recall-kernel7.md	solo	
+71	web-security-forensics.md	solo	
+72	cross-kernel-isf-and-memory-analysis.md	solo	
+73	cross-kernel-isf-and-memory-analysis.md	rule	多篇引用，按主题选定
+74	virtualization-host-forensics.md	solo	
+75	offline-ir-playbook.md	manual	fallback 错位，人工裁决
+76	ir-kit-bootstrap.md	solo	
+77	ir-program-and-reporting.md	solo	
+78	ir-kit-bootstrap.md	solo	
+79	cross-kernel-isf-and-memory-analysis.md	solo	
+80	ad-forensics.md	solo	
+81	ad-forensics.md	solo	
+82	ad-forensics.md	solo	
+83	ad-forensics.md	solo	
+84	ad-forensics.md	solo	
+85	ad-forensics.md	solo	
+86	ir-program-and-reporting.md	solo	
+87	ad-forensics.md	solo	
+88	ad-forensics.md	solo	
+89	ad-forensics.md	solo	
+90	ad-forensics.md	solo	
+91	ad-forensics.md	solo	
+92	ad-forensics.md	solo	
+93	ad-forensics.md	solo	
+94	ad-forensics.md	solo	
+95	ad-forensics.md	solo	
+96	ad-forensics.md	solo	
+97	ad-forensics.md	solo	
+98	ad-forensics.md	solo	
+99	ad-forensics.md	solo	
+100	ad-forensics.md	solo	
+101	windows-eventlog-forensics.md	solo	
+102	ad-forensics.md	solo	
+103	ad-forensics.md	solo	
+104	windows-eventlog-forensics.md	rule	多篇引用，按主题选定
+105	web-security-forensics.md	solo	
+106	web-security-forensics.md	solo	
+107	web-security-forensics.md	solo	
+108	network-forensics.md	solo	
+109	network-forensics.md	solo	
+110	lkm-kernel-hide-mechanism.md	solo	
+111	ad-forensics.md	solo	
+112	web-security-forensics.md	solo	
+113	offline-ir-playbook.md	solo	
+114	ad-forensics.md	solo	
+115	true-positive-recall-kernel7.md	solo	
+116	release-drift-review-sop.md	rule	
+117	web-security-forensics.md	solo	
+118	ad-forensics.md	solo	
+119	ad-forensics.md	solo	
+120	ad-forensics.md	solo	
+121	ad-forensics.md	solo	
+122	ad-forensics.md	solo	
+123	ad-forensics.md	solo	
+124	k8s-controlplane-audit-and-attack-paths.md	solo	
+125	k8s-controlplane-audit-and-attack-paths.md	solo	
+126	k8s-controlplane-audit-and-attack-paths.md	solo	
+127	k8s-controlplane-audit-and-attack-paths.md	solo	
+128	k8s-controlplane-audit-and-attack-paths.md	solo	
+129	k8s-controlplane-audit-and-attack-paths.md	solo	
+130	k8s-controlplane-audit-and-attack-paths.md	solo	
+131	k8s-workload-and-container-runtime-forensics.md	rule	多篇引用，按主题选定
+132	k8s-workload-and-container-runtime-forensics.md	rule	多篇引用，按主题选定
+133	k8s-workload-and-container-runtime-forensics.md	rule	多篇引用，按主题选定
+134	k8s-controlplane-audit-and-attack-paths.md	solo	
+135	k8s-controlplane-audit-and-attack-paths.md	solo	
+136	k8s-controlplane-audit-and-attack-paths.md	solo	
+137	k8s-etcd-network-metadata-forensics.md	rule	多篇引用，按主题选定
+138	k8s-controlplane-audit-and-attack-paths.md	solo	
+139	k8s-workload-and-container-runtime-forensics.md	rule	多篇引用，按主题选定
+140	k8s-controlplane-audit-and-attack-paths.md	solo	
+141	k8s-controlplane-audit-and-attack-paths.md	solo	
+142	acceptance-criteria-selfcheck.md	manual	判据缺陷八种形态写在「判据接线：判据缺陷的八种形态」，原归 k8s 属误置
+143	k8s-controlplane-audit-and-attack-paths.md	solo	
+144	k8s-workload-and-container-runtime-forensics.md	solo	
+145	k8s-workload-and-container-runtime-forensics.md	solo	
+146	k8s-workload-and-container-runtime-forensics.md	solo	
+147	k8s-workload-and-container-runtime-forensics.md	solo	
+148	k8s-workload-and-container-runtime-forensics.md	solo	
+149	k8s-workload-and-container-runtime-forensics.md	solo	
+150	k8s-workload-and-container-runtime-forensics.md	solo	
+151	k8s-workload-and-container-runtime-forensics.md	solo	
+153	k8s-workload-and-container-runtime-forensics.md	solo	
+154	k8s-workload-and-container-runtime-forensics.md	solo	
+155	k8s-workload-and-container-runtime-forensics.md	solo	
+156	k8s-workload-and-container-runtime-forensics.md	solo	
+157	k8s-workload-and-container-runtime-forensics.md	solo	
+158	k8s-workload-and-container-runtime-forensics.md	solo	
+159	k8s-workload-and-container-runtime-forensics.md	solo	
+160	k8s-workload-and-container-runtime-forensics.md	solo	
+161	k8s-workload-and-container-runtime-forensics.md	solo	
+162	k8s-workload-and-container-runtime-forensics.md	solo	
+163	k8s-workload-and-container-runtime-forensics.md	solo	
+164	k8s-workload-and-container-runtime-forensics.md	solo	
+165	k8s-workload-and-container-runtime-forensics.md	solo	
+166	k8s-workload-and-container-runtime-forensics.md	solo	
+167	k8s-workload-and-container-runtime-forensics.md	solo	
+168	k8s-workload-and-container-runtime-forensics.md	solo	
+169	k8s-workload-and-container-runtime-forensics.md	solo	
+170	k8s-workload-and-container-runtime-forensics.md	solo	
+171	k8s-workload-and-container-runtime-forensics.md	solo	
+172	k8s-workload-and-container-runtime-forensics.md	manual	fallback 错位，人工裁决
+173	k8s-workload-and-container-runtime-forensics.md	manual	fallback 错位，人工裁决
+174	k8s-workload-and-container-runtime-forensics.md	manual	fallback 错位，人工裁决
+175	k8s-workload-and-container-runtime-forensics.md	manual	fallback 错位，人工裁决
+176	k8s-workload-and-container-runtime-forensics.md	manual	fallback 错位，人工裁决
+177	k8s-workload-and-container-runtime-forensics.md	manual	fallback 错位，人工裁决
+178	k8s-workload-and-container-runtime-forensics.md	manual	fallback 错位，人工裁决
+179	k8s-workload-and-container-runtime-forensics.md	manual	fallback 错位，人工裁决
+180	k8s-controlplane-audit-and-attack-paths.md	manual	verbosity 可调且生效属 §26.1/26.2
+181	ir-kit-bootstrap.md	solo	
+182	k8s-controlplane-audit-and-attack-paths.md	manual	kubeadm drop-in 真位置属 §26.1
+183	k8s-controlplane-audit-and-attack-paths.md	manual	klog 标记语义写在 §26.2（verbosity 节），原 solo 指向构建手册属误归
+184	remote-ops-and-transfer.md	manual	SUDO cp 属主问题属远程作业装置坑
+185	k8s-workload-and-container-runtime-forensics.md	manual	fallback 错位，人工裁决
+186	k8s-controlplane-audit-and-attack-paths.md	manual	短 cid 让 info 取不到属 §18.3 采集链坑
+187	ir-kit-bootstrap.md	solo	
+188	k8s-workload-and-container-runtime-forensics.md	manual	fallback 错位，人工裁决
+189	k8s-controlplane-audit-and-attack-paths.md	manual	fallback 错位，人工裁决
+190	k8s-controlplane-audit-and-attack-paths.md	manual	fallback 错位，人工裁决
+191	k8s-controlplane-audit-and-attack-paths.md	manual	fallback 错位，人工裁决
+192	k8s-controlplane-audit-and-attack-paths.md	manual	fallback 错位，人工裁决
+193	k8s-controlplane-audit-and-attack-paths.md	manual	fallback 错位，人工裁决
+194	k8s-controlplane-audit-and-attack-paths.md	manual	fallback 错位，人工裁决
+195	k8s-controlplane-audit-and-attack-paths.md	manual	fallback 错位，人工裁决
+196	k8s-controlplane-audit-and-attack-paths.md	manual	fallback 错位，人工裁决
+197	k8s-controlplane-audit-and-attack-paths.md	manual	fallback 错位，人工裁决
+198	k8s-controlplane-audit-and-attack-paths.md	rule	多篇引用，按主题选定
+199	k8s-controlplane-audit-and-attack-paths.md	manual	fallback 错位，人工裁决
+200	k8s-controlplane-audit-and-attack-paths.md	manual	fallback 错位，人工裁决
+201	k8s-controlplane-audit-and-attack-paths.md	manual	fallback 错位，人工裁决
+202	k8s-controlplane-audit-and-attack-paths.md	solo	
+203	k8s-controlplane-audit-and-attack-paths.md	solo	
+204	k8s-controlplane-audit-and-attack-paths.md	solo	
+205	k8s-controlplane-audit-and-attack-paths.md	solo	
+206	k8s-controlplane-audit-and-attack-paths.md	solo	
+207	k8s-controlplane-audit-and-attack-paths.md	solo	
+208	k8s-controlplane-audit-and-attack-paths.md	solo	
+209	k8s-controlplane-audit-and-attack-paths.md	solo	
+210	k8s-controlplane-audit-and-attack-paths.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+211	k8s-workload-and-container-runtime-forensics.md	solo	
+212	k8s-workload-and-container-runtime-forensics.md	solo	
+213	k8s-workload-and-container-runtime-forensics.md	solo	
+216	k8s-controlplane-audit-and-attack-paths.md	solo	
+217	k8s-controlplane-audit-and-attack-paths.md	solo	
+218	k8s-controlplane-audit-and-attack-paths.md	solo	
+219	k8s-controlplane-audit-and-attack-paths.md	solo	
+220	k8s-controlplane-audit-and-attack-paths.md	solo	
+221	k8s-controlplane-audit-and-attack-paths.md	solo	
+222	k8s-controlplane-audit-and-attack-paths.md	solo	
+223	k8s-controlplane-audit-and-attack-paths.md	solo	
+224	k8s-controlplane-audit-and-attack-paths.md	solo	
+225	k8s-controlplane-audit-and-attack-paths.md	solo	
+226	k8s-controlplane-audit-and-attack-paths.md	solo	
+227	k8s-controlplane-audit-and-attack-paths.md	solo	
+228	k8s-controlplane-audit-and-attack-paths.md	solo	
+229	k8s-controlplane-audit-and-attack-paths.md	solo	
+230	k8s-controlplane-audit-and-attack-paths.md	solo	
+231	k8s-controlplane-audit-and-attack-paths.md	solo	
+232	k8s-controlplane-audit-and-attack-paths.md	solo	
+233	k8s-controlplane-audit-and-attack-paths.md	solo	
+234	k8s-controlplane-audit-and-attack-paths.md	solo	
+235	k8s-controlplane-audit-and-attack-paths.md	solo	
+236	k8s-controlplane-audit-and-attack-paths.md	solo	
+237	k8s-controlplane-audit-and-attack-paths.md	solo	
+238	k8s-controlplane-audit-and-attack-paths.md	solo	
+239	k8s-controlplane-audit-and-attack-paths.md	solo	
+240	k8s-controlplane-audit-and-attack-paths.md	solo	
+241	k8s-controlplane-audit-and-attack-paths.md	solo	
+242	k8s-controlplane-audit-and-attack-paths.md	solo	
+243	k8s-controlplane-audit-and-attack-paths.md	solo	
+244	k8s-controlplane-audit-and-attack-paths.md	solo	
+245	k8s-controlplane-audit-and-attack-paths.md	solo	
+246	k8s-controlplane-audit-and-attack-paths.md	solo	
+247	k8s-controlplane-audit-and-attack-paths.md	solo	
+248	windows-persistence-triage.md	solo	
+249	windows-persistence-triage.md	solo	
+250	windows-persistence-triage.md	solo	
+251	windows-persistence-triage.md	solo	
+252	windows-persistence-triage.md	solo	
+253	windows-persistence-triage.md	solo	
+254	windows-persistence-triage.md	solo	
+255	k8s-controlplane-audit-and-attack-paths.md	solo	
+256	k8s-controlplane-audit-and-attack-paths.md	solo	
+257	k8s-controlplane-audit-and-attack-paths.md	solo	
+258	k8s-controlplane-audit-and-attack-paths.md	solo	
+259	k8s-controlplane-audit-and-attack-paths.md	solo	
+260	k8s-controlplane-audit-and-attack-paths.md	solo	
+261	k8s-controlplane-audit-and-attack-paths.md	solo	
+262	k8s-controlplane-audit-and-attack-paths.md	solo	
+263	k8s-controlplane-audit-and-attack-paths.md	solo	
+264	k8s-controlplane-audit-and-attack-paths.md	solo	
+265	k8s-controlplane-audit-and-attack-paths.md	solo	
+266	k8s-controlplane-audit-and-attack-paths.md	solo	
+267	k8s-controlplane-audit-and-attack-paths.md	solo	
+268	k8s-controlplane-audit-and-attack-paths.md	solo	
+269	k8s-controlplane-audit-and-attack-paths.md	solo	
+270	k8s-controlplane-audit-and-attack-paths.md	solo	
+271	k8s-controlplane-audit-and-attack-paths.md	solo	
+272	k8s-controlplane-audit-and-attack-paths.md	solo	
+273	k8s-controlplane-audit-and-attack-paths.md	solo	
+274	k8s-controlplane-audit-and-attack-paths.md	solo	
+275	k8s-controlplane-audit-and-attack-paths.md	solo	
+276	k8s-controlplane-audit-and-attack-paths.md	solo	
+277	k8s-controlplane-audit-and-attack-paths.md	solo	
+278	windows-persistence-triage.md	manual	fallback 错位，人工裁决
+279	windows-persistence-triage.md	manual	fallback 错位，人工裁决
+280	windows-persistence-triage.md	manual	fallback 错位，人工裁决
+281	windows-persistence-triage.md	manual	fallback 错位，人工裁决
+282	windows-persistence-triage.md	manual	fallback 错位，人工裁决
+283	k8s-controlplane-audit-and-attack-paths.md	solo	
+284	k8s-controlplane-audit-and-attack-paths.md	solo	
+285	k8s-controlplane-audit-and-attack-paths.md	solo	
+286	windows-persistence-triage.md	solo	
+287	cross-kernel-isf-and-memory-analysis.md	solo	
+288	true-positive-recall-kernel7.md	solo	
+289	true-positive-recall-kernel7.md	solo	
+290	linux-ir-checklist.md	solo	
+291	lkm-kernel-hide-mechanism.md	solo	
+292	remote-ops-and-transfer.md	solo	
+293	remote-ops-and-transfer.md	solo	
+294	release-drift-review-sop.md	rule	
+295	release-drift-review-sop.md	rule	
+296	ad-forensics.md	solo	
+297	ad-forensics.md	solo	
+298	web-security-forensics.md	rule	多篇引用，按主题选定
+299	ad-forensics.md	solo	
+300	ad-forensics.md	solo	
+301	ad-forensics.md	solo	
+302	remote-ops-and-transfer.md	solo	
+303	ad-forensics.md	solo	
+304	ad-forensics.md	solo	
+305	remote-ops-and-transfer.md	solo	
+306	ad-forensics.md	solo	
+307	ad-forensics.md	solo	
+308	ad-forensics.md	solo	
+309	ad-forensics.md	solo	
+310	ad-forensics.md	solo	
+311	network-forensics.md	rule	多篇引用，按主题选定
+312	network-forensics.md	rule	多篇引用，按主题选定
+313	network-forensics.md	solo	
+314	network-forensics.md	solo	
+315	network-forensics.md	solo	
+316	network-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+317	web-security-forensics.md	rule	多篇引用，按主题选定
+318	web-security-forensics.md	rule	多篇引用，按主题选定
+319	web-security-forensics.md	rule	多篇引用，按主题选定
+320	web-security-forensics.md	manual	「不拼接」WebShell 的 A∨G 召回掉档写在 web 篇 §2.6
+321	network-forensics.md	solo	
+322	network-forensics.md	solo	
+323	network-forensics.md	solo	
+324	network-forensics.md	solo	
+325	network-forensics.md	solo	
+326	network-forensics.md	solo	
+327	attack-chain-live-validation.md	solo	
+328	attack-chain-live-validation.md	solo	
+329	attack-chain-live-validation.md	solo	
+330	attack-chain-live-validation.md	solo	
+331	attack-chain-live-validation.md	solo	
+332	attack-chain-live-validation.md	solo	
+333	kylin-kysec-and-cloudnative-forensics.md	solo	
+334	docker-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+335	docker-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+336	docker-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+337	kylin-kysec-and-cloudnative-forensics.md	solo	
+338	kylin-kysec-and-cloudnative-forensics.md	solo	
+339	kylin-kysec-and-cloudnative-forensics.md	solo	
+340	docker-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+341	web-security-forensics.md	solo	
+342	web-security-forensics.md	solo	
+343	database-forensics.md	solo	
+344	network-forensics.md	solo	
+345	database-forensics.md	solo	
+346	database-forensics.md	solo	
+347	database-forensics.md	solo	
+348	database-forensics.md	solo	
+349	web-security-forensics.md	solo	
+350	database-forensics.md	solo	
+351	database-forensics.md	solo	
+352	web-security-forensics.md	solo	
+353	database-forensics.md	solo	
+354	web-security-forensics.md	solo	
+355	network-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+356	attack-chain-live-validation.md	solo	
+357	kylin-kysec-and-cloudnative-forensics.md	fit	v2.9.41 owner-fit：§11.7 标题带 V-357（原 attack-chain 仅旁证，讲的是 CVE-2024-21626）
+358	attack-chain-live-validation.md	solo	
+359	attack-chain-live-validation.md	solo	
+360	supply-chain-forensics.md	solo	
+361	attack-chain-live-validation.md	manual	fallback 错位，人工裁决
+362	phishing-email-forensics.md	solo	
+363	phishing-email-forensics.md	manual	fallback 错位，人工裁决
+364	phishing-email-forensics.md	solo	
+365	phishing-email-forensics.md	solo	
+366	attack-chain-live-validation.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+367	supply-chain-forensics.md	solo	
+368	phishing-email-forensics.md	solo	
+369	docker-forensics.md	solo	
+370	phishing-email-forensics.md	solo	
+371	web-security-forensics.md	solo	
+372	web-security-forensics.md	manual	fallback 错位，人工裁决
+373	web-security-forensics.md	solo	
+374	phishing-email-forensics.md	solo	
+375	web-security-forensics.md	solo	
+376	supply-chain-forensics.md	solo	
+377	supply-chain-forensics.md	solo	
+378	supply-chain-forensics.md	solo	
+379	web-security-forensics.md	solo	
+380	web-security-forensics.md	solo	
+381	web-security-forensics.md	solo	
+382	phishing-email-forensics.md	solo	
+383	network-forensics.md	solo	
+384	network-forensics.md	solo	
+385	-	exempt	「本环境缺失」的限制已被 V-490 证伪，本条作为判据已失效（保留作历史证据）
+386	kylin-kysec-and-cloudnative-forensics.md	solo	
+387	web-security-forensics.md	solo	
+388	ddos-response.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+389	web-security-forensics.md	solo	
+390	database-forensics.md	solo	
+391	database-forensics.md	solo	
+392	supply-chain-forensics.md	solo	
+393	cross-kernel-isf-and-memory-analysis.md	solo	
+394	ad-forensics.md	solo	
+395	windows-eventlog-forensics.md	solo	
+396	ir-program-and-reporting.md	solo	
+397	ir-program-and-reporting.md	solo	
+398	ir-program-and-reporting.md	solo	
+400	release-drift-review-sop.md	rule	
+401	windows-persistence-triage.md	solo	
+402	windows-eventlog-forensics.md	rule	多篇引用，按主题选定
+403	windows-eventlog-forensics.md	rule	多篇引用，按主题选定
+404	windows-persistence-triage.md	rule	多篇引用，按主题选定
+405	windows-persistence-triage.md	rule	多篇引用，按主题选定
+406	windows-persistence-triage.md	rule	多篇引用，按主题选定
+407	web-security-forensics.md	rule	多篇引用，按主题选定
+408	remote-ops-and-transfer.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+409	windows-persistence-triage.md	rule	多篇引用，按主题选定
+410	windows-persistence-triage.md	rule	多篇引用，按主题选定
+411	windows-persistence-triage.md	rule	多篇引用，按主题选定
+412	ad-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+413	windows-persistence-triage.md	manual	fallback 错位，人工裁决
+414	windows-persistence-triage.md	manual	fallback 错位，人工裁决
+415	windows-persistence-triage.md	manual	fallback 错位，人工裁决
+416	windows-persistence-triage.md	manual	fallback 错位，人工裁决
+417	windows-persistence-triage.md	rule	多篇引用，按主题选定
+418	windows-persistence-triage.md	manual	fallback 错位，人工裁决
+419	windows-persistence-triage.md	manual	fallback 错位，人工裁决
+420	windows-persistence-triage.md	manual	fallback 错位，人工裁决
+421	windows-persistence-triage.md	manual	fallback 错位，人工裁决
+422	windows-eventlog-forensics.md	solo	
+423	-	exempt	结论已被后续条目推翻，按设计不单独接线
+424	-	exempt	结论已被后续条目推翻，按设计不单独接线
+425	windows-eventlog-forensics.md	solo	
+426	-	exempt	结论已被后续条目推翻，按设计不单独接线
+427	-	exempt	结论已被后续条目推翻，按设计不单独接线
+428	windows-eventlog-forensics.md	solo	
+429	windows-eventlog-forensics.md	solo	
+430	windows-eventlog-forensics.md	solo	
+431	ad-forensics.md	solo	
+432	remote-ops-and-transfer.md	solo	
+433	windows-persistence-triage.md	solo	
+434	windows-persistence-triage.md	solo	
+435	ad-forensics.md	solo	
+436	ad-forensics.md	solo	
+437	ad-forensics.md	solo	
+438	ad-forensics.md	solo	
+439	ad-forensics.md	solo	
+440	ad-forensics.md	solo	
+441	ad-forensics.md	solo	
+442	windows-eventlog-forensics.md	manual	4723/4724 判别与 Subject 归属属 §10.4 账户事件面
+443	ad-forensics.md	solo	
+444	ad-forensics.md	solo	
+445	ad-forensics.md	solo	
+446	ad-forensics.md	solo	
+447	ad-forensics.md	solo	
+448	ad-forensics.md	solo	
+449	ad-forensics.md	solo	
+450	ad-forensics.md	solo	
+451	remote-ops-and-transfer.md	solo	
+452	windows-persistence-triage.md	solo	
+453	windows-persistence-triage.md	solo	
+454	windows-persistence-triage.md	manual	fallback 错位，人工裁决
+455	windows-persistence-triage.md	solo	
+456	windows-persistence-triage.md	solo	
+457	windows-persistence-triage.md	solo	
+458	release-drift-review-sop.md	manual	反向失真扫描器的假阳/假阴属发布漂移 SOP
+459	windows-persistence-triage.md	solo	
+460	windows-persistence-triage.md	solo	
+461	windows-persistence-triage.md	solo	
+462	windows-persistence-triage.md	solo	
+463	windows-persistence-triage.md	solo	
+464	windows-persistence-triage.md	solo	
+465	windows-eventlog-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+466	windows-persistence-triage.md	solo	
+467	windows-persistence-triage.md	solo	
+468	remote-ops-and-transfer.md	solo	
+469	ad-forensics.md	solo	
+470	ad-forensics.md	solo	
+471	ad-forensics.md	solo	
+472	ad-forensics.md	solo	
+473	ad-forensics.md	solo	
+474	ad-forensics.md	solo	
+475	ad-forensics.md	solo	
+476	ad-forensics.md	solo	
+477	ad-forensics.md	solo	
+478	ad-forensics.md	solo	
+479	ad-forensics.md	solo	
+480	ad-forensics.md	solo	
+481	ad-forensics.md	solo	
+482	windows-persistence-triage.md	solo	
+483	network-forensics.md	manual	fallback 错位，人工裁决
+484	remote-ops-and-transfer.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+485	windows-persistence-triage.md	solo	
+486	cross-kernel-isf-and-memory-analysis.md	rule	多篇引用，按主题选定
+487	cross-kernel-isf-and-memory-analysis.md	rule	多篇引用，按主题选定
+488	cross-kernel-isf-and-memory-analysis.md	rule	多篇引用，按主题选定
+489	supply-chain-forensics.md	rule	多篇引用，按主题选定
+490	network-forensics.md	rule	多篇引用，按主题选定
+491	cross-kernel-isf-and-memory-analysis.md	rule	多篇引用，按主题选定
+492	cross-kernel-isf-and-memory-analysis.md	rule	多篇引用，按主题选定
+493	remote-ops-and-transfer.md	rule	多篇引用，按主题选定
+494	ad-forensics.md	rule	多篇引用，按主题选定
+495	ad-forensics.md	rule	多篇引用，按主题选定
+496	web-security-forensics.md	rule	多篇引用，按主题选定
+497	ad-forensics.md	rule	多篇引用，按主题选定
+498	cross-kernel-isf-and-memory-analysis.md	rule	多篇引用，按主题选定
+499	windows-persistence-triage.md	solo	
+500	windows-persistence-triage.md	solo	
+501	windows-persistence-triage.md	solo	
+502	ad-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+503	offline-ir-playbook.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+504	offline-ir-playbook.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+505	offline-ir-playbook.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+506	offline-ir-playbook.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+507	offline-ir-playbook.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+508	offline-ir-playbook.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+509	offline-ir-playbook.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+510	offline-ir-playbook.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+511	windows-persistence-triage.md	solo	
+512	windows-persistence-triage.md	solo	
+513	windows-persistence-triage.md	solo	
+514	windows-persistence-triage.md	solo	
+515	offline-ir-playbook.md	manual	Windows.edb 一组文件 + 获取链三重阻断写在离线手册 §9.9
+516	offline-ir-playbook.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+517	offline-ir-playbook.md	manual	fallback 错位，人工裁决
+518	windows-persistence-triage.md	manual	fallback 错位，人工裁决
+519	windows-persistence-triage.md	solo	
+520	windows-persistence-triage.md	solo	
+521	windows-persistence-triage.md	solo	
+522	windows-eventlog-forensics.md	rule	多篇引用，按主题选定
+523	windows-eventlog-forensics.md	rule	多篇引用，按主题选定
+524	windows-eventlog-forensics.md	rule	多篇引用，按主题选定
+525	windows-eventlog-forensics.md	manual	1116≠已清除 / RTP=True 不等于拦得住写在事件日志 §10.6
+526	windows-eventlog-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+527	windows-eventlog-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+528	windows-eventlog-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+529	ad-forensics.md	rule	多篇引用，按主题选定
+530	windows-eventlog-forensics.md	rule	多篇引用，按主题选定
+531	windows-eventlog-forensics.md	rule	多篇引用，按主题选定
+532	windows-eventlog-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+533	windows-eventlog-forensics.md	rule	多篇引用，按主题选定
+534	windows-eventlog-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+535	windows-eventlog-forensics.md	rule	多篇引用，按主题选定
+536	windows-eventlog-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+537	persistence-write-verification.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+538	offline-ir-playbook.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+539	windows-persistence-triage.md	rule	多篇引用，按主题选定
+540	docker-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+541	database-forensics.md	rule	多篇引用，按主题选定
+542	database-forensics.md	rule	多篇引用，按主题选定
+543	database-forensics.md	rule	多篇引用，按主题选定
+544	database-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+545	database-forensics.md	rule	多篇引用，按主题选定
+546	database-forensics.md	rule	多篇引用，按主题选定
+547	database-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+548	database-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+549	database-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+550	database-forensics.md	rule	多篇引用，按主题选定
+551	database-forensics.md	rule	多篇引用，按主题选定
+552	database-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+553	database-forensics.md	rule	多篇引用，按主题选定
+554	database-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+555	database-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+556	database-forensics.md	rule	多篇引用，按主题选定
+557	database-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+558	database-forensics.md	rule	多篇引用，按主题选定
+559	windows-persistence-triage.md	solo	
+560	windows-persistence-triage.md	solo	
+561	windows-eventlog-forensics.md	rule	多篇引用，按主题选定
+562	ransomware-response.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+563	windows-persistence-triage.md	solo	
+564	windows-eventlog-forensics.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+565	ad-forensics.md	rule	多篇引用，按主题选定
+566	windows-eventlog-forensics.md	rule	多篇引用，按主题选定
+567	windows-persistence-triage.md	rule	多篇引用，按主题选定
+568	windows-eventlog-forensics.md	solo	
+569	windows-eventlog-forensics.md	solo	
+570	windows-eventlog-forensics.md	solo	
+571	windows-eventlog-forensics.md	solo	
+572	k8s-etcd-network-metadata-forensics.md	solo	
+573	k8s-etcd-network-metadata-forensics.md	solo	
+574	k8s-etcd-network-metadata-forensics.md	solo	
+575	k8s-etcd-network-metadata-forensics.md	solo	
+576	k8s-etcd-network-metadata-forensics.md	solo	
+577	k8s-etcd-network-metadata-forensics.md	solo	
+578	k8s-etcd-network-metadata-forensics.md	solo	
+579	k8s-etcd-network-metadata-forensics.md	solo	
+580	k8s-etcd-network-metadata-forensics.md	solo	
+581	k8s-etcd-network-metadata-forensics.md	solo	
+582	evidence-collection.md	fallback	多篇引用且主题规则未中，取首个非元层文档
+583	k8s-etcd-network-metadata-forensics.md	solo	
+584	k8s-etcd-network-metadata-forensics.md	solo	
+585	k8s-etcd-network-metadata-forensics.md	solo	
+586	windows-eventlog-forensics.md	solo	
+587	windows-eventlog-forensics.md	solo	
+588	k8s-etcd-network-metadata-forensics.md	solo	
+589	k8s-etcd-network-metadata-forensics.md	solo	
+590	k8s-etcd-network-metadata-forensics.md	solo	
+591	k8s-etcd-network-metadata-forensics.md	solo	
+592	k8s-etcd-network-metadata-forensics.md	solo	
+593	k8s-etcd-network-metadata-forensics.md	solo	
+594	k8s-etcd-network-metadata-forensics.md	solo	
+595	linux-ir-checklist.md	solo	
+596	linux-ir-checklist.md	solo	
+597	linux-ir-checklist.md	solo	
+598	linux-ir-checklist.md	solo	
+599	linux-ir-checklist.md	solo	
+600	linux-ir-checklist.md	solo	
+601	linux-ir-checklist.md	solo	
+602	linux-ir-checklist.md	solo	
+603	windows-eventlog-forensics.md	solo	
+604	windows-eventlog-forensics.md	solo	
+605	windows-eventlog-forensics.md	solo	
+606	windows-eventlog-forensics.md	solo	
+607	web-security-forensics.md	solo	
+608	windows-eventlog-forensics.md	solo	
+609	windows-eventlog-forensics.md	solo	
+610	windows-eventlog-forensics.md	solo	
+611	windows-eventlog-forensics.md	solo	
+612	windows-eventlog-forensics.md	solo	
+613	linux-ir-checklist.md	solo	
+614	linux-ir-checklist.md	solo	
+615	linux-ir-checklist.md	solo	
+616	linux-ir-checklist.md	solo	
+617	linux-ir-checklist.md	solo	
+618	linux-ir-checklist.md	solo	
+619	linux-ir-checklist.md	solo	
+620	linux-ir-checklist.md	solo	
+621	linux-ir-checklist.md	solo	
+622	linux-ir-checklist.md	solo	
+623	linux-ir-checklist.md	solo	
+624	linux-ir-checklist.md	solo	
+625	linux-ir-checklist.md	solo	
+626	linux-ir-checklist.md	solo	
+627	linux-ir-checklist.md	solo	
+628	web-security-forensics.md	solo	
+629	web-security-forensics.md	solo	
+630	web-security-forensics.md	manual	fallback 错位，人工裁决
+631	linux-ir-checklist.md	solo	
+632	acceptance-criteria-selfcheck.md	fit	v2.9.41 owner-fit：§七 标题带 V-632 / A239（原 web-security 三处均为「同 V-632」引用）
+633	release-drift-review-sop.md	rule	
+634	linir-three-state-triage.md	solo	
+635	linir-three-state-triage.md	solo	
+636	linir-three-state-triage.md	solo	
+637	linir-three-state-triage.md	solo	
+638	linir-three-state-triage.md	solo	
+639	linux-cookbook-errata.md	solo	
+640	release-drift-review-sop.md	rule	
+641	windows-ir-automation.md	solo	
+642	windows-ir-automation.md	solo	
+643	windows-ir-automation.md	solo	
+644	windows-ir-automation.md	solo	
+645	windows-ir-automation.md	solo	
+646	windows-ir-automation.md	solo	
+647	windows-ir-automation.md	solo	
+648	windows-ir-automation.md	solo	
+649	windows-ir-automation.md	solo	
+650	windows-ir-automation.md	solo	
+651	windows-ir-automation.md	solo	
+652	windows-ir-automation.md	solo	
+653	windows-ir-automation.md	solo	
+654	windows-ir-automation.md	solo	
+655	windows-eventlog-forensics.md	solo	
+656	windows-eventlog-forensics.md	solo	
+657	windows-eventlog-forensics.md	solo	
+658	windows-ir-automation.md	solo	
+659	windows-ir-automation.md	solo	
+660	windows-ir-automation.md	solo	
+661	windows-ir-automation.md	solo	
+662	windows-ir-automation.md	solo	
+663	windows-ir-automation.md	solo	
+664	windows-ir-automation.md	solo	
+665	windows-ir-automation.md	solo	
+666	windows-ir-automation.md	solo	
+667	windows-ir-automation.md	solo	
+668	windows-ir-automation.md	solo	
+669	windows-ir-automation.md	solo	
+670	windows-ir-automation.md	solo	
+671	windows-ir-automation.md	solo	
+672	windows-ir-automation.md	solo	
+673	windows-ir-automation.md	solo	
+674	windows-ir-automation.md	solo	
+675	windows-ir-automation.md	solo	
+676	windows-ir-automation.md	solo	
+677	windows-ir-automation.md	solo	
+678	multi-host-lateral-ledger.md	fallback	多篇引用取首篇；候选：multi-host-lateral-ledger.md / windows-persistence-triage.md
+679	multi-host-lateral-ledger.md	fallback	多篇引用取首篇；候选：multi-host-lateral-ledger.md / web-security-forensics.md
+680	multi-host-lateral-ledger.md	fallback	多篇引用取首篇；候选：multi-host-lateral-ledger.md / windows-persistence-triage.md
+681	multi-host-lateral-ledger.md	fallback	多篇引用取首篇；候选：multi-host-lateral-ledger.md / windows-persistence-triage.md
+682	multi-host-lateral-ledger.md	fallback	多篇引用取首篇；候选：multi-host-lateral-ledger.md / windows-persistence-triage.md
+683	multi-host-lateral-ledger.md	fallback	多篇引用取首篇；候选：multi-host-lateral-ledger.md / windows-persistence-triage.md
+684	multi-host-lateral-ledger.md	solo	
+685	multi-host-lateral-ledger.md	fallback	多篇引用取首篇；候选：multi-host-lateral-ledger.md / windows-ir-automation.md
+686	multi-host-lateral-ledger.md	fallback	多篇引用取首篇；候选：multi-host-lateral-ledger.md / remote-ops-and-transfer.md
+687	multi-host-lateral-ledger.md	fallback	多篇引用取首篇；候选：multi-host-lateral-ledger.md / windows-ir-automation.md
+688	windows-ir-automation.md	solo	
+689	windows-ir-automation.md	solo	
+690	windows-ir-automation.md	solo	
+691	windows-persistence-triage.md	solo	
+692	windows-ir-automation.md	solo	
+693	windows-ir-automation.md	solo	
+694	multi-host-lateral-ledger.md	todo	正文零引用 —— 落点按相邻编号推断，待人工裁决
+695	multi-host-lateral-ledger.md	fallback	多篇引用取首篇；候选：multi-host-lateral-ledger.md / remote-ops-and-transfer.md
+696	multi-host-lateral-ledger.md	solo	
+697	multi-host-lateral-ledger.md	fallback	多篇引用取首篇；候选：multi-host-lateral-ledger.md / web-security-forensics.md
+698	multi-host-lateral-ledger.md	fallback	多篇引用取首篇；候选：multi-host-lateral-ledger.md / web-security-forensics.md
+699	multi-host-lateral-ledger.md	fallback	多篇引用取首篇；候选：multi-host-lateral-ledger.md / windows-persistence-triage.md
+700	multi-host-lateral-ledger.md	fallback	多篇引用取首篇；候选：multi-host-lateral-ledger.md / windows-persistence-triage.md
+701	multi-host-lateral-ledger.md	fallback	多篇引用取首篇；候选：multi-host-lateral-ledger.md / windows-persistence-triage.md
+702	linux-ir-checklist.md	fallback	多篇引用取首篇；候选：linux-ir-checklist.md / multi-host-lateral-ledger.md
+703	linux-ir-checklist.md	fallback	多篇引用取首篇；候选：linux-ir-checklist.md / multi-host-lateral-ledger.md
+704	linux-ir-checklist.md	fallback	多篇引用取首篇；候选：linux-ir-checklist.md / multi-host-lateral-ledger.md
+705	linux-ir-checklist.md	fallback	多篇引用取首篇；候选：linux-ir-checklist.md / multi-host-lateral-ledger.md / remote-ops-and-transfer.md / web-security-forensics.md
+706	audit-coverage-and-evidence-loss.md	fallback	多篇引用取首篇；候选：audit-coverage-and-evidence-loss.md / linux-ir-checklist.md / multi-host-lateral-ledger.md / remote-ops-and-transfer.md
+707	audit-coverage-and-evidence-loss.md	fallback	多篇引用取首篇；候选：audit-coverage-and-evidence-loss.md / multi-host-lateral-ledger.md / remote-ops-and-transfer.md
+708	audit-coverage-and-evidence-loss.md	fallback	多篇引用取首篇；候选：audit-coverage-and-evidence-loss.md / multi-host-lateral-ledger.md / remote-ops-and-transfer.md
+709	audit-coverage-and-evidence-loss.md	fallback	多篇引用取首篇；候选：audit-coverage-and-evidence-loss.md / multi-host-lateral-ledger.md / remote-ops-and-transfer.md
+710	audit-coverage-and-evidence-loss.md	fallback	多篇引用取首篇；候选：audit-coverage-and-evidence-loss.md / multi-host-lateral-ledger.md / remote-ops-and-transfer.md
+711	audit-coverage-and-evidence-loss.md	fallback	多篇引用取首篇；候选：audit-coverage-and-evidence-loss.md / web-security-forensics.md
+712	audit-coverage-and-evidence-loss.md	fallback	多篇引用取首篇；候选：audit-coverage-and-evidence-loss.md / web-security-forensics.md
+713	audit-coverage-and-evidence-loss.md	fallback	多篇引用取首篇；候选：audit-coverage-and-evidence-loss.md / web-security-forensics.md
+714	audit-coverage-and-evidence-loss.md	fallback	多篇引用取首篇；候选：audit-coverage-and-evidence-loss.md / web-security-forensics.md
+715	audit-coverage-and-evidence-loss.md	fallback	多篇引用取首篇；候选：audit-coverage-and-evidence-loss.md / multi-host-lateral-ledger.md
+716	audit-coverage-and-evidence-loss.md	fallback	多篇引用取首篇；候选：audit-coverage-and-evidence-loss.md / multi-host-lateral-ledger.md
+717	audit-coverage-and-evidence-loss.md	fallback	多篇引用取首篇；候选：audit-coverage-and-evidence-loss.md / multi-host-lateral-ledger.md
+718	audit-coverage-and-evidence-loss.md	fallback	多篇引用取首篇；候选：audit-coverage-and-evidence-loss.md / multi-host-lateral-ledger.md
+719	multi-host-lateral-ledger.md	solo	
+720	attack-path-visualization.md	rule	出图产物验收纪律（指标须与产物形态同构）
+721	topology-layout-analysis.md	rule	布局语义推断须门控，rho 低即弃权
+722	topology-layout-analysis.md	rule	守卫必须压在崩溃点之前
+723	topology-layout-analysis.md	rule	「比坏的好」须给出坏对照有多差
+724	ransomware-response.md	rule	卷影可用性四口径判定（§5bis）
+725	ransomware-response.md	rule	启动项存在 ≠ 载荷存在（§5ter）
+726	ransomware-response.md	rule	加密撑爆日志留存窗口（§5ter）
+727	remote-ops-and-transfer.md	rule	bind ≠ 调用权限；管理员组 ≠ 远程管理员能力（§1.5bis）
+728	remote-ops-and-transfer.md	rule	wmic 多字段 table 列错位，须 /format:list（§1.5ter）
+729	windows-eventlog-forensics.md	rule	Prefetch 双时间判据定位入口（§13 ②；通道见 remote-ops §1.5quater）
+730	windows-eventlog-forensics.md	rule	.pf 时间戳会被维护任务触碰，须回查执行体（§13 ③）
+731	ransomware-response.md	rule	计数须给分子/分母并过「子集<全集」校验（§5quater）
+732	attack-path-visualization.md	rule	report_gate 只认代码块图，![](x.svg) 不算（§四）
+733	attack-path-visualization.md	rule	_wrap 静默截断/宽度恒等/不折行三个缺陷（§五）
+734	linux-ir-checklist.md	rule	挖矿三层复活源：停 cron 与服务仍复活，第三层是被感染的命令（§十九 第106项）
+735	linux-ir-checklist.md	rule	pkill -f 匹配 cmdline 会杀掉自己的 SSH 会话且后续步骤静默丢失（§十九 第107项）
+736	linux-ir-checklist.md	rule	守护脚本可零恶意代码，判调用链不看脚本自身（§十九 第108项）
+737	malware-handoff.md	rule	ELF 清单顺序只能从 .data.rel.ro 指针数组取（§5bis）
+738	linux-ir-checklist.md	rule	SYN-SENT 不等于无外联，须报「在尝试、未建立」三态（§十九 第110项）
+739	linux-ir-checklist.md	rule	感染面双口径取交集，且计数前先断同 inode（§十九 第109项）
+740	acceptance-criteria-selfcheck.md	rule	「分析 X」类结论的取值域须与 X 同域（§五ter）
+741	ir-program-and-reporting.md	rule	处置准入四档：证据离机是硬前置，回显与截图不是固定（§十四）
+742	evidence-collection.md	rule	机器仍在运行则证据在衰减，不可补做项优先搬（§一bis）
+743	ir-program-and-reporting.md	rule	「现状为空」须加时间限定词，窗口内无不等于未发生（§14.4）
+744	acceptance-criteria-selfcheck.md	rule	报告结论须能回流到判据号，双向锚定（§五quater）
+745	acceptance-criteria-selfcheck.md	rule	口径冲突不裁决而扩样，最多再加两条（§五quinquies）
+746	remote-ops-and-transfer.md	rule	取证通道优先级：换入口 > 只读远取 > 改配置（§4.4）
+747	windows-eventlog-forensics.md	rule	清零/缺失类判据前置三步：留存配置→窗口起点→相减（§14）
+748	linux-ir-checklist.md	rule	处置最小改动：包管理器差异先归因（第 111 项）
+749	acceptance-criteria-selfcheck.md	rule	归因句必须回查，禁止用自己的推测解释漏项（§五sexies）
+750	evidence-collection.md	rule	人工转录高危，IOC 一律取原始字节（§四bis）
+751	ir-program-and-reporting.md	rule	工作面台账：沉淀的分母是工作面不是编号（§十五）
+752	ransomware-response.md	rule	勒索器配置结构取证：五张表（白名单/黑名单/目录排除/文件排除/时间窗）（§八.1）
+753	malware-handoff.md	rule	loader 四判据与两载荷分离：外壳上找不到算法是预期行为（§5ter）
+754	ransomware-response.md	rule	动态分析准入三档：运行即再加密且先毁恢复能力（§七 · §八.2）
+755	ransomware-response.md	rule	配置三处反常一次解释完：扩展名白名单 × 目录排除 × 时间窗（§八.1）
+756	ransomware-response.md	rule	「代码里有≠发生过」三层表述：能力层/配置层/实测层（§八.3）
+757	ransomware-response.md	rule	恢复路径须逐条排除留判据，不能只说解不开（§八.2）
+758	ransomware-response.md	rule	反取证盲区：只清 Security/System 必漏 Defender 与 PowerShell（§八.3）
+759	acceptance-criteria-selfcheck.md	rule	门禁生效性三问：调用点 / 能失败 / 量产物（§五septies）
+760	network-forensics.md	rule	抓包位置决定证据边界：docker0 NAT / WAF 内部网零业务流量（§9.0）
+761	network-forensics.md	rule	扫描器指纹在 UA/URI 错配 + 404 占比 + 静态前缀重复（§9.4）
+762	network-forensics.md	rule	上传三不一致（扩展名/MIME/魔数）与载荷执行动作（§9.3）
+763	network-forensics.md	rule	200 不是判据：响应体去重，成败藏在「少数派」里（§9.9 / §9.12）
+764	network-forensics.md	rule	扫描器自证标记法（md5(2333)/md5(520)/md5(31337)），前提是双向抓包完整（§9.10）
+765	network-forensics.md	rule	单向抓包只能判「谁在打、打什么」，永远不能判「打成没」（§9.11）
+766	network-forensics.md	rule	模板型 getshell 双验：路径可达 + 语法可解析，「文件在盘上」是最弱证据（§10.3）
+767	network-forensics.md	rule	RDP 成功三档：1149 只等于密码对，接管须 id=21/25 + 4624 type=10/7（§10.2）
+768	network-forensics.md	rule	同端口多 IP 成功时用 ws= 与 SYN 次数区分爆破者与接管者（§10.3）
+769	network-forensics.md	rule	403 语义随环境而变：phpstudy/php-cgi 对不存在的 .php 也回 403，不能读成「存在但无权限」（§11.1）
+770	network-forensics.md	rule	4624 type=10=0 不等于无人远程登录：重连已有会话记 4778 + type=7（§11.2）
+771	network-forensics.md	rule	爆破窗口必须分段计数，首条时间戳可能是无关的孤立事件（§11.3）
+772	ir-program-and-reporting.md	rule	docx 交付物的门禁必须量 OOXML（word/media + <w:drawing>），空分母退 7 不许退 0（§16.1）
+773	ir-program-and-reporting.md	rule	位图内容只能靠同源 SVG 图源验证：只认同名 X.svg / X_*.svg，任取会量到别的现场（§16.2）
+774	ir-program-and-reporting.md	rule	图上 ASCII 连写（数字/口令）不得跨行劈开：劈开即改写证据数值（§16.3）
+775	ir-program-and-reporting.md	rule	折行宽度必须 ≤ 可用宽度；大图落位前先量剩余空间，禁用硬分页（§16.4）
+776	network-forensics.md	rule	302 不是判据，结论在 Location 里；只对 GET 跟一跳（§12.1）
+777	network-forensics.md	rule	多源分类四维（速率/唯一 URI 率/UA/响应体）；唯一得手者请求最少最慢（§12.2）
+778	network-forensics.md	rule	配置项整包 0 命中 ⇒ 只能写「条件具备＋推断」（§12.3）
+779	ir-program-and-reporting.md	rule	处置者自身变更必须独立登记；GET ≠ 只读（§17.1）
+780	ir-program-and-reporting.md	rule	docx 四条排版铁律（wordWrap/cantSplit/前缀名/人工分页）（§17.2）
+781	ir-program-and-reporting.md	rule	巡检分母按交付物定，非交付文档显式排除且必须打印（§16.1）
+782	network-forensics.md	rule	数据影响四层（L1/L2/L3/L4）与各自的反证方式；L1 核对份数差（§13.1）
+783	network-forensics.md	rule	写操作要抓包＋数据库两条独立证据，页面提示成功不算落库（§13.2）
+784	ir-program-and-reporting.md	rule	修复验证七组对比法：业务可用↔敏感面关闭、新口令↔旧口令失效（§18.1）
+785	ir-program-and-reporting.md	rule	复盘/回灌分母取自交付物结论表，不取自记忆、不用编号表（§18.2）
+786	ir-program-and-reporting.md	rule	版本行表 A 单号写法须被显式分支接住，不得静默退回计数反推（§18.3）
+787	ir-program-and-reporting.md	rule	结构损坏必须可机检（断表/编号倒序/行尾混用），约定不进脚本等于没有（§18.4）
+788	ir-program-and-reporting.md	rule	编号↔内容必须可断言，claim 表放条目外、范围限定到该条目（§18.5）
+789	ir-program-and-reporting.md	rule	生成式断言只防漂移；计频口径与门禁一致；选词宁缺勿弱（§18.6）
+790	web-intrusion-forensics.md	rule	Web 根判定用原始安装包做清单差集，禁用特征函数 grep（§一）
+791	web-intrusion-forensics.md	rule	webshell 执行证据看响应体长度分布，不看状态码（§二）
+792	web-intrusion-forensics.md	rule	配置中心未授权先捞口令；写能力验证要自清理（§三）
+793	web-intrusion-forensics.md	rule	Redis 写文件痕迹三陷阱；取证方命令会污染计数（§四）
+794	web-intrusion-forensics.md	rule	同时被用是强相关，横向要有 B 侧来自 A 的记录（§五）
+795	web-intrusion-forensics.md	rule	停服务≠组件停了；两段式下线 + 端口/进程双证据 + 回滚自证（§八 8.1）
+796	web-intrusion-forensics.md	rule	成功回执≠生效；变更后回读校验、备份核字节数、改后验服务可起（§八 8.2）
+797	web-intrusion-forensics.md	rule	凭据变更三陷阱：参数名/URL 编码/15 秒缓存（§八 8.3）
+798	web-intrusion-forensics.md	rule	按扩展名清理≠安全清理；依据是原始安装包差集（§八 8.4）
+799	web-intrusion-forensics.md	rule	前置机检：--guard 无基线/无回滚即拒绝，read_only 可旁路（§八 8.6）
+800	web-intrusion-forensics.md	rule	真变更三问题：回滚不得走成功路径 / 基线须在动作前拍 / 权限位须进差集（§八 8.7）
+801	web-intrusion-forensics.md	rule	上游补丁按字符集分目录；0 字节占位；补丁不改 ver.txt ⇒ 哈希验收（§八 8.8）
+802	web-intrusion-forensics.md	rule	恢复误删文件须写明版本与字节差，验文件可用（§八 8.8）
+803	web-intrusion-forensics.md	rule	变更终态一致性：修复动作会临时打开已收的口，结束须复位并回读（§八 8.9）
+804	web-intrusion-forensics.md	rule	交付物状态漂移：IR-STATUS 状态块与台账双向核对（§八 8.10）
+805	distribution-and-av-admission.md	rule	AV 各异 ⇒ 交付事实清单而非白名单；白名单条数不是 KPI（§十）
+806	distribution-and-av-admission.md	rule	分档必须真出包；L1 是独立说明包不是阉割包；校验只能一套（§3.1）
+807	distribution-and-av-admission.md	rule	跨档改写必须白名单式：全局路径替换误伤系统路径与其他项目（§3.2）
+808	linux-ir-checklist.md	rule	/proc vs ps 比对先滤掉采集器自己：两轮采样取交集 + 排除自身进程链（专项 7）
+809	linux-ir-checklist.md	rule	证据目录权限：umask 先于 mkdir；已存在目录只告警不擅改（§十二 污染清单）
+810	windows-eventlog-forensics.md	rule	成员机默认审计逐子类别实测值 + 日志容量与留存实算（§12.1）
+811	windows-eventlog-forensics.md	rule	「库里有 4688」≠「正在审计」：须读策略 + 造动作回查双证（§12.2）
+812	windows-eventlog-forensics.md	rule	未引号服务路径须切到第一个 .exe 之前再判空格（§12.3）
+813	windows-eventlog-forensics.md	rule	特权面看「谁被授予」的差集，不看 whoami /priv（§12.4）
+814	windows-eventlog-forensics.md	rule	改文件所有权零事件：只能靠 owner 基线差集（§12.5）
+815	windows-eventlog-forensics.md	rule	写系统目录零事件：哈希基线 + 签名 + 时间窗三条同时成立（§12.6）
+816	windows-eventlog-forensics.md	rule	打印驱动目录模块加载可捕获，但须叠签名状态（§12.7）
+817	windows-eventlog-forensics.md	rule	Sysmon 三坑：多条件默认 AND / 过滤字段 ImageLoaded / 0x1400 属正常 WMI（§3.1bis）
+818	ad-forensics.md	rule	读 SYSVOL 有 5145 且可定位到文件与读取者（§4quater.7）
+819	ad-forensics.md	rule	CA 审计第二道开关：AuditFilter 默认不存在，须单变量验证（§4quater.6）
+820	ad-forensics.md	rule	4768 证书字段恒在、口令登录为空 ⇒ 判非空不判存在（§4q.1）
+821	windows-eventlog-forensics.md	rule	服务宿主进程身份：w3wp 的 User 是 IIS APPPOOL\*，派生链判据落点（§12）
+822	web-intrusion-forensics.md	rule	卸载终态：RestartNeeded=True 须重启后回读，卸载成功≠已消失（§八 8.11）
+823	windows-eventlog-forensics.md	rule	UAC 提权结构判据：LogonId 跳变 + 同父同名多 IL，IL 本身不可判（§15.9）
+824	windows-eventlog-forensics.md	rule	consent.exe 的有无/时长/会话号三不可用，四例对照方向相反（§15.10）
+825	windows-eventlog-forensics.md	rule	session 0 做不出 UAC 提权对照，「只有 Medium」是环境所致（§15.11）
+826	windows-eventlog-forensics.md	rule	免提示提权铁证：签名 auto-elevate 组件派生命令解释器（§15.12）
+827	linux-ir-checklist.md	rule	sudo 的 secure_path 覆盖调用者 PATH，同名文件只能证明投放（§二十一 第 112 项）
+828	linux-ir-checklist.md	rule	execve 落点是 PATH[0]，shebang 脚本的 exe 是解释器（§二十一 第 113 项）
+829	linux-ir-checklist.md	rule	auid 恒定/uid|euid 变 0 才是提权，COMMAND= 只到脚本（§二十一 第 114 项）
+830	windows-eventlog-forensics.md	rule	UAC 提权判据条件 1 必须加「父进程 IL=Medium」，否则 12 组里 9 组是服务宿主噪声（§15.9）
+831	windows-eventlog-forensics.md	rule	同父子进程类判据的分组键必须用 ParentProcessGuid，PID 复用会合出假组（§15.9）
+832	windows-eventlog-forensics.md	rule	w3wp 派生的子进程父三字段恒为 -、ParentProcessGuid 全零，判据写 ParentImage 必然假零（§16.2）
+833	windows-eventlog-forensics.md	rule	webshell 执行侧判据 = 池身份 + System32 + 父字段缺失；ASP.NET 编译进程是天然误报源（§16.3）
+834	windows-eventlog-forensics.md	rule	IIS access log 的 cs-uri-query 就是命令原文，默认开启（§16.4）
+835	windows-eventlog-forensics.md	rule	4688 整类未开 / 4104 不记 -Command / auditpol 类别名必用 GUID（§16.5）
+836	field-verified-baseline.md	rule	ParentImage 缺失的强相关变量是 PID 复用间隔（8.4s vs ≥693s）；11/12 实例完整，判据必须双形态（V-836）
+837	field-verified-baseline.md	rule	POST 型命令原文全丢；IIS 默认 15 字段不含 sc-bytes，只剩 time-taken（V-837）
+838	field-verified-baseline.md	rule	IIS access log 有写盘延迟，Stop-Website 才 flush；立即读为 0 不代表没发生（V-838）
+839	field-verified-baseline.md	rule	判据不许用 Get-Process 之类“现在去问系统”的值：回收后 0/8、多池只覆盖一个、窗口边界 6/20；纯字段版 10/20 全中（§16.2）
+840	field-verified-baseline.md	rule	User LIKE IIS APPPOOL\* 是假零源：应用池配自定义账号时 User 变 CHILD\Administrator，同批 2 条 webshell 全漏（14 vs 29）（§16.2）
+841	field-verified-baseline.md	rule	ParentCommandLine 的 -ap “池名” 不随身份变，是稳定归因锚点，可反查站点根目录（§16.2）
+842	field-verified-baseline.md	rule	父锚点必须是容器工作进程集合：IIS+PHP 132 条 cmd 上 w3wp 原文判据 0 / 缺失兜底 0 / 集合版 132（§16.7）
+843	field-verified-baseline.md	rule	IIS+PHP 两跳：cmd ← php-cgi ← w3wp，-ap 池名只在第二跳；精确 Guid join 6/6，多站点可分（§16.7.3）
+844	field-verified-baseline.md	rule	php.exe（CLI）派生 cmd 与 webshell 字段同形，不能作锚点；看到 php.exe→cmd 不能直接判恶意（§16.7.4）
+845	field-verified-baseline.md	rule	FastCGI 回收不产生父字段缺失：instanceMaxRequests=50 / 120 次请求 / 3 实例 / 118 条事件 / 缺失 0（§16.7.5）
+846	field-verified-baseline.md	rule	两跳归因的窗口陷阱：窗口内 join 1/5，按 Guid 精确查 5/5 与 6/6；禁止 -like *guid*（命中子事件自己）
+847	field-verified-baseline.md	rule	IIS W3C 日志是 UTC、事件日志是本地时间，同一请求差 8 小时（统一时区再对拍）
+848	field-verified-baseline.md	rule	Linux webshell 执行侧：命令结束即无痕（ps/who/last/history/journald 全 0），只剩 audit 与 access log
+849	field-verified-baseline.md	rule	exe=/bin/sh 恒 0（符号链接解析成 /usr/bin/dash）；comm=sh 22 条 vs exe=dash 234 条
+850	field-verified-baseline.md	rule	auid=4294967295 才是非登录会话；sudo -u www-data 是 auid=0 ⇒ 判据 9/9 且排除运维动作
+851	field-verified-baseline.md	rule	EXECVE 参数含空格才转 hex，与长度无关；还原用 xxd -r -p；PROCTITLE 恒 hex
+852	field-verified-baseline.md	rule	检索命令污染自己的分母：每个 hex 命中都含 1 条 grep 自己的 execve 记录（同 V-808）
+853	field-verified-baseline.md	rule	fpm access log 的 pid= 就是 worker pid，与 audit 的 ppid= 一跳对接；comm=php-fpm8.1 恒 0
+854	field-verified-baseline.md	rule	父锚点按容器枚举走不通：Tomcat 上集合 {w3wp,php-cgi} 命中 0，java.exe 命中 10/10（§16.7.7）
+855	field-verified-baseline.md	rule	Image 不能锁死 cmd.exe：JSP 的 Runtime.exec 不经 shell，16 条 java 子进程 cmd 只 7 条 ⇒ 漏 56%
+856	field-verified-baseline.md	rule	Tomcat 归因锚点 -Dcatalina.base；三容器三锚点（-ap / -b / -Dcatalina.base）
+857	field-verified-baseline.md	rule	IIS/ASPX 也有不经 shell 的派生：Process.Start("whoami") 默认 ShellExecute ⇒ whoami.exe 父=w3wp，漏 50%（§16.7.2）
+858	field-verified-baseline.md	rule	PHP 的 proc_open 数组形态不经 shell：system/exec/proc_open(串) 出 cmd /s /c，proc_open(数组) 直接起程序（6 条里 cmd 4 条）
+859	field-verified-baseline.md	rule	容器子进程基线：空转 12 分钟 0 派生；正常运维只派生 csc/conhost/自身，命令类工具 0 次 ⇒ 白名单法（§16.8）
+860	field-verified-baseline.md	rule	判据主体是父进程 ⇒ 取证通道自污染天然不入集（父=vmtoolsd/cmd），不需额外排除规则；但 webshell 跑的命令是真命中
+861	field-verified-baseline.md	rule	基线时长无通用答案：NIST SP 800-137 频次非静态非统一；微软学习期 5~30 天；零事件只给上界 3/T（12 分钟 ⇒ <15 次/小时，24 小时 ⇒ <3 次/天）；窗口 = 复发周期 × 3（§16.9）
+862	windows-eventlog-forensics.md	rule	重复块漏检：补丁脚本重跑把同一块写两遍（v118 实测 9 行），87 项门禁无一在比「相邻块是否相同」；新增 BLOCK_DUP（跳过 fenced code，三条假阳性护栏），自证两层：合成样本 + 真实文件破坏测试
+863	windows-eventlog-forensics.md	rule	PHP 七形态实测：shell_exec/exec/popen/proc_open(串) 经 cmd；proc_open(数组) 与 bypass_shell 直接起程序；cmd.exe 只占 4/7（漏 43%）；bypass_shell 让字符串形态也绕 shell（推翻原预期）
+864	windows-eventlog-forensics.md	rule	数据源入口：明文 GET 直接给命令；POST 无 body 拿不到（IIS 无 sc-bytes、nginx $request_body 恒空）；全加密连证书都不可见、解密需 SSLKEYLOGFILE、TLS1.3 侧信道 1.13×；无主机审计则无数据源；无数据源时禁止写「未发现命令执行」
+865	windows-eventlog-forensics.md	rule	无主机审计态（Sysmon 卸载 + 4688 关闭）实测：GET 3/3 从 access log 还原；POST 2/5 条彻底无痕（主机 0 条 + 无 body + Prefetch 在 Server SKU 为空）；唯一手段是执行中的 Win32_Process，命令结束即消失 ⇒ 只能发现即抓
+866	linux-ir-checklist.md	rule	麒麟 kysec 拦截记录在 audit 的 type=KYSEC_MODIFY（含操作/路径/pid/comm/loginuid/session/res），not /var/log/kysec.log（daemon 错误日志）；res=warn 表示记了但没拦；root 下 exec/kmod 面不设障且零记录
+867	linux-ir-checklist.md	rule	auditd 规则集五坑：一条不存在路径让 augenrules 整段中止（41->24）、rules.d 拼接 Rule exists（41->23）、必须显式 auditctl -D、auditctl -l 两种 key 形态、裸 ausearch -k 返回 0 需 -if
+868	kylin-kysec-and-cloudnative-forensics.md	rule	audit=0 时审计子系统不加载：fpro/ppro/kmod 拒绝零留痕，脚本/库拒绝仍进 kysec.log（type=LIB(kysec) Permission denied by kysec!），运行期不可补开只能配置基线比对
+869	linux-ir-checklist.md	rule	kysec 状态切换留痕 KYSEC_STATUS（status/old_status/uid/session）；setstatus 用 enforcing|permissive 不是数字；直写 sysfs 与 kysec.conf 分叉，判当前态读 /sys/.../status
+870	database-forensics.md	rule	OceanBase CE 默认取证面：SQL 审计默认开且带 CLIENT_IP/QUERY_SQL，但内存环形缓冲会淘汰；落盘 audit_log_path 空、.aud 0 字节；失败登录在 observer.log 带 client_ip
+871	database-forensics.md	rule	openGauss 默认审计面：登录/失败登录/登出/用户级 DDL 默认记，DML 与 SELECT 默认不记；审计落盘是二进制，grep/strings 假零，必须 pg_query_audit()；开 DML 审计的开关是参数不是策略；每条带 sha_code/verify_result（null 不等于失败）
+872	linux-ir-checklist.md	rule	信创选包按 ABI 不按血统：objdump -T 取最高 GLIBC 符号版本对比系统；openGauss 24.03 构建在麒麟 V10 缺 6 个版本、20.03 构建装通；麒麟 Vendor=KylinSoft/.ky10/无 openEuler-release ⇒ 同基线非同发行版；管理工具能跑本体不能跑＝半可用陷阱
+873	linux-ir-checklist.md	rule	kysec 真实拒绝三型：KYSEC_PROTECT（fpro）/ KYSEC_PPRO（防杀）/ KYSEC_MODIFY（非拒绝）；res=warn 不能判没拦（真拦住仍 warn），判据是 denied 与 result=denied；name 相对所在挂载点，按完整路径 grep 会假零；ppro 带施动者 kpid/kcomm 与 kill_sig
+874	linux-ir-checklist.md	rule	审计留存窗口实测：8MB×5=40MB≈161,479 行，空闲 1.8 条/秒≈25 小时；取证动作本身会挤掉证据（昨天 389 条 KYSEC 记录一夜后只剩 4 条）；先整目录拷走再分析；规则集必须分档
+875	linux-ir-checklist.md	rule	kysec 联网控制 netctl：拒绝落 KYSEC_NETCTL（{ denied } + 完整 path + reason=unauthorized），阴阳对照 http 200→000（rc 0→55）→ -d 后恢复；kysec_set netctl -f <path> 默认 deny，删除用 -d 不是 -c
+876	linux-ir-checklist.md	rule	kysec kmod 是模块防卸载不是防加载：kysec_set kmod -n <mod> -v deny 后 rmmod 被拒（rc 1，Operation not permitted），落 type=KYSEC_KMODULE { rmmod } + module_name + reason=protect list；modprobe 从不拦；持久化 whlist.db 的 kmod_list_kdk，解除后 status=0 记录保留；auditd 侧另有 syscall=176 key=ir_module 独立记录
+877	linux-ir-checklist.md	rule	rmmod 三种失败 rc 全是 1（Operation not permitted / is in use / not currently loaded），退出码无区分力只能看文案加 KYSEC_KMODULE 记录；预置 6 条防卸载保护全被引用计数占住，rmmod 恒 is in use 到不了 kysec，拿它们验证保护生效是假阳性；kysec_get kmod -n x_tables 报模块名称错误但存在
+878	linux-ir-checklist.md	rule	netctl 拦的是已连接 socket 的发包不是建连：connect 从不被拒、纯扫描与 udp_sendto 零拦截零记录、回环放行；统计记录数须排除自己的 grep，不联网进程零记录
+879	linux-ir-checklist.md	rule	kmod 的三种看起来生效：-f 只解析模块名、未加载时 rc=0 空转、kysec_get 读库不等于内核；写库 status=1 加重启 kysec-sync-early 即生效且无日志
+880	linux-ir-checklist.md	rule	openEuler 默认 auditd 零规则：服务 active 且 enabled=1 但 rules.d 空、auditctl -l 只有 No rules，命令执行零留痕；行数不可作判据，计数须按 a0 精确筛
+881	linux-ir-checklist.md	rule	ausearch/aureport 非交互执行下不给 -if 会读 stdin 死等（零输出 rc=124），与日志大小与活动追加无关；脚本化取证必须 -if 或 < /dev/null
+882	linux-ir-checklist.md	rule	SELinux permissive=1 的 AVC 只记不拦：Enforcing 只出 entrypoint，Permissive 成功读出 shadow 且 4 条 AVC 全 permissive=1；runcon -t 的 rc=125 是上下文无效非拦截
+883	linux-ir-checklist.md	rule	auditctl -e 0 关审计必留一条 CONFIG_CHANGE(old=1)，关闭期间零记录，-e 1 恢复不留痕；RefuseManualStop=yes 使 systemctl stop 被拒
+884	linux-ir-checklist.md	rule	immutable 只锁规则与档位不锁审计：enabled 2 不是关闭；加规则 rc=1 / 删规则与改档位 rc=255 / restart rc=4；只能重启解锁，重启后规则按 rules.d 重建
+885	linux-ir-checklist.md	rule	rules.d 落盘不等于生效（augenrules --load 才加载）；运行期规则重启即消失；开机加载的 add_rule 是 AUID=unset，人工加的是 AUID=root，规则来源可判
+886	linux-ir-checklist.md	rule	日志 mv 后 fd 跟 inode 不新建文件；rm 后写 deleted inode 且 kill -HUP 不重建；用 cp /proc/<pid>/fd/N 抢救，重启即永久丢失；enabled 1 + lost 0 不代表在落盘
+887	linux-ir-checklist.md	rule	enriched 格式的 0x1D 使 audit.log 被判 binary，grep -c 比 grep -ac 少算 7.3%；活文件计数随时间漂移，必须先 cp 快照再用 ausearch
+888	linux-ir-checklist.md	rule	IMA 四层假绿：policy 空 + 只有 boot_aggregate 且哈希全零 + 无 TPM + violations=0；三问是 policy 非空 / 新二进制度量 +1 / TPM 可读
+889	linux-ir-checklist.md	rule	给 audit.log 加 watch 后三种破坏各留 1 条但落三处（截断→新文件、改名→改名后路径、删除→已删除 inode）；文件 watch 对 rm 恒 +0，抓删除必须 watch 父目录；-W 后不能带 -w；enriched 下 nametype 要按 msg id 关联
+890	linux-ir-checklist.md	rule	audit.log 被删后无旁路副本：plugins.d 无 syslog.conf、journal _TRANSPORT=audit 为 0、messages/secure 为 0；space_left_action=SYSLOG 只是告警；判据是 readlink fd 有 (deleted) 且 pos 仍在涨
+891	linux-ir-checklist.md	rule	-e 2 写进 rules.d 即开机锁；加规则 rc=1、删规则与改档位 rc=255、restart rc=4；审计照常记；失败的篡改留 op=remove_rule res=0（res=0 试过没成功，res=1 真改过）；开机锁 AUID=unset，人工锁 AUID=root
+892	linux-ir-checklist.md	rule	augenrules 会把 -e 行挪到最后一行，所以 -e 2 写在首行后面规则仍加载；auditctl -R 逐行立即生效 rc=1 零输出且后续规则静默丢弃；排查要先问走的哪条加载路径
+893	linux-ir-checklist.md	rule	IMA 策略运行期写 policy 文件即生效（不用重启），只能写一次（二次 Device or resource busy），重启不留但 INTEGRITY_POLICY_RULE 记录留在审计里；写入语法与回读语法不同（FILE_MMAP→MMAP_CHECK）
+894	linux-ir-checklist.md	rule	IMA appraise 用 fowner 限定可安全验证拦截（EACCES + INTEGRITY_DATA op=appraise_data）；violations 不统计 appraise 拒绝；binary_runtime_measurements 的 stat 为 0 B 但 ascii 有数据，ls -l 判度量是假零
+895	windows-ir-automation.md	rule	声称空转/空闲基线前先列「触发周期 × Action 动作」矩阵；预热类周期性动作会让零活动口径失效，但以父进程为锚点的容器子进程计数不受污染（父进程是 powershell）⇒ 必须区分零派生与零活动；观测量取被测对象自身活动记录，阴阳成对（-NoWarm +0 / 带预热 +4）；修法加开关，Boot 保留一次预热
+896	windows-ir-automation.md	rule	LastRunTime 是调度器处理这一拍的时刻、不是任务启动时刻；LastTaskResult=0x800710E0 有两因（错过计划 / 电池策略静默拒跑，后者为推演未实测），错过计划这一因的线索是事件 id=153，判跑失败要看 id=201/102；导出 XML 后必查 DisallowStartIfOnBatteries；StartWhenAvailable 按周期选，日任务 True、分钟级任务 False
+897	kylin-kysec-and-cloudnative-forensics.md	rule	运行期 auditctl -e 0 只改实时档位、不改子系统是否初始化，kysec 拒绝照写 audit.log；零留痕只在引导参数 audit=0 路径成立；判有无记录只认 audit.log/journal 行数，不认 enabled
+898	kylin-kysec-and-cloudnative-forensics.md	rule	auditd 停掉不等于灭迹：journald 自持 audit netlink socket、rsyslog imjournal 再复制一份；audit.log 0 行但 journal/messages 有完整记录且永不回填；dmesg 0 行是假零；判「被停过」看 DAEMON_END + systemd Stopped，两个来源；发行版差异严禁互推
+899	kylin-kysec-and-cloudnative-forensics.md	rule	kmod 拒绝有第二个通道（dmesg printk），与 fpro 只进 audit.log 不同 ⇒ dmesg 有无 kysec 记录不能当统一判据；-n 报「模块名称错误」真因是设置时模块未加载，先 modprobe 再 -n 即正常，-f 只是替代路径，两条都 rc=0
+900	kylin-kysec-and-cloudnative-forensics.md	rule	KYSEC 类型号 1168 + 1450~1458 共 9 个；包内已有 6 个名字但从未写数字号，而 printk 打数字 ⇒ 按名字查恒 0；VERIFY/PBLK/AVC 为零命中，pblk 有号无入口
+901	kylin-kysec-and-cloudnative-forensics.md	rule	kysec_set 的 rc=0 不算成功（-n 模块名错误、exectl -v none 无效参数都返回 0 但值不变）；成败只能读回 kysec_get，清零用 -c 不是 -v none
+902	audit-coverage-and-evidence-loss.md	rule	v2.9.139 新增 §五 5.1
+903	audit-coverage-and-evidence-loss.md	rule	v2.9.139 新增 §五 5.2
+904	audit-coverage-and-evidence-loss.md	rule	v2.9.139 新增 §五 5.3
+905	audit-coverage-and-evidence-loss.md	rule	v2.9.139 新增 §五 5.4
+906	audit-coverage-and-evidence-loss.md	rule	v2.9.139 新增 §五 5.5
+907	audit-coverage-and-evidence-loss.md	rule	v2.9.140 新增 §五 5.6
+908	audit-coverage-and-evidence-loss.md	rule	v2.9.140 新增 §五 5.6
+909	audit-coverage-and-evidence-loss.md	rule	v2.9.140 新增 §五 5.7
+910	audit-coverage-and-evidence-loss.md	rule	v2.9.140 新增 §五 5.8
+911	audit-coverage-and-evidence-loss.md	rule	v2.9.140 新增 §五 5.9
+912	audit-coverage-and-evidence-loss.md	rule	v2.9.140 新增 §五 5.10
+913	audit-coverage-and-evidence-loss.md	rule	v2.9.141 新增 §六 6.1
+914	audit-coverage-and-evidence-loss.md	rule	v2.9.141 新增 §六 6.2
+915	audit-coverage-and-evidence-loss.md	rule	v2.9.141 新增 §六 6.4
+916	audit-coverage-and-evidence-loss.md	rule	v2.9.141 新增 §六 6.3
+917	audit-coverage-and-evidence-loss.md	rule	v2.9.141 新增 §六 6.5
+918	audit-coverage-and-evidence-loss.md	rule	v2.9.141 新增 §六 6.6
+919	audit-coverage-and-evidence-loss.md	rule	v2.9.141 新增 §六 6.7
+920	audit-coverage-and-evidence-loss.md	rule	v2.9.142 新增 §七 7.1
+921	audit-coverage-and-evidence-loss.md	rule	v2.9.142 新增 §七 7.2
+922	audit-coverage-and-evidence-loss.md	rule	v2.9.142 新增 §七 7.3
+923	audit-coverage-and-evidence-loss.md	rule	v2.9.142 新增 §七 7.4
+924	audit-coverage-and-evidence-loss.md	rule	v2.9.143 新增 §八 8.1
+925	audit-coverage-and-evidence-loss.md	rule	v2.9.143 新增 §八 8.2
+926	audit-coverage-and-evidence-loss.md	rule	v2.9.143 新增 §八 8.3
+927	acceptance-criteria-selfcheck.md	rule	v2.9.144 新增 §五nonies
+928	acceptance-criteria-selfcheck.md	rule	v2.9.145 新增 §五decies
+929	acceptance-criteria-selfcheck.md	rule	v2.9.146 新增 §五decies.6
+930	acceptance-criteria-selfcheck.md	rule	v2.9.146 新增 §五decies.7
+931	acceptance-criteria-selfcheck.md	rule	v2.9.147 新增 §五decies.8
+932	acceptance-criteria-selfcheck.md	rule	v2.9.147 新增 §五decies.9
+933	acceptance-criteria-selfcheck.md	rule	v2.9.148 新增 §五undecies.1
+934	audit-coverage-and-evidence-loss.md	rule	v2.9.148 新增 §十一.1
+935	acceptance-criteria-selfcheck.md	rule	v2.9.149 新增 §五undecies.6
+936	acceptance-criteria-selfcheck.md	rule	v2.9.149 新增 §五undecies.7
+937	acceptance-criteria-selfcheck.md	rule	v2.9.150 新增 §五duodecies.1
+938	acceptance-criteria-selfcheck.md	rule	v2.9.152 新增 §五terdecies.1
+939	acceptance-criteria-selfcheck.md	rule	v2.9.152 新增 §五terdecies.2
+940	acceptance-criteria-selfcheck.md	rule	v2.9.152 新增 §五terdecies.3
+941	database-forensics.md	rule	v2.9.153 新增 §17 订正段
+942	database-forensics.md	rule	v2.9.153 新增 §17 口令脱敏段
+943	database-forensics.md	rule	v2.9.153 新增 §17 失败登录段
+944	database-forensics.md	rule	v2.9.154 新增 §18 自校验段
+945	database-forensics.md	rule	v2.9.154 新增 §18 删记录段
+946	database-forensics.md	rule	v2.9.154 新增 §18 移文件段
+947	database-forensics.md	rule	v2.9.154 新增 §18 时间窗段
+948	database-forensics.md	rule	v2.9.155 新增 §19.1 轮转形态
+949	database-forensics.md	rule	v2.9.155 新增 §19.2 旧判据作废
+950	database-forensics.md	rule	v2.9.155 新增 §19.3 删文件痕迹
+951	database-forensics.md	rule	v2.9.155 新增 §19.4 封口文件可改
+952	database-forensics.md	rule	v2.9.155 新增 §19.5 编号撞车
+953	database-forensics.md	rule	v2.9.156 新增 §20.1 校验值按类型分档
+954	database-forensics.md	rule	v2.9.156 新增 §20.2 判空陷阱
+955	database-forensics.md	rule	v2.9.156 新增 §20.3 无校验值行可等长改
+956	database-forensics.md	rule	v2.9.156 新增 §20.5 时间戳不覆盖
+957	database-forensics.md	rule	v2.9.156 新增 §20.4 阳性对照 f 是标签
+958	database-forensics.md	rule	v2.9.157 新增 §21.2 字段数是校验闸门
+959	database-forensics.md	rule	v2.9.157 新增 §21.2 反向不补算
+960	database-forensics.md	rule	v2.9.157 新增 §21.3 flag 单条隐身
+961	database-forensics.md	rule	v2.9.157 新增 §21.4 未定义字段数段隐身
+962	database-forensics.md	rule	v2.9.157 新增 §21.5 len 双态后果
+963	database-forensics.md	rule	v2.9.157 新增 §21.6 留存时间不单独触发
+964	database-forensics.md	rule	v2.9.157 新增 §21.6 超空间逐条删
+965	database-forensics.md	rule	v2.9.157 新增 §21.7 幽灵 inode
+966	database-forensics.md	rule	v2.9.157 新增 §21.8 csv 不改变落盘
+967	database-forensics.md	rule	v2.9.157 新增 §21.9 时间线精度与锚点
+968	database-forensics.md	rule	v2.9.158 新增 §22.1 fields 不是事件类型
+969	database-forensics.md	rule	v2.9.158 新增 §22.2 13/15 双格式与单向开关
+970	database-forensics.md	rule	v2.9.158 新增 §22.3 校验值参与比对但不可离线复算
+971	database-forensics.md	rule	v2.9.159 新增 §23.1 fields 改大即清空整个文件
+972	database-forensics.md	rule	v2.9.159 新增 §23.2 校验值前缀改 1 字节即免检
+973	database-forensics.md	rule	v2.9.159 新增 §23.3 清空发生在读完之后
+974	database-forensics.md	rule	v2.9.160 新增 §24.1 封存件改 fields 只截断不清空
+975	database-forensics.md	rule	v2.9.160 新增 §24.2 fields=12 字段左移一格
+976	database-forensics.md	rule	v2.9.160 新增 §24.3 分界是解析成败不是改大改小
+977	database-forensics.md	rule	v2.9.160 新增 §24.4 三参 pg_query_audit 查副本
+978	database-forensics.md	rule	v2.9.161 新增 §25.1 13 字段记录只有 13 安全
+979	database-forensics.md	rule	v2.9.161 新增 §25.2 错位是值右错一格（订正左移）
+980	database-forensics.md	rule	v2.9.161 新增 §25.3 13→15 伪造 verify_result=false
+981	database-forensics.md	rule	v2.9.161 新增 §25.4 len-69 的前提是 len 未改
+982	database-forensics.md	rule	v2.9.162 新增 §26.1 伪造值来自上一次查询的输出
+983	database-forensics.md	rule	v2.9.162 新增 §26.2 len 分档 -1 即失效
+984	database-forensics.md	rule	v2.9.162 新增 §26.3 三参副本同样被污染
+985	database-forensics.md	rule	v2.9.162 新增 §26.4 往返完全可逆
+986	database-forensics.md	rule	v2.9.163 新增 §27.1 只有 15 这一档能造伪造
+987	database-forensics.md	rule	v2.9.163 新增 §27.2 len 只能改小
+988	database-forensics.md	rule	v2.9.163 新增 §27.3 落点够不到 sha_code
+989	database-forensics.md	rule	v2.9.163 新增 §27.4 重复取样会偶发回落
+990	database-forensics.md	rule	v2.9.164 新增 §28.1 len 减 1 字节即降级
+991	database-forensics.md	rule	v2.9.164 新增 §28.2 空串三档与机制
+992	database-forensics.md	rule	v2.9.164 新增 §28.3 连接形态改变读数
+993	database-forensics.md	rule	v2.9.164 新增 §28.4 列清单换形态
+994	database-forensics.md	rule	v2.9.165 新增 §29.1 select * 恒给 36 55
+995	database-forensics.md	rule	v2.9.165 新增 §29.2 与重量级预热无关
+996	database-forensics.md	rule	v2.9.165 新增 §29.3 同一档两种格式后果不同
+997	database-forensics.md	rule	v2.9.165 新增 §29.4 fields 改大的两种结局
+998	database-forensics.md	rule	v2.9.166 新增 §30.1 活动件清空重建
+999	database-forensics.md	rule	v2.9.166 新增 §30.2 读触发
+1000	database-forensics.md	rule	v2.9.166 新增 §30.3 对照组
+1001	database-forensics.md	rule	v2.9.166 新增 §30.4 判据分叉
+1002	database-forensics.md	rule	v2.9.167 新增 §31.1 解析成败分界
+1003	database-forensics.md	rule	v2.9.167 新增 §31.2 pg_log 重建次数
+1004	database-forensics.md	rule	v2.9.167 新增 §31.3 mtime 不触发
+1005	database-forensics.md	rule	v2.9.167 新增 §31.4 判据修订
+1006	database-forensics.md	rule	v2.9.168 新增 §32.1 len 改大也重建
+1007	database-forensics.md	rule	v2.9.168 新增 §32.2 pg_log 粒度
+1008	database-forensics.md	rule	v2.9.168 新增 §32.3 总表
+1009	database-forensics.md	rule	v2.9.169 新增 §33.1 值右错一格
+1010	database-forensics.md	rule	v2.9.169 新增 §33.2 三样健康指标全过
+1011	database-forensics.md	rule	v2.9.170 新增 §34.1 fields 改小是降级不是安全
+1012	database-forensics.md	rule	v2.9.170 新增 §34.2 中间档不是单调的
+1013	database-forensics.md	rule	v2.9.170 新增 §34.3 pg_log 痕迹的寿命
+1014	database-forensics.md	rule	v2.9.170 新增 §34.4 审计不走流复制
+1015	database-forensics.md	rule	v2.9.170 新增 §34.5 备库审计是冻结快照
+1016	database-forensics.md	rule	v2.9.171 新增 §35.1 坏档位全表
+1017	database-forensics.md	rule	v2.9.171 新增 §35.2 failover 的审计足迹
+1018	database-forensics.md	rule	v2.9.171 新增 §35.3 failover 后能读不能写
+1019	database-forensics.md	rule	v2.9.172 新增 §36.1 switchover 的假成功
+1020	database-forensics.md	rule	v2.9.172 新增 §36.2 主库宕机不自动切换
+1021	database-forensics.md	rule	v2.9.173 新增 §37.1 most_available_sync 救不了写挂住
+1022	database-forensics.md	rule	v2.9.173 新增 §37.2 Need repair 自动恢复
+1023	database-forensics.md	rule	v2.9.173 新增 §37.3 强杀不毁审计文件
+1024	database-forensics.md	rule	v2.9.174 新增 §38.1 同源重叠 vs 并行重叠
+1025	database-forensics.md	rule	v2.9.174 新增 §38.4 真 kill -9 不毁文件
+1026	database-forensics.md	rule	v2.9.175 新增 §39.1 CM 部署模型判据（源码，未实测）
+1027	database-forensics.md	rule	v2.9.175 新增 §39.2 合并前必须对时
+1028	database-forensics.md	rule	v2.9.176 新增 §40.1 CM 集群干净切换只提升方留痕
+1029	database-forensics.md	rule	v2.9.176 新增 §40.2 装 CM 后强杀主库 16 秒自动 failover
+1030	database-forensics.md	rule	v2.9.176 新增 §40.3 detail_info 分 switchover/failover
+1031	database-forensics.md	rule	v2.9.176 新增 §40.4 kill cm_server 不切 dn
+1032	database-forensics.md	rule	v2.9.176 新增 §40.5 强杀零留痕与文件续写
+1033	database-forensics.md	rule	v2.9.176 新增 §40.6 两节点审计零重叠
+1034	database-forensics.md	rule	v2.9.176 新增 §40.7 detail_info 造假交集
+1035	database-forensics.md	rule	v2.9.176 新增 §40.8 备库只写心跳
+1036	field-verified-baseline.md	rule	v2.9.179 新增 §41.1 审计记录物理结构订正
+1037	field-verified-baseline.md	rule	v2.9.179 新增 §41.2 断电不留痕
+1038	field-verified-baseline.md	rule	v2.9.179 新增 §41.3 关机序列判断电
+1039	field-verified-baseline.md	rule	v2.9.179 新增 §41.4 journal 假零与 pg_log 分工
+1040	field-verified-baseline.md	rule	v2.9.179 新增 §41.5 still running 回填
+1041	field-verified-baseline.md	rule	v2.9.180 新增 §42 停库方式的可区分性
+1042	field-verified-baseline.md	rule	v2.9.181 新增 §43.1 分区不是双主
+1043	field-verified-baseline.md	rule	v2.9.181 新增 §43.2 failover 刷 11 条未服务
+1044	field-verified-baseline.md	rule	v2.9.181 新增 §43.2 两轮条数 11 vs 6
+1045	field-verified-baseline.md	rule	v2.9.181 新增 §43.3 丢 3 行审计零记录
+1046	field-verified-baseline.md	rule	v2.9.181 新增 §43.4 停服侧审计静止
+1047	field-verified-baseline.md	rule	v2.9.181 新增 §43.5 CREATE TABLE 不留审计
+1048	field-verified-baseline.md	rule	v2.9.181 新增 §43.5 重建不抹历史
+1049	field-verified-baseline.md	rule	v2.9.181 新增 §43.5 system_stop 是 CM 停的
+1050	field-verified-baseline.md	rule	v2.9.182 新增 §44.1 只杀 cm_server 1 秒补回
+1051	field-verified-baseline.md	rule	v2.9.182 新增 §44.2 全灭期间主库照写
+1052	field-verified-baseline.md	rule	v2.9.182 新增 §44.3/44.4 审计零记录只有 cm_ctl 说得出
+1053	field-verified-baseline.md	rule	v2.9.182 新增 §44.5 全灭时长 = 60 减秒数
+1054	field-verified-baseline.md	rule	v2.9.182 新增 §44.6 cron 记录 ≠ 重启过
+1055	field-verified-baseline.md	rule	v2.9.182 新增 §44.7 备库不提升（有边界）
+1056	field-verified-baseline.md	rule	v2.9.183 新增 §45.2 syncmaster standalone 是降级判据
+1057	field-verified-baseline.md	rule	v2.9.183 新增 §45.1 写挂住说明 CM 不在
+1058	field-verified-baseline.md	rule	v2.9.183 新增 §45.4 CM 恢复即 Pending
+1059	field-verified-baseline.md	rule	v2.9.183 新增 §45.3 降级提交丢 42 行
+1060	field-verified-baseline.md	rule	v2.9.183 新增 §45.5 audit_dml_state 默认 0
+1061	field-verified-baseline.md	rule	v2.9.183 新增 §45.6 gs_ctl Normal 不能证明能写
+1062	field-verified-baseline.md	rule	v2.9.184 新增 §46.6 obd 缓存状态不可信
+1063	field-verified-baseline.md	rule	v2.9.184 新增 §46.2 .aud 文件数=启动次数
+1064	field-verified-baseline.md	rule	v2.9.184 新增 §46.2 落盘审计开不起来（三层排除）
+1065	field-verified-baseline.md	rule	v2.9.184 新增 §46.2 config.yaml ≠ 启动参数
+1066	field-verified-baseline.md	rule	v2.9.184 新增 §46.2 CE 无 Oracle 模式/AUDIT 语句
+1067	field-verified-baseline.md	rule	v2.9.184 新增 §46.3 内存审计 2 分钟窗口
+1068	field-verified-baseline.md	rule	v2.9.184 新增 §46.3 重启清零
+1069	field-verified-baseline.md	rule	v2.9.184 新增 §46.4 CLIENT_IP vs USER_CLIENT_IP
+1070	field-verified-baseline.md	rule	v2.9.184 新增 §46.5 失败登录只在 observer.log
+1071	field-verified-baseline.md	rule	v2.9.185 新增 §47.1 2 副本停一台即全停
+1072	field-verified-baseline.md	rule	v2.9.185 新增 §47.2 GV$ 实时聚合
+1073	field-verified-baseline.md	rule	v2.9.185 新增 §47.3 svr_ip 是接入点
+1074	field-verified-baseline.md	rule	v2.9.185 新增 §47.4 V$/GV$ 归属对照
+1075	field-verified-baseline.md	rule	v2.9.185 新增 §47.5 重启被内部 SQL 灌满
+1076	field-verified-baseline.md	rule	v2.9.185 新增 §47.6 未重启那台也被覆盖
+1077	field-verified-baseline.md	rule	v2.9.185 新增 §47.7 observer.log 无 SQL 正文
+1078	field-verified-baseline.md	rule	v2.9.185 新增 §47.8 失败登录只落被连那台
+1079	field-verified-baseline.md	rule	v2.9.185 新增 §47.9 日志错误码 -4043
+1080	field-verified-baseline.md	rule	v2.9.185 新增 §47.10 多机 .aud 仍 0 字节
+1081	field-verified-baseline.md	rule	v2.9.193 新增 驱动目录被远程投递（拷贝侧，AddPrinterDrivers=0 不阻断）
+1082	field-verified-baseline.md	rule	v2.9.193 新增 成功投递零 869 / 成功写 Operational 316 / 两通道默认关
+1083	field-verified-baseline.md	rule	v2.9.193 新增 落地文件 mtime+ctime = 源文件时间
+1084	field-verified-baseline.md	rule	v2.9.194 新增 成功执行零 Admin / 316 同 DLL 双位
+1085	field-verified-baseline.md	rule	v2.9.194 新增 809~812 清理事件含 DLL 全路径
+1086	field-verified-baseline.md	rule	v2.9.194 新增 Old 目录异步清理 + Sysmon 假零
+1087	database-forensics.md	rule	v2.9.200 新增 备库审计两段结构（回放不写 dml_action）
+1088	database-forensics.md	rule	v2.9.200 新增 备库写尝试审计静默 · 只有 pg_log 25006
+1089	database-forensics.md	rule	v2.9.200 新增 set audit_dml_state 静默失败 55P02
+1090	windows-eventlog-forensics.md	rule	v2.9.202 新增 文件访问审计两层门：策略 Success + 无 SACL 仍 0 条（0/0/1 三档）
+1091	windows-eventlog-forensics.md	rule	v2.9.202 新增 4656 归 Handle Manipulation 子类别，不随 4663 出现
+1092	windows-eventlog-forensics.md	rule	v2.9.202 新增 Add-Content 追加前先读，只开读审计时「写」留下 ReadData
+1093	audit-coverage-and-evidence-loss.md	rule	v2.9.202 新增 /dev/log 归 journald，syslog 是下游副本，断档不回补
+1094	audit-coverage-and-evidence-loss.md	rule	v2.9.202 新增 stop rsyslog 静默无效（syslog.socket 拉回）
+1095	audit-coverage-and-evidence-loss.md	rule	v2.9.202 新增 业务写自有文件时 journalctl -u 只有生命周期行
+1096	audit-coverage-and-evidence-loss.md	rule	v2.9.202 新增 cron 记录按 unit 查，正文 grep 恒为 0
+1097	audit-coverage-and-evidence-loss.md	rule	v2.9.202 新增 转发队列：「接收端没收到」≠「源机没产生」，恢复后补投
+1098	windows-eventlog-forensics.md	rule	v2.10.1 新增 pConfigFile 才是加载点（纯远程一次完成）
+1099	windows-eventlog-forensics.md	rule	v2.10.1 新增 配置位指向不可达 UNC 时枚举驱动挂死
+1100	windows-eventlog-forensics.md	rule	v2.10.1 新增 Admin 808 不等于失败 + 清场先删驱动
+1101	identity-oauth-phishing-forensics.md	rule	v2.10.2 新增 设备码换令牌零事件（只有受害者一次 LOGIN）
+1102	identity-oauth-phishing-forensics.md	rule	v2.10.2 新增 按类型过滤 500 当 0 条＝假零；同意在 LOGIN.details
+1103	identity-oauth-phishing-forensics.md	rule	v2.10.2 新增 事件与保留期默认关；0 条先查开关
+1104	identity-oauth-phishing-forensics.md	rule	v2.10.2 新增 管理事件默认关且不记来源 IP
+1105	identity-oauth-phishing-forensics.md	rule	v2.10.2 新增 改密码踢不掉 refresh；logout 才 invalid_grant
+1106	virtualization-host-forensics.md	rule	v2.10.3 新增 覆盖层离线改磁盘⇒客机侧零记录；base 干净≠现状干净
+1107	audit-coverage-and-evidence-loss.md	rule	v2.10.4 新增 收集端 0 条三种成因：外送未配/级别过滤/设施无落地
+1108	audit-coverage-and-evidence-loss.md	rule	v2.10.5 新增 时区 vs 真偏移：换算 UTC 判别
+1109	audit-coverage-and-evidence-loss.md	rule	v2.10.5 新增 date set from A to B 自带偏移量但时间戳是改后
+1110	audit-coverage-and-evidence-loss.md	rule	v2.10.5 新增 ntpd 在跑≠已同步（stratum/refid/reftime）
+1111	audit-coverage-and-evidence-loss.md	rule	v2.10.5 新增 时钟跳变连带：服务自重启 / latest.log 不跟随
+1112	audit-coverage-and-evidence-loss.md	rule	v2.10.5 新增 规则在生效但配置查不到 = 运行态注入
+1113	audit-coverage-and-evidence-loss.md	rule	v2.10.5 新增 配置里有≠在生效；总数判生效会误判
+1114	audit-coverage-and-evidence-loss.md	rule	v2.10.5 新增 审计无记录≠没被改（只读与运行态不审计）
+1115	audit-coverage-and-evidence-loss.md	rule	v2.10.5 新增 changed configuration 的来源路径区分器
+1116	audit-coverage-and-evidence-loss.md	rule	v2.10.6 新增 NAT 后源端口被整体重写且偏移随机
+1117	audit-coverage-and-evidence-loss.md	rule	v2.10.6 新增 多台内网主机出网后源地址相同
+1118	audit-coverage-and-evidence-loss.md	rule	v2.10.6 新增 日志只记转换后的五元组
+1119	audit-coverage-and-evidence-loss.md	rule	v2.10.6 新增 会话表易失且按内网地址删不掉
+1120	audit-coverage-and-evidence-loss.md	rule	v2.10.7 新增 入向 DNAT 括号语义与出向相反
+1121	audit-coverage-and-evidence-loss.md	rule	v2.10.7 新增 日志在入向也只记转换后的目的
+1122	audit-coverage-and-evidence-loss.md	rule	v2.10.8 新增 内网访问自己外网地址默认不反射
+1123	audit-coverage-and-evidence-loss.md	rule	v2.10.8 新增 双向 NAT 让溯源归零
+1124	audit-coverage-and-evidence-loss.md	rule	v2.10.8 新增 UDP 转发只能分三步报
+1125	audit-coverage-and-evidence-loss.md	rule	v2.10.9 新增 四个像 CG 的都不是 CG
+1126	audit-coverage-and-evidence-loss.md	rule	v2.10.9 新增 Pro 降级机例外与 Secure Boot 排除法
+1127	audit-coverage-and-evidence-loss.md	rule	v2.10.10 新增 MSIX 存在性假零
+1128	audit-coverage-and-evidence-loss.md	rule	v2.10.10 新增 MSIX 四口径
+1129	audit-coverage-and-evidence-loss.md	rule	v2.10.10 新增 MSIX 装在WindowsApps之外
+1130	audit-coverage-and-evidence-loss.md	rule	v2.10.10 新增 MSIX 默认装不进去
+1131	audit-coverage-and-evidence-loss.md	rule	v2.10.10 新增 MSIX 进程树看不出
+1132	audit-coverage-and-evidence-loss.md	rule	v2.10.10 新增 MSIX 不继承提升
+1133	audit-coverage-and-evidence-loss.md	rule	v2.10.10 新增 MSIX 容器≠隔离
+1134	audit-coverage-and-evidence-loss.md	rule	v2.10.10 新增 MSIX 卸载可复活
+1135	audit-coverage-and-evidence-loss.md	rule	v2.10.10 新增 MSIX 4688假零
+1136	audit-coverage-and-evidence-loss.md	rule	v2.10.11 新增 缓解键全 ABSENT 不能判未缓解
+1137	audit-coverage-and-evidence-loss.md	rule	v2.10.11 新增 规则 Enabled 不等于生效
+1138	audit-coverage-and-evidence-loss.md	rule	v2.10.11 新增 spool 四个落地目录
+1139	audit-coverage-and-evidence-loss.md	rule	v2.10.11 新增 内置驱动无加载点
+1140	audit-coverage-and-evidence-loss.md	rule	v2.10.12 新增 签名包门槛是证书不是开发者模式
+1141	audit-coverage-and-evidence-loss.md	rule	v2.10.12 新增 Enterprise 与签发者无关
+1142	audit-coverage-and-evidence-loss.md	rule	v2.10.12 新增 卸载删 WindowsApps 但证书留
+1143	audit-coverage-and-evidence-loss.md	rule	v2.10.12 新增 两个错误码的分工
+1144	audit-coverage-and-evidence-loss.md	rule	v2.10.13 新增 publish 成功不等于进队列
+1145	audit-coverage-and-evidence-loss.md	rule	v2.10.13 新增 confirm ack 只证明 exchange 收到
+1146	audit-coverage-and-evidence-loss.md	rule	v2.10.13 新增 日志0条与ready0的两个误判
+1147	audit-coverage-and-evidence-loss.md	rule	v2.10.13 新增 面板深度是采样快照
+1148	audit-coverage-and-evidence-loss.md	rule	v2.10.13 新增 触发回执200不等于执行完
+1149	audit-coverage-and-evidence-loss.md	rule	v2.10.13 新增 调度中心0条结果不等于没执行
+1150	audit-coverage-and-evidence-loss.md	rule	v2.10.13 新增 有执行器日志不等于成功
+1151	audit-coverage-and-evidence-loss.md	rule	v2.10.13 新增 GLUE脚本在执行器落盘
+1152	audit-coverage-and-evidence-loss.md	rule	v2.10.14 新增 address_list 未回填的假触发失败
+1153	audit-coverage-and-evidence-loss.md	rule	v2.10.14 新增 handle_code=0 不等于还在跑
+1154	audit-coverage-and-evidence-loss.md	rule	v2.10.14 新增 真admin重启DB落库
+1155	audit-coverage-and-evidence-loss.md	rule	v2.10.14 新增 失败重试多条记录
+1156	audit-coverage-and-evidence-loss.md	rule	v2.10.14 新增 官方日志清理两面独立
+1157	audit-coverage-and-evidence-loss.md	rule	v2.10.14 新增 幽灵logId补报补不出
+1158	audit-coverage-and-evidence-loss.md	rule	v2.10.14 新增 源码落盘不等于执行成功
+1159	audit-coverage-and-evidence-loss.md	rule	v2.10.14 新增 收窄K4 GROOVY不落盘
+1160	audit-coverage-and-evidence-loss.md	rule	v2.10.14 新增 BEAN不落盘但执行了
+1161	audit-coverage-and-evidence-loss.md	rule	v2.10.14 新增 真实网络分区同族
+1162	audit-coverage-and-evidence-loss.md	rule	v2.10.14 新增 桩重启重新注册但记录清零
+1163	audit-coverage-and-evidence-loss.md	rule	v2.10.14 新增 回调超时两面错位
+1164	audit-coverage-and-evidence-loss.md	rule	v2.10.15 新增 双 admin 共享 DB 时「谁触发的」不可从 xxl_job_l
+1165	audit-coverage-and-evidence-loss.md	rule	v2.10.15 新增 alarm_status=2「告警成功」不等于邮件已投递（alarm
+1166	audit-coverage-and-evidence-loss.md	rule	v2.10.15 新增 两个 admin 同时在线，一次失败告警只投递一封（CAS 锁）
+1167	audit-coverage-and-evidence-loss.md	rule	v2.10.15 新增 SMTP 断链时 alarm_status=3，恢复后不会补发
+1168	audit-coverage-and-evidence-loss.md	rule	v2.10.15 新增 alarm_status=-1 锁定态是永久黑洞：持锁 admin 
+1169	audit-coverage-and-evidence-loss.md	rule	v2.10.15 新增 告警邮件正文只有 Alarm Job LogId，执行参数与结果要回
+1170	audit-coverage-and-evidence-loss.md	rule	v2.10.15 新增 Quartz RAMJobStore 重启清零，但上一轮 marke
+1171	audit-coverage-and-evidence-loss.md	rule	v2.10.15 新增 Quartz 默认零历史：没有 JobListener、没有 his
+1172	audit-coverage-and-evidence-loss.md	rule	v2.10.15 新增 Quartz misfire 补发是一串时间戳阶梯：fireTime
+1173	audit-coverage-and-evidence-loss.md	rule	v2.10.15 新增 调度器元数据 EXECUTED 只给本实例总数，不含被跳过次数与补发
+1174	audit-coverage-and-evidence-loss.md	rule	v2.10.15 新增 真跨主机分区下 admin handle_code=0，但另一台主机
+1175	audit-coverage-and-evidence-loss.md	rule	v2.10.15 新增 跨主机恢复后同一 logId 补报 200、日志条数不增（补报 ≠ 
+1176	audit-coverage-and-evidence-loss.md	rule	v2.10.15 新增 手动录入地址时 xxl_job_registry 0 条，但执行器照
+1177	audit-coverage-and-evidence-loss.md	rule	v2.10.15 新增 跨主机两面本地时间差 8 小时，未归一化会把同一事件读成两次
+1178	audit-coverage-and-evidence-loss.md	rule	v2.10.16 新增 Kafka acks=0 的「发送成功」只等于写进本机 TCP 发送
+1179	audit-coverage-and-evidence-loss.md	rule	v2.10.16 新增 Kafka 消费完成后消息仍在段文件里（与 RabbitMQ 队列语
+1180	audit-coverage-and-evidence-loss.md	rule	v2.10.16 新增 Kafka 一次 poll 整批提交：位点前进了不等于消息处理成功
+1181	audit-coverage-and-evidence-loss.md	rule	v2.10.16 新增 Kafka / RocketMQ 的 broker 日志都不记录消息
+1182	audit-coverage-and-evidence-loss.md	rule	v2.10.16 新增 Kafka 默认 auto.create.topics.enable
+1183	audit-coverage-and-evidence-loss.md	rule	v2.10.16 新增 Kafka 超过保留期后段文件被截成 0 字节但文件仍在
+1184	audit-coverage-and-evidence-loss.md	rule	v2.10.16 新增 Kafka 重启后历史消息仍全量可捞（与 Quartz RAMJob
+1185	audit-coverage-and-evidence-loss.md	rule	v2.10.16 新增 RocketMQ SEND_OK 带 msgId 与 queue，是
+1186	audit-coverage-and-evidence-loss.md	rule	v2.10.16 新增 RocketMQ 消费完成后消息仍在 commitlog 里，换新 
+1187	audit-coverage-and-evidence-loss.md	rule	v2.10.16 新增 RocketMQ 消费失败重投 reconsume=1，消息体原文保
+1188	audit-coverage-and-evidence-loss.md	rule	v2.10.16 新增 RocketMQ consumerProgress 的 Diff T
+1189	audit-coverage-and-evidence-loss.md	rule	v2.10.16 新增 RocketMQ commitlog 1 GiB 预分配，实际只占 
+1190	audit-coverage-and-evidence-loss.md	rule	v2.10.17 新增 Kafka 合并模式下 ISR 可以是冻结的旧值：杀 2 个 bro
+1191	audit-coverage-and-evidence-loss.md	rule	v2.10.17 新增 Kafka 的 `min.insync.replicas` 不足时不
+1192	audit-coverage-and-evidence-loss.md	rule	v2.10.17 新增 Kafka `acks=all` 的强度等于 `min.insync
+1193	audit-coverage-and-evidence-loss.md	rule	v2.10.17 新增 Kafka 的 ISR 收缩有窗口：进程死了不会立刻变，本例 10~
+1194	audit-coverage-and-evidence-loss.md	rule	v2.10.17 新增 Kafka `unclean.leader.election.ena
+1195	audit-coverage-and-evidence-loss.md	rule	v2.10.17 新增 Kafka 分区 `leader=-1` 只表示暂时没有可写 lea
+1196	audit-coverage-and-evidence-loss.md	rule	v2.10.17 新增 Kafka 多副本不改变「消费不删」：三份副本都还在
+1197	audit-coverage-and-evidence-loss.md	rule	v2.10.17 新增 Kafka 三份副本 `du` 差几十字节是索引文件，不是副本不一致
+1198	audit-coverage-and-evidence-loss.md	rule	v2.10.17 新增 Kafka 重启后「ISR 回到 3」与「字节追平」是两个指标
+1199	audit-coverage-and-evidence-loss.md	rule	v2.10.17 新增 Kafka 3.7 的 130 个 jar 里没有 `LeaderE
+1200	audit-coverage-and-evidence-loss.md	rule	v2.10.17 新增 RocketMQ `SYNC_MASTER` 下 `SEND_OK`
+1201	audit-coverage-and-evidence-loss.md	rule	v2.10.17 新增 RocketMQ 副本冻结后 HA 连接 21.7 秒才掉：「副本还
+1202	audit-coverage-and-evidence-loss.md	rule	v2.10.17 新增 RocketMQ 缺副本时不会出现 `FLUSH_SLAVE_TIM
+1203	audit-coverage-and-evidence-loss.md	rule	v2.10.17 新增 RocketMQ master 被 SIGKILL 后有 FIN，n
+1204	audit-coverage-and-evidence-loss.md	rule	v2.10.17 新增 RocketMQ master 假死（无 FIN）时路由保留到 13
+1205	audit-coverage-and-evidence-loss.md	rule	v2.10.17 新增 RocketMQ 写失败报文是故障形态的指纹：`No route i
+1206	audit-coverage-and-evidence-loss.md	rule	v2.10.17 新增 RocketMQ master 被剔除后，读和 admin 都静默退
+1207	audit-coverage-and-evidence-loss.md	rule	v2.10.17 新增 RocketMQ master 假死但仍在路由里时，消费卡在 0 条
+1208	audit-coverage-and-evidence-loss.md	rule	v2.10.17 新增 RocketMQ 的重投间隔是 `reconsumeTimes + 
+1209	audit-coverage-and-evidence-loss.md	rule	v2.10.17 新增 RocketMQ `%DLQ%` 的闸门在客户端 `maxRecon
+1210	audit-coverage-and-evidence-loss.md	rule	v2.10.18 新增 RocketMQ controller mode 的选主是秒级：SIGKILL master 后 1.2 秒新客户端即可写入
+1211	audit-coverage-and-evidence-loss.md	rule	v2.10.18 新增 ★「自动切换成功」不等于「业务恢复」：停机时长由客户端路由刷新周期决定
+1212	audit-coverage-and-evidence-loss.md	rule	v2.10.18 新增 ★ 同是「主挂了」，`SIGKILL` 与 `SIGSTOP` 的客户端报错形态完全不同，报错文字就是故障形态的指纹
+1213	audit-coverage-and-evidence-loss.md	rule	v2.10.18 新增 RocketMQ `SIGSTOP` 假死时选主要等心跳超时 11.1 秒，不是进程一停就切
+1214	audit-coverage-and-evidence-loss.md	rule	v2.10.18 新增 ★ 旧 master 回归与 `SIGCONT` 都会自动降为 SLAVE，没有出现双主
+1215	audit-coverage-and-evidence-loss.md	rule	v2.10.18 新增 DLedger（`enableDLegerCommitLog`）的 leader 被 kill 后 7.1 秒选出新 leader，term
+1216	audit-coverage-and-evidence-loss.md	rule	v2.10.18 新增 ★ DLedger 切换零丢数据：消费总数严格等于「预置 + 切换期间成功 + 后置」
+1217	audit-coverage-and-evidence-loss.md	rule	v2.10.18 新增 DLedger 的失败指纹是 `No route info of this topic`，与 controller mode 的 `conn
+1218	audit-coverage-and-evidence-loss.md	rule	v2.10.18 新增 ★★ RabbitMQ quorum queue 失去多数派时不报错、不 NACK、不快失败，而是把发布挂住（本例 49 142 ms）
+1219	audit-coverage-and-evidence-loss.md	rule	v2.10.18 新增 ★ quorum 少数派下发布挂起的时长 ≈ 多数派恢复时刻，不是固定超时
+1220	audit-coverage-and-evidence-loss.md	rule	v2.10.18 新增 ★ quorum 少数派期间 mgmt API 与 `rabbitmqctl list_queues` 都不出数，面板读数是空的
+1221	audit-coverage-and-evidence-loss.md	rule	v2.10.18 新增 ★★ 同一故障（3 副本杀到剩 1 台）下 classic 镜像照常服务，quorum 却挂起 —— 两族最本质的分界是有无多数派概念
+1222	audit-coverage-and-evidence-loss.md	rule	v2.10.18 新增 判 quorum 走 Raft 三件套（Raft State / log+commit index / term），判 classic 走镜
+1223	audit-coverage-and-evidence-loss.md	rule	v2.10.18 新增 ★ 客户端连的是不是 leader/master 本机，决定故障时「完全无感」还是「418 次重连失败」
+1224	audit-coverage-and-evidence-loss.md	rule	v2.10.18 新增 ★ `AMQPConnectionError` 的 `str()` 是空字符串，真正原因在 `args[0]`，只记 `str()` 等于把
+1225	audit-coverage-and-evidence-loss.md	rule	v2.10.19 新增 comsvcs MiniDump 出 triage dump（176KB/11 流/Flags 0x00200000）搜不到证据；MiniDumpWriteDump 0x2 才是 148MB 全内存
+1226	audit-coverage-and-evidence-loss.md	rule	v2.10.19 新增 仅 WinRM 登录 dump 里 NTLM 命中 0 处；控制台交互登录后同机同工具命中 3 处（间距 16 字节）
+1227	audit-coverage-and-evidence-loss.md	rule	v2.10.19 新增 WDigest 默认关闭在含有效对照的两组里明文均 0 命中，不能当保护生效证据
+1228	audit-coverage-and-evidence-loss.md	rule	v2.10.19 新增 PowerShell [Array]::IndexOf 对 148MB 数组静默返回 0，连 lsass.exe 都搜不到；须 C# 化并把已知串命中写成硬断言
+1229	audit-coverage-and-evidence-loss.md	rule	v2.10.19 新增 hostfwd 下 14 次 tcp_accept=OK 但 http 零字节；判据只能是应用层应答（WinRM 活时回 405）
+1230	audit-coverage-and-evidence-loss.md	rule	v2.10.19 新增 VSM 引导项缺 TPM 时 bootmgr 报 0xc0000189 且提示 blocked until reboot，重启无效；加 SMM 也不解决
+1231	audit-coverage-and-evidence-loss.md	rule	v2.10.19 新增 VMware 下 VMMonitorModeExtensions/SLAT 均 False，QEMU-KVM 下均 True；AvailableSecurityProperties 4,5,6 → 1,5
+1232	audit-coverage-and-evidence-loss.md	rule	v2.10.19 新增 空 NVRAM 仍能 starting Boot0002；ESP 的 BOOTX64.EFI 与 bootmgfw.efi 字节相同（c637ff8e），回退路径可自举
+1233	audit-coverage-and-evidence-loss.md	rule	v2.10.20 新增 未同步 mirror 被提升后 300 条全丢且 confirm 全成功（静默消失），只能靠 synchronised_slave_pids 判
+1234	audit-coverage-and-evidence-loss.md	rule	v2.10.20 新增 拒绝提升时队列 30 秒仍不可用并报 404 NOT_FOUND，属受控关闭的保护而非丢数据
+1235	audit-coverage-and-evidence-loss.md	rule	v2.10.20 新增 提升与否由死法×ha-promote-on-shutdown/failure 决定：受控默认不提升、崩溃默认提升
+1236	audit-coverage-and-evidence-loss.md	rule	v2.10.20 新增 空队列加 mirror 会瞬间同步（synced=2）造不出未同步；必须先灌数据再加 policy 才 synced=0
+1237	audit-coverage-and-evidence-loss.md	rule	v2.10.20 新增 已同步镜像杀 leader 后 2.5 秒切换、300 条零丢失，作对照基线
+1238	audit-coverage-and-evidence-loss.md	rule	v2.10.21 新增 prefetch 只约束 basic_consume，对 basic_get 完全无效：设 prefetch=1 仍拉走 50 条要先查消费方式
+1239	audit-coverage-and-evidence-loss.md	rule	v2.10.21 新增 未 ack 消息在连接关闭后全量 requeue 且逐条 redelivered；messages 在 unacked 期间不下降
+1240	audit-coverage-and-evidence-loss.md	rule	v2.10.21 新增 3.9.27 上 reject 与 nack 都递增 x-delivery-count 并在 delivery-limit 后死信，4.x 文档不可套用
+1241	audit-coverage-and-evidence-loss.md	rule	v2.10.21 新增 x-death 自带原队列/原因/次数/UTC/路由键，DLQ 突增必须先按 reason 分型再定方向
+1242	audit-coverage-and-evidence-loss.md	rule	v2.10.21 新增 pika 1.4.4 confirm_delivery 后发布仍返回 None，判成功只能靠异常、旧纪律继续适用
+1243	audit-coverage-and-evidence-loss.md	rule	v2.10.21 新增 mirror rejoin 丢弃本地 300 条过期副本，leader 全量重传队列全长 500 条（batch 4096），零重复零丢失
+1244	audit-coverage-and-evidence-loss.md	rule	v2.10.21 新增 5 节点集群不设 group-size 仍只有 3 副本，判冗余只认 quorum_status 成员列表
+1245	audit-coverage-and-evidence-loss.md	rule	v2.10.21 新增 杀 2 台在 3 副本静默挂起 49 142 ms、在 5 副本 0.34 s 可用，少数派是比例不是台数
+1246	audit-coverage-and-evidence-loss.md	rule	v2.10.21 新增 unclean=false 拒绝从 SyncStateSet 外选主，故障后 0/3 写入并报 No route info，属无主不可用而非数据丢失
+1247	audit-coverage-and-evidence-loss.md	rule	v2.10.21 新增 unclean=true 选落后副本为主后 3/3 可写，但 30 条独写消息三轮只见 14/2/19 条且复验不一致，定量丢失量标为未测
+1248	audit-coverage-and-evidence-loss.md	rule	v2.10.22 新增 unclean=true 且 slave 已移出 SyncStateSet 时，位点收敛后 30/30 全量不可读，可写不等于完整
+1249	audit-coverage-and-evidence-loss.md	rule	v2.10.22 新增 定量丢失量必须靠位点真值 + 空载对照 + 连续 3 次收敛 + 三组独立消费守恒，四者缺一即未测
+1250	audit-coverage-and-evidence-loss.md	rule	v2.10.22 新增 恢复窗口单次消费读数会从 2 漂到 19，位点收敛后归零，中间态机制未测不编造
+1251	audit-coverage-and-evidence-loss.md	rule	v2.10.22 新增 unclean=false 的无主只锁写入，位点与基线仍可读，got=0 是窗口内假零
+1252	audit-coverage-and-evidence-loss.md	rule	v2.10.22 新增 5.1.4 位点取法是 examineTopicStats → TopicStatsTable，没有 fetchPublishMessageQueues
+1253	audit-coverage-and-evidence-loss.md	rule	v2.10.22 新增 sh().strip() 吃尾空格让端口断言漏掉 9878，属检查器假 FAIL，改正则后 5 端口全 PASS
+1254	audit-coverage-and-evidence-loss.md	rule	v2.10.22 新增 汇总把 unclean=false 的 A 臂算成 loss 属自造假数据，排除后重算 loss=[30,30,30]
+1255	audit-coverage-and-evidence-loss.md	rule	v2.10.22 新增 路线 B 同机三 controller 实证：保 2/3 仍能选主，失多数派或全挂只丧失切换能力、路由仍在
+1256	audit-coverage-and-evidence-loss.md	rule	v2.10.23 新增 发布包零明文要三条独立证据链；检查器报的 61 处 FAIL 先按上下文定性再收窄判据
+1257	audit-coverage-and-evidence-loss.md	rule	v2.10.23 新增 凭据复验必须区分 tracked 与全工作区，发布包 0 命中才是外发判据
+1258	audit-coverage-and-evidence-loss.md	rule	v2.10.23 新增 死信生成要主题+配置回读+属性三证；10.1 s 是第 1 次重试间隔的实测值
+1259	audit-coverage-and-evidence-loss.md	rule	v2.10.23 新增 死信回灌是复制不是搬运；回执与集合守恒之外必须检查原主题总条数
+1260	audit-coverage-and-evidence-loss.md	rule	v2.10.23 新增 零结果先查工装与判据，禁止把工装缺陷写成被测系统能力边界
+1261	audit-coverage-and-evidence-loss.md	rule	v2.10.23 新增 原地转换被 409 等价性冲突拒绝；判迁移看 declare 返回与 type 回读
+1262	audit-coverage-and-evidence-loss.md	rule	v2.10.23 新增 就地迁移＝临时队列+两次 shovel+删旧建新；守恒需消息数+类型回读+body 集合
+1263	audit-coverage-and-evidence-loss.md	rule	v2.10.23 新增 ignore 模式分区后 split-brain 且需手工恢复；判分区用节点自视角+日志+Mnesia 事件
+1264	audit-coverage-and-evidence-loss.md	rule	v2.10.23 新增 压缩生效看段文件字节数，安全看三数守恒；配置回读与 SEND_OK 都不够
+1265	audit-coverage-and-evidence-loss.md	rule	v2.10.23 新增 FAIL 先证「该通过时能通过」；高风险实验要独立端口+限定接口+四层回滚
+1266	audit-coverage-and-evidence-loss.md	rule	v2.10.24 新增 同批记录两种隔离级别结论相反：判「有没有数据」先看隔离级别与位点
+1267	audit-coverage-and-evidence-loss.md	rule	v2.10.24 新增 事务中止是「盘上有、committed 读不到」，判据是 endTxnMarker 不是消费结果
+1268	audit-coverage-and-evidence-loss.md	rule	v2.10.24 新增 新消息消费不到先查悬挂事务：LSO 会连带挡住后续普通消息
+1269	audit-coverage-and-evidence-loss.md	rule	v2.10.24 新增 跨 topic 部分可见不是丢数据：先确认是否同一事务边界
+1270	audit-coverage-and-evidence-loss.md	rule	v2.10.24 新增 事务状态可离线判：isControl + endTxnMarker，grep 别带 isTransactional
+1271	audit-coverage-and-evidence-loss.md	rule	v2.10.24 新增 判事务状态用 describe 不用 list：list 会漏刚建的事务
+1272	audit-coverage-and-evidence-loss.md	rule	v2.10.24 新增 Fenced 不一定是双生产者：超时自动中止同样会 fence，数据已被丢弃
+1273	audit-coverage-and-evidence-loss.md	rule	v2.10.24 新增 Basic 是 Base64 不是加密：拿到即按明文处置并追溯私服地址
+1274	audit-coverage-and-evidence-loss.md	rule	v2.10.24 新增 凭据落点按四类形态搜，只搜 password= 会漏掉一半
+1275	audit-coverage-and-evidence-loss.md	rule	v2.10.24 新增 凭据文件默认 644：找到明文不等于控制住了访问
+1276	audit-coverage-and-evidence-loss.md	rule	v2.10.24 新增 配置里搜不到不等于没配过：history 与环境变量是另外两层
+1277	audit-coverage-and-evidence-loss.md	rule	v2.10.24 新增 抓包无 Authorization 不等于没配凭据：只能写未观察到
+1278	audit-coverage-and-evidence-loss.md	rule	v2.10.25 新增 附件类型只看魔数，扩展名可完全对调
+1279	audit-coverage-and-evidence-loss.md	rule	v2.10.25 新增 宏判定只看 zip 条目，不需要 Office
+1280	audit-coverage-and-evidence-loss.md	rule	v2.10.25 新增 条目分隔符是版本行为，判真 OOXML 看 Content_Types
+1281	audit-coverage-and-evidence-loss.md	rule	v2.10.25 新增 LNK 无 Tracker 是常态，不能当作清理证据
+1282	audit-coverage-and-evidence-loss.md	rule	v2.10.25 新增 挂载痕迹在注册表里，卸载不清；值形态区分固定卷与光驱
+1283	audit-coverage-and-evidence-loss.md	rule	v2.10.25 新增 下载来源看 ADS，不看属主和时间
+1284	audit-coverage-and-evidence-loss.md	rule	v2.10.25 新增 WPS 存过会留 WpsCustomData / ETExtData
+1285	audit-coverage-and-evidence-loss.md	rule	v2.10.25 新增 .docx 也可能是 OLE：扩展名不等于容器
+1286	audit-coverage-and-evidence-loss.md	rule	v2.10.25 新增 is_zipfile 有假阳性，判容器先看魔数
+1287	audit-coverage-and-evidence-loss.md	rule	v2.10.25 新增 ProgID 会被冒充，判办公软件看安装目录与 CLSID
+1288	audit-coverage-and-evidence-loss.md	rule	v2.10.25 新增 .xlsm 不等于有宏，判宏看条目
+1289	audit-coverage-and-evidence-loss.md	rule	v2.10.25 新增 dmarc=pass 只代表对齐，不代表域被授权
+1290	audit-coverage-and-evidence-loss.md	rule	v2.10.25 新增 adkim/aspf 能把 dmarc 结论整体翻转，必须读出来
+1291	audit-coverage-and-evidence-loss.md	rule	v2.10.25 新增 dmarc=none 是没查到，不是通过
+1292	audit-coverage-and-evidence-loss.md	rule	v2.10.25 新增 AR 缺 dkim= 不代表没签名，签名要另找签名方日志
+1293	audit-coverage-and-evidence-loss.md	rule	v2.10.25 新增 dmarc=fail 是评估，邮件被不被拒看接收方策略
+1294	audit-coverage-and-evidence-loss.md	rule	v2.10.25 新增 签没签看签名方日志；NO_SIG 先查 milter 活没活
+1295	audit-coverage-and-evidence-loss.md	rule	v2.10.25 新增 milter 静默失效有多条痕迹，邮件 250 不代表链路健康
+1296	audit-coverage-and-evidence-loss.md	rule	v2.10.25 新增 opendmarc 默认忽略回环，IgnoreHosts 接文件路径
+1297	audit-coverage-and-evidence-loss.md	rule	v2.10.26 新增 DMARC 结论可单独由 DKIM 严格对齐决定，aspf 无 SPF 时不起作用
+1298	audit-coverage-and-evidence-loss.md	rule	v2.10.26 新增 三值失败形态与拒绝阶段不同，tempfail 不入队
+1299	audit-coverage-and-evidence-loss.md	rule	v2.10.26 新增 dkim= 有无由 InternalHosts 决定，Mode 只是开关
+1300	audit-coverage-and-evidence-loss.md	rule	v2.10.26 新增 写穿 symlink 会造 dmarc=none 假象，显式 dig 会掩盖
+1301	audit-coverage-and-evidence-loss.md	rule	v2.10.26 新增 SPFSelfValidate 对 loopback 无条件 pass，是假 PASS
+1302	audit-coverage-and-evidence-loss.md	rule	v2.10.26 新增 Tracker 有无取决于生成器/OS/完整度，不可跨系统外推
+1303	audit-coverage-and-evidence-loss.md	rule	v2.10.26 新增 8 条裸 API 下载不写 MOTW，无 ADS 不等于非下载
+1304	audit-coverage-and-evidence-loss.md	rule	v2.10.27 新增 回环实验测不到按来源放行的拒绝分支，必须双机对照
+1305	audit-coverage-and-evidence-loss.md	rule	v2.10.27 新增 回环的 spf=pass 是假 PASS，跨机才真查 SPF
+1306	audit-coverage-and-evidence-loss.md	rule	v2.10.27 新增 策略与降级形态可跨机外推，来源相关控制不可
+1307	audit-coverage-and-evidence-loss.md	rule	v2.10.27 新增 250≠送达；立刻双 bounce 会让队列变空，队列空不能反推没发过
+1308	audit-coverage-and-evidence-loss.md	rule	v2.10.27 新增 dnf 没有 history clear 子命令，真实清理是删 sqlite 三件套
+1309	audit-coverage-and-evidence-loss.md	rule	v2.10.27 新增 空 history 不等于没装过，重建空库本身就是清理痕迹
+1310	audit-coverage-and-evidence-loss.md	rule	v2.10.28 新增 台账目录不等于实体全集，判不存在要四路合一且回读历史真值
+1311	audit-coverage-and-evidence-loss.md	rule	v2.10.28 新增 跨发行版跨 patch 跨 OTP 可成集群且业务读写可用，版本差不是障碍
+1312	audit-coverage-and-evidence-loss.md	rule	v2.10.28 新增 完全分区全停不能套到 2v1，2v1 下多数派继续服务
+1313	audit-coverage-and-evidence-loss.md	rule	v2.10.28 新增 running 只代表分布层连通，恢复必须逐节点判活，自动恢复不保证
+1314	audit-coverage-and-evidence-loss.md	rule	v2.10.28 新增 显式元包把 21 包撑成 170 包，元包未装不等于运行时没装
+1315	audit-coverage-and-evidence-loss.md	rule	v2.10.28 新增 跨机集群的七处零结果全是工装自造，先查检查器再查被测系统
+1316	audit-coverage-and-evidence-loss.md	rule	v2.10.29 新增 eBPF 隐藏进程在内核 5.15 可复现，判「隐藏」必须三态对照而非单次读数
+1317	audit-coverage-and-evidence-loss.md	rule	v2.10.29 新增 readdir 全漏不代表进程不存在，直接路径与 kill -0 才是判活基准
+1318	audit-coverage-and-evidence-loss.md	rule	v2.10.29 新增 cgroup 是绕过 readdir 隐藏的独立视图，命中即强旁证
+1319	audit-coverage-and-evidence-loss.md	rule	v2.10.29 新增 eBPF 自身审计（基线增量 + link 数 + 内核告警）比按名字猜更可靠
+1320	audit-coverage-and-evidence-loss.md	rule	v2.10.29 新增 d_reclen 自洽校验字节级可复算且正常系统零误报，是隐藏检测的最小判据
+1321	audit-coverage-and-evidence-loss.md	rule	v2.10.29 新增 eBPF「加载成功」不等于「全部 hook 生效」，必须断言 link 条数
+1322	audit-coverage-and-evidence-loss.md	rule	v2.10.29 新增 core_pattern 的 |/ handler 以 root 在宿主 init ns 执行，是提权与逃逸的关键一环
+1323	audit-coverage-and-evidence-loss.md	rule	v2.10.29 新增 内核在写入不安全 core_pattern 时即告警，但无告警不能反推未被改过
+1324	audit-coverage-and-evidence-loss.md	rule	v2.10.29 新增 「日志没有 segfault」不能证明没有崩溃，痕迹随 core_pattern 指向而变
+1325	audit-coverage-and-evidence-loss.md	rule	v2.10.29 新增 autoheal 下多数派 cluster_status 会挂住，与 pause_minority 现象反向
+1326	audit-coverage-and-evidence-loss.md	rule	v2.10.29 新增 autoheal 恢复不重启进程，uptime 不能当愈合判据
+1327	audit-coverage-and-evidence-loss.md	rule	v2.10.30 新增 pause_if_all_down 的节点列表是映射不是列表，配置失败痕迹只在 stdout 日志
+1328	audit-coverage-and-evidence-loss.md	rule	v2.10.30 新增 pause_if_all_down 只在列出的节点全部不可见时停服，部分可见照常服务
+1329	audit-coverage-and-evidence-loss.md	rule	v2.10.30 新增 cluster_status 挂住有三种成因，不能反推分区角色
+1330	audit-coverage-and-evidence-loss.md	rule	v2.10.30 新增 网络隔离必须双向断言 + 对照臂，否则分区可能没真注入
+1331	audit-coverage-and-evidence-loss.md	rule	v2.10.30 新增 ISR 等于 min.insync.replicas 时事务仍可提交
+1332	audit-coverage-and-evidence-loss.md	rule	v2.10.30 新增 事务失败点在协调层不在数据层，报错文字可区分
+1333	audit-coverage-and-evidence-loss.md	rule	v2.10.30 新增 悬挂事务不报错只截断，取证必须标明 isolation.level
+1334	audit-coverage-and-evidence-loss.md	rule	v2.10.30 新增 扫描器输出不可直接采信，6 类命中是环境常态
+1335	audit-coverage-and-evidence-loss.md	rule	v2.10.30 新增 声明过期是系统性漂移，机检只保证不漏项与不回退
+1336	audit-coverage-and-evidence-loss.md	rule	v2.10.31 新增 ha-sync-batch-size 是 policy key，且对同步耗时无可测影响
+1337	audit-coverage-and-evidence-loss.md	rule	v2.10.31 新增 「版本移除」不是「环境不具备」，两条独立证据才判得准
+1338	audit-coverage-and-evidence-loss.md	rule	v2.10.31 新增 离线 PSL 快照滞后可量化，34% 的后缀不在其中
+1339	audit-coverage-and-evidence-loss.md	rule	v2.10.31 新增 private 段是否计入改变对齐结论，必须显式声明口径
+1340	audit-coverage-and-evidence-loss.md	rule	v2.10.31 新增 「发送成功」不等于「数据落地」，投递实验必须回读断言
+1341	audit-coverage-and-evidence-loss.md	rule	v2.10.32 新增 扫描器召回可测：三臂法 + 逐行 diff，命中看增量
+1342	audit-coverage-and-evidence-loss.md	rule	v2.10.32 新增 「解析不出持有者」不等于「无主」，更不等于「恶意」
+1343	audit-coverage-and-evidence-loss.md	rule	v2.10.32 新增 「被接受」只证明存进去了，「被拒」不证明版本删了
+1344	audit-coverage-and-evidence-loss.md	rule	v2.10.33 新增 容器内崩溃能逃逸，但只有子进程会触发；PID 1 不产生 core
+1345	audit-coverage-and-evidence-loss.md	rule	v2.10.33 新增 两个 pid 字段不一致，就是「崩溃发生在容器里」的硬证据
+1346	audit-coverage-and-evidence-loss.md	rule	v2.10.33 新增 sysctl 是全局的，容器隔离不了它；ro 挂载是唯一拦阻
+1347	audit-coverage-and-evidence-loss.md	rule	v2.10.33 新增 三台同挂时全部停服，指纹与少数派停服相同，只能靠拓扑区分
+1348	audit-coverage-and-evidence-loss.md	rule	v2.10.33 新增 「多数派显示都在跑」不等于「每台都在服务」
+1349	audit-coverage-and-evidence-loss.md	rule	v2.10.33 新增 「Starting node ...」不等于节点在服务，恢复只认端口
+1350	audit-coverage-and-evidence-loss.md	rule	v2.10.34 新增 autoheal 不会让全员自动回来；「端口在听」不等于在服务
+1351	database-forensics.md	rule	v2.10.34 新增 配置读回一致不等于有日志，必须三处交叉验证
+1352	database-forensics.md	rule	v2.10.34 新增 「日志截断」是 MariaDB 语义，MySQL 上不能这样解释
+1353	audit-coverage-and-evidence-loss.md	rule	v2.10.34 新增 扫描器要跑在宿主 ns；差集两视图的 pid 编号体系必须一致
+1354	audit-coverage-and-evidence-loss.md	rule	v2.10.34 新增 删库不等于删痕；判据要看 ID 起点与 dnf.log 时间线
+1355	audit-coverage-and-evidence-loss.md	rule	v2.10.35 新增 ISR 掉与生产中断不能区分故障性质
+1356	audit-coverage-and-evidence-loss.md	rule	v2.10.35 新增 端口消失=真死；T 状态+端口在听+僵尸连接=假死
+1357	audit-coverage-and-evidence-loss.md	rule	v2.10.35 新增 命令卡住可以是对端假死的指纹，不是网络慢
+1358	supply-chain-forensics.md	rule	v2.10.36 新增 两家认证头不同；pip 一条命令就能打出明文
+1359	supply-chain-forensics.md	rule	v2.10.36 新增 600 挡住跨用户；环境变量对同机 root 仍可见
+1360	supply-chain-forensics.md	rule	v2.10.36 新增 镜像类分诊别只靠 file；条目数要写清工具
+1361	supply-chain-forensics.md	rule	v2.10.36 新增 扫不出先看边距；PDF 内嵌靠渲染解码
+1362	remote-ops-and-transfer.md	rule	v2.10.37 新增 按用户杀进程在 UID 0 上等于杀光 root
+1363	remote-ops-and-transfer.md	rule	v2.10.37 新增 userdel 说被 PID 1 用 ⇒ UID 0 复用
+1364	remote-ops-and-transfer.md	rule	v2.10.37 新增 别指望控制台：getty 也是 root
+1365	remote-ops-and-transfer.md	rule	v2.10.37 新增 connect 成功可能是孤儿 fd
+1366	remote-ops-and-transfer.md	rule	v2.10.37 新增 按偏移截回，重写只作兜底
+1367	remote-ops-and-transfer.md	rule	v2.10.37 新增 读 PID 必须强制换行 + 校验 cmdline
+1368	remote-ops-and-transfer.md	rule	v2.10.37 新增 查端口先转十六进制；单表不可否定
+1369	remote-ops-and-transfer.md	rule	v2.10.37 新增 来源三分：pack/system/missing
+1370	remote-ops-and-transfer.md	rule	v2.10.37 新增 preload 存在是 IOC，不等于已加载
+1371	kylin-kysec-and-cloudnative-forensics.md	rule	v2.10.39 新增 permissive 是真停拦，不是只记录
+1372	kylin-kysec-and-cloudnative-forensics.md	rule	v2.10.39 新增 拦截痕迹在 dmesg，不在 audit
+1373	kylin-kysec-and-cloudnative-forensics.md	rule	v2.10.39 新增 错误在 stderr、退出码是 0
+1374	kylin-kysec-and-cloudnative-forensics.md	rule	v2.10.39 新增 能加载 ≠ 防线失效；残留看 whlist.db
+1375	docker-forensics.md	rule	v2.10.40 新增 见 -gvisor 后缀就别套内核判据
+1376	docker-forensics.md	rule	v2.10.40 新增 宿主看不到沙箱内进程，别当隐藏术
+1377	docker-forensics.md	rule	v2.10.40 新增 沙箱能读宿主文件，写不落盘
+1378	docker-forensics.md	rule	v2.10.40 新增 运行期取证，退出即无痕
+1379	ad-forensics.md	rule	v2.10.41 新增 重装被拒、重启不申领，只能 Get-Certificate
+1380	ad-forensics.md	rule	v2.10.41 新增 OCSP 吊销配置无命令行入口
+1381	ad-forensics.md	rule	v2.10.41 新增 200 只证 ISAPI 活着，要解响应体
+1382	ad-forensics.md	rule	v2.10.41 新增 verify 通过 ≠ OCSP 生效
+1383	ad-forensics.md	rule	v2.10.41 新增 默认配置下 OCSP 请求服务端无痕
+1384	k8s-etcd-network-metadata-forensics.md	rule	v2.10.42 新增 felix 生效配置只在启动日志
+1385	k8s-etcd-network-metadata-forensics.md	rule	v2.10.42 新增 生效配置快照的落点
+1386	k8s-etcd-network-metadata-forensics.md	rule	v2.10.42 新增 DS env 不是可写入口
+1387	k8s-etcd-network-metadata-forensics.md	rule	v2.10.42 新增 CRD 枚举与缺失字段
+1388	k8s-etcd-network-metadata-forensics.md	rule	v2.10.42 新增 pending 分叉签名
+1389	k8s-etcd-network-metadata-forensics.md	rule	v2.10.42 新增 无鉴权根因在 whisker-backend
+1390	k8s-etcd-network-metadata-forensics.md	rule	v2.10.43 新增 iptables 下 flow 不产数据
+1391	k8s-etcd-network-metadata-forensics.md	rule	v2.10.43 新增 该字段不生效与数据面无关
+1392	k8s-etcd-network-metadata-forensics.md	rule	v2.10.43 新增 数据面切换怎么判
+1393	audit-coverage-and-evidence-loss.md	rule	v2.10.43 新增 摘链使四源同时消失
+1394	audit-coverage-and-evidence-loss.md	rule	v2.10.43 新增 ghostscan 对 LKM 隐藏召回 0
+1395	audit-coverage-and-evidence-loss.md	rule	v2.10.43 新增 扫描输出不能跨重启比
+1396	audit-coverage-and-evidence-loss.md	rule	v2.10.43 新增 摘链样本的清理面
+1397	ad-forensics.md	rule	v2.10.43 新增 吊销配置只能控制台 GUI
+1398	audit-coverage-and-evidence-loss.md	rule	v2.10.44 新增 改表无效：派发走 x64_sys_call
+1399	audit-coverage-and-evidence-loss.md	rule	v2.10.44 新增 改只读页：set_memory_rw 会 oops
+1400	audit-coverage-and-evidence-loss.md	rule	v2.10.44 新增 pid 摘链的副作用与痕迹
+1401	audit-coverage-and-evidence-loss.md	rule	v2.10.44 新增 kprobe 对照：能挂上，改表无效
+1402	audit-coverage-and-evidence-loss.md	rule	v2.10.45 新增 判「能应答」必须用真实请求解响应体
+1403	audit-coverage-and-evidence-loss.md	rule	v2.10.45 新增 Good 态：successful / Basic OCSP Response / good
+1404	audit-coverage-and-evidence-loss.md	rule	v2.10.45 新增 good 推不出未吊销（缓存假阴性）
+1405	audit-coverage-and-evidence-loss.md	rule	v2.10.45 新增 缓存位置：IIS ISAPI 扩展内存，非 OcspSvc 进程
+1406	audit-coverage-and-evidence-loss.md	rule	v2.10.45 新增 nonce 语义：默认 unauthorized(6)，开启才忽略缓存
+1407	audit-coverage-and-evidence-loss.md	rule	v2.10.45 新增 CAConfig 写死 + Start-Job/Wait-Job -Timeout
+1408	audit-coverage-and-evidence-loss.md	rule	v2.10.45 新增 造测试输入必须回读产物（Subject 被重建）
+1409	audit-coverage-and-evidence-loss.md	rule	v2.10.46 新增 两态闭环：看 Produced At / This Update 两个刷新信号，W3SVC 卡 StopPending 须 Start-Service 恢复
+1410	audit-coverage-and-evidence-loss.md	rule	v2.10.47 补强/订正 判日志完整要数字节，不是数行
+1411	audit-coverage-and-evidence-loss.md	rule	v2.10.47 补强/订正 rootless 改查 ~/.local/share/containers + uid_map
+1412	audit-coverage-and-evidence-loss.md	rule	v2.10.47 补强/订正 缓存窗口看 CRL 有效期，不看 HTTP 头
+1413	audit-coverage-and-evidence-loss.md	rule	v2.10.47 补强/订正 实时看 nonce 回带，unauthorized 不单一归因
+1414	audit-coverage-and-evidence-loss.md	rule	v2.10.47 补强/订正 分三层写签名结论，CAB 查尾部 / MSI 查 OLE 内部流
+1415	audit-coverage-and-evidence-loss.md	rule	v2.10.47 补强/订正 判生效看行为臂 + 活动 LSM 栈，不看 prog / pin
+1416	audit-coverage-and-evidence-loss.md	rule	v2.10.47 补强/订正 断言前先剔命令自身事件，看目标事件类型与 deny 计数
+1417	audit-coverage-and-evidence-loss.md	rule	v2.10.47 补强/订正 判行为面看返回值 / errno，override() 有双限
+1418	audit-coverage-and-evidence-loss.md	rule	v2.10.47 补强/订正 隐藏只改枚举输出面，用旁路枚举器做 ground truth
+1419	audit-coverage-and-evidence-loss.md	rule	v2.10.47 补强/订正 查 attach 行 + 阳性对照 >0 条，/whisker-backend/flows 才是数据路径
+1420	audit-coverage-and-evidence-loss.md	rule	v2.10.48 补强/订正/新变量 有 rawlog 不等于凭据可见，写逐条命令须注明 LOGIN 截断
+1421	audit-coverage-and-evidence-loss.md	rule	v2.10.48 补强/订正/新变量 判数据有没有丢必须 /get 真实读取，不取面板快照
+1422	audit-coverage-and-evidence-loss.md	rule	v2.10.48 补强/订正/新变量 判是否真重建读 creationTimestamp/AGE 逐 pod 比对，不照抄旧结论
+1423	audit-coverage-and-evidence-loss.md	rule	v2.10.49 补强/订正/新变量 MSP/MSI 判型
+1424	audit-coverage-and-evidence-loss.md	rule	v2.10.49 补强/订正/新变量 OCSP 事件留痕位掩码
+1425	audit-coverage-and-evidence-loss.md	rule	v2.10.49 补强/订正/新变量 OCSP 条目上限与重启顺序
+1426	audit-coverage-and-evidence-loss.md	rule	v2.10.49 补强/订正/新变量 供应链认证头形态
+1427	audit-coverage-and-evidence-loss.md	rule	v2.10.49 补强/订正/新变量 审计日志假零
+1428	audit-coverage-and-evidence-loss.md	rule	v2.10.50 BPF 行为面 BPF LSM 行为面
+1429	audit-coverage-and-evidence-loss.md	rule	v2.10.50 BPF 行为面 override 白名单路径
+1430	audit-coverage-and-evidence-loss.md	rule	v2.10.51 K8S 数据面切换
+1431	audit-coverage-and-evidence-loss.md	rule	v2.10.51 syslog 轮转
+1432	audit-coverage-and-evidence-loss.md	rule	v2.10.51 MQ forget_cluster_node
+1433	audit-coverage-and-evidence-loss.md	rule	v2.10.52 信创中间件授权
+1434	audit-coverage-and-evidence-loss.md	rule	v2.10.52 TongWeb 落地形态
+1435	audit-coverage-and-evidence-loss.md	rule	v2.10.52 TongWeb 取证
+1436	audit-coverage-and-evidence-loss.md	rule	v2.10.52 TongWeb 日志链
+1437	audit-coverage-and-evidence-loss.md	rule	v2.10.52 时间回拨取证
+1438	audit-coverage-and-evidence-loss.md	rule	v2.10.53 取证工具链与元判据
+1439	audit-coverage-and-evidence-loss.md	rule	v2.10.54 取证工具链与元判据
+1440	audit-coverage-and-evidence-loss.md	rule	v2.10.54 取证工具链与元判据
+1441	audit-coverage-and-evidence-loss.md	rule	v2.10.54 取证工具链与元判据
+1442	audit-coverage-and-evidence-loss.md	rule	v2.10.55 取证工具链与元判据
+1443	audit-coverage-and-evidence-loss.md	rule	v2.10.55 Web / 应用
+1444	audit-coverage-and-evidence-loss.md	rule	v2.10.55 取证工具链与元判据
+1445	audit-coverage-and-evidence-loss.md	rule	v2.10.55 取证工具链与元判据
+1446	audit-coverage-and-evidence-loss.md	rule	v2.10.56 取证工具链与元判据
+1447	audit-coverage-and-evidence-loss.md	rule	v2.10.57 Web / 应用
+1448	audit-coverage-and-evidence-loss.md	rule	v2.10.57 容器与 K8s
+1449	audit-coverage-and-evidence-loss.md	rule	v2.10.57 消息队列 / MQ
+1450	audit-coverage-and-evidence-loss.md	rule	v2.10.58 取证工具链与元判据
+1451	audit-coverage-and-evidence-loss.md	rule	v2.10.59 取证工具链与元判据
+1452	audit-coverage-and-evidence-loss.md	rule	v2.10.59 取证工具链与元判据
+1453	audit-coverage-and-evidence-loss.md	rule	v2.10.60 取证工具链与元判据
+1454	audit-coverage-and-evidence-loss.md	rule	v2.10.60 取证工具链与元判据
+1455	audit-coverage-and-evidence-loss.md	rule	v2.10.60 取证工具链与元判据
+1456	audit-coverage-and-evidence-loss.md	rule	v2.10.60 取证工具链与元判据
+1457	audit-coverage-and-evidence-loss.md	rule	v2.10.61 取证工具链与元判据
+1458	audit-coverage-and-evidence-loss.md	rule	v2.10.61 取证工具链与元判据
+1459	audit-coverage-and-evidence-loss.md	rule	v2.10.61 消息队列 / MQ
+1460	audit-coverage-and-evidence-loss.md	rule	v2.10.61 消息队列 / MQ
+1461	audit-coverage-and-evidence-loss.md	rule	v2.10.61 取证工具链与元判据
+1462	audit-coverage-and-evidence-loss.md	rule	v2.10.62 数据库
+1463	audit-coverage-and-evidence-loss.md	rule	v2.10.62 数据库
+1464	audit-coverage-and-evidence-loss.md	rule	v2.10.62 数据库
+1465	audit-coverage-and-evidence-loss.md	rule	v2.10.62 数据库
+1466	audit-coverage-and-evidence-loss.md	rule	v2.10.62 数据库
+1467	audit-coverage-and-evidence-loss.md	rule	v2.10.62 数据库
+1468	audit-coverage-and-evidence-loss.md	rule	v2.10.62 数据库
+1469	audit-coverage-and-evidence-loss.md	rule	v2.10.62 数据库
+1470	audit-coverage-and-evidence-loss.md	rule	v2.10.62 数据库
+1471	audit-coverage-and-evidence-loss.md	rule	v2.10.62 数据库
+1472	audit-coverage-and-evidence-loss.md	rule	v2.10.62 数据库
+1473	database-forensics.md	rule	v2.10.63 MySQL 提权面 §49
+1474	database-forensics.md	rule	v2.10.63 MySQL 提权面 §49
+1475	database-forensics.md	rule	v2.10.63 MySQL 提权面 §49
+1476	database-forensics.md	rule	v2.10.63 MySQL 提权面 §49
+1477	database-forensics.md	rule	v2.10.63 MySQL 提权面 §49
+1478	database-forensics.md	rule	v2.10.63 MySQL 提权面 §49
+1479	database-forensics.md	rule	v2.10.63 MySQL 提权面 §49
+1480	database-forensics.md	rule	v2.10.63 MySQL 提权面 §49
+1481	database-forensics.md	rule	v2.10.64 MySQL 8.4 差异面 §49.10
+1482	database-forensics.md	rule	v2.10.64 MySQL 8.4 差异面 §49.10
+1483	database-forensics.md	rule	v2.10.64 MySQL 8.4 差异面 §49.10
+1484	database-forensics.md	rule	v2.10.64 MySQL 8.4 差异面 §49.10
+1485	database-forensics.md	rule	v2.10.64 MySQL 8.4 差异面 §49.10
+1486	database-forensics.md	rule	v2.10.64 MySQL 8.4 差异面 §49.10
+1487	database-forensics.md	rule	v2.10.64 MySQL 8.4 差异面 §49.10
+1488	database-forensics.md	rule	v2.10.64 MySQL 8.4 差异面 §49.10
+1489	database-forensics.md	rule	v2.10.65 MySQL 8.0 三版本对照 §49.11
+1490	database-forensics.md	rule	v2.10.65 MySQL 8.0 三版本对照 §49.11
+1491	database-forensics.md	rule	v2.10.65 MySQL 8.0 三版本对照 §49.11
+1492	database-forensics.md	rule	v2.10.65 MySQL 8.0 三版本对照 §49.11
+1493	database-forensics.md	rule	v2.10.65 MySQL 8.0 三版本对照 §49.11
+1494	database-forensics.md	rule	v2.10.65 MySQL 8.0 三版本对照 §49.11
+1495	database-forensics.md	rule	v2.10.65 MySQL 8.0 三版本对照 §49.11
+1496	database-forensics.md	rule	v2.10.65 MySQL 8.0 三版本对照 §49.11
+1497	database-forensics.md	rule	v2.10.66 B-4 纵深补测 §49.12
+1498	database-forensics.md	rule	v2.10.66 B-4 纵深补测 §49.12
+1499	database-forensics.md	rule	v2.10.66 B-4 纵深补测 §49.12
+1500	database-forensics.md	rule	v2.10.66 B-4 纵深补测 §49.12
+1501	database-forensics.md	rule	v2.10.66 B-4 纵深补测 §49.12
+1502	database-forensics.md	rule	v2.10.67 多靶机批次 §49.13
+1503	database-forensics.md	rule	v2.10.67 多靶机批次 §49.13
+1504	database-forensics.md	rule	v2.10.67 多靶机批次 §49.13
+1505	database-forensics.md	rule	v2.10.67 多靶机批次 §49.13
+1506	database-forensics.md	rule	v2.10.67 多靶机批次 §49.13
+1507	database-forensics.md	rule	v2.10.67 多靶机批次 §49.13
+1508	database-forensics.md	rule	v2.10.67 多靶机批次 §49.13
+1509	database-forensics.md	rule	v2.10.67 多靶机批次 §49.13
+1510	database-forensics.md	rule	v2.10.67 多靶机批次 §49.13
+1511	database-forensics.md	rule	v2.10.68 GTID/审计/多Service §49.14
+1512	database-forensics.md	rule	v2.10.68 GTID/审计/多Service §49.14
+1513	database-forensics.md	rule	v2.10.68 GTID/审计/多Service §49.14
+1514	database-forensics.md	rule	v2.10.68 GTID/审计/多Service §49.14
+1515	database-forensics.md	rule	v2.10.68 GTID/审计/多Service §49.14
+1516	database-forensics.md	rule	v2.10.68 GTID/审计/多Service §49.14
+1517	database-forensics.md	rule	v2.10.69 §49.15 .ibd 记录级 / GTID / 半同步 / MGR
+1518	database-forensics.md	rule	v2.10.69 §49.15 .ibd 记录级 / GTID / 半同步 / MGR
+1519	database-forensics.md	rule	v2.10.69 §49.15 .ibd 记录级 / GTID / 半同步 / MGR
+1520	database-forensics.md	rule	v2.10.69 §49.15 .ibd 记录级 / GTID / 半同步 / MGR
+1521	database-forensics.md	rule	v2.10.69 §49.15 .ibd 记录级 / GTID / 半同步 / MGR
+1522	database-forensics.md	rule	v2.10.69 §49.15 .ibd 记录级 / GTID / 半同步 / MGR
+1523	database-forensics.md	rule	v2.10.69 §49.15 .ibd 记录级 / GTID / 半同步 / MGR
+1524	database-forensics.md	rule	v2.10.69 §49.15 .ibd 记录级 / GTID / 半同步 / MGR
+1525	audit-coverage-and-evidence-loss.md	rule	v2.10.69 §七十一 TongWeb 授权/验证码/审计/关机
+1526	audit-coverage-and-evidence-loss.md	rule	v2.10.69 §七十一 TongWeb 授权/验证码/审计/关机
+1527	audit-coverage-and-evidence-loss.md	rule	v2.10.69 §七十一 TongWeb 授权/验证码/审计/关机
+1528	audit-coverage-and-evidence-loss.md	rule	v2.10.69 §七十一 TongWeb 授权/验证码/审计/关机
+1530	audit-coverage-and-evidence-loss.md	rule	v2.10.69 §七十一 TongWeb 授权/验证码/审计/关机
+1529	k8s-controlplane-audit-and-attack-paths.md	rule	v2.10.69 附节 有 endpoint 的 40 Service
+1531	database-forensics.md	rule	v2.10.70 §49.16 跨机半同步
+1532	database-forensics.md	rule	v2.10.70 §49.16 MGR 网络分区
+1533	k8s-controlplane-audit-and-attack-paths.md	rule	v2.10.70 附二 kube-proxy 关闭
+1534	audit-coverage-and-evidence-loss.md	rule	v2.10.70 §七十二 审计轮转单位
+1535	database-forensics.md	rule	v2.10.71 §49.17 跨 AZ 半同步代价
+1536	database-forensics.md	rule	v2.10.71 §49.17 MGR 踢出时序
+1537	k8s-controlplane-audit-and-attack-paths.md	rule	v2.10.71 附三 Calico eBPF 数据面
+1538	audit-coverage-and-evidence-loss.md	rule	v2.10.71 §七十三 运行期轮转
+1539	database-forensics.md	rule	v2.10.73 §49.18 双向延迟半同步
+1540	database-forensics.md	rule	v2.10.73 §49.19 丢包下的 MGR
+1541	k8s-controlplane-audit-and-attack-paths.md	rule	v2.10.73 附四 改写点动态取证
+1542	k8s-controlplane-audit-and-attack-paths.md	rule	v2.10.73 附五 eBPF 开关位置
+1543	audit-coverage-and-evidence-loss.md	rule	v2.10.73 §七十四 buffered 并发轮转
+1544	database-forensics.md	rule	v2.10.74 §49.20 丢包注入与判出/移出
+1545	database-forensics.md	rule	v2.10.74 §49.21 RESET MASTER 适用性
+1546	audit-coverage-and-evidence-loss.md	rule	v2.10.74 §七十五 bufferedSize 与假零
+1547	database-forensics.md	rule	v2.10.74 §49.22 MariaDB 默认取证面差异
+1548	database-forensics.md	rule	v2.10.74 §49.22 i686 二进制可执行性
+1549	database-forensics.md	rule	v2.10.75 §49.23 8.0 系列 EoL 终版零差异
+1550	database-forensics.md	rule	v2.10.75 §49.24 Galera 5.5.63 老版本取证面
+1551	database-forensics.md	rule	v2.10.76 §49.25 8.4.13 LTS 四段版本号
+1552	database-forensics.md	rule	v2.10.76 §49.26 myisamchk 跨发行版
+1553	database-forensics.md	rule	v2.10.76 §49.27 Galera provider 依赖
+1554	database-forensics.md	rule	v2.10.77 §49.28 真 1.0 库与两节点 SST
+1555	database-forensics.md	rule	v2.10.77 §49.28 IST 指纹与 4569
+1556	database-forensics.md	rule	v2.10.77 §49.28 SST 无痕失败两根因
+1557	database-forensics.md	rule	v2.10.77 §49.28 grastate seqno 语义
+1558	database-forensics.md	rule	v2.10.78 §49.29 bootstrap 闸门
+1559	database-forensics.md	rule	v2.10.78 §49.29 gcache 退化判别
+1560	database-forensics.md	rule	v2.10.78 §49.29 裂脑双写
+1561	database-forensics.md	rule	v2.10.78 §49.29 mysqldump SST 不可用
+1562	evidence-collection.md	rule	v2.10.78 虚拟机快照链取证
+1563	database-forensics.md	rule	v2.10.78 §49.29 三节点 IST 回队
+1564	database-forensics.md	rule	v2.10.79 §49.30 galera-4 依赖
+1565	database-forensics.md	rule	v2.10.79 §49.30 galera-4 IST 措辞
+1566	database-forensics.md	rule	v2.10.79 §49.30 10.x SST 措辞
+1567	database-forensics.md	rule	v2.10.79 §49.30 gcache 重放与 bootstrap
+1568	web-security-forensics.md	rule	v2.10.80 §V-1568 误报指纹 941310
+1569	web-security-forensics.md	rule	v2.10.80 §V-1569 WP 排除规则覆盖面
+1570	web-security-forensics.md	rule	v2.10.80 §V-1570 未检视载体零日志
+1571	web-security-forensics.md	rule	v2.10.80 §V-1571 ruleId 只分大类
+1572	web-security-forensics.md	rule	v2.10.80 §V-1572 块号复用
+1573	ad-forensics.md	rule	v2.10.80 §9.3 OCSP 签名证书被策略模块拒
+1574	ad-forensics.md	rule	v2.10.80 §9.3 COM 可读不可写
+1575	web-security-forensics.md	rule	v2.10.80 §V-1575 DetectionOnly 形态
+1576	web-security-forensics.md	rule	v2.10.80 §V-1576 JSON 体盲区与 413
+1577	ad-forensics.md	rule	v2.10.80 §9.1 从属 CA 起不来
+1578	ad-forensics.md	rule	v2.10.80 §9.2 根离线后客户端吊销未知
+1579	ad-forensics.md	rule	v2.10.80 §9.4 SAN 位与重签
+1580	ad-forensics.md	rule	v2.10.80 §9.3 COM 晚绑定不可写
+1581	ad-forensics.md	rule	v2.10.80 §9.3 WS2022 无管理面
+1582	ad-forensics.md	rule	v2.10.80 §9.4 两态闭环四件前置
+1583	ad-forensics.md	rule	v2.10.80 §9.4 私钥 ACL 与分配签名证书
+1584	ad-forensics.md	rule	v2.10.80 §9.5 Produced At 判新鲜度
+1585	ad-forensics.md	rule	v2.10.80 §9.6 客户端三态分开判
+1586	ransomware-response.md	rule	v2.10.88 §9.1 双编码 IOC 交叉定家族
+1587	ransomware-response.md	rule	v2.10.88 §9.2 家族名不等于能解密
+1588	ransomware-response.md	rule	v2.10.88 §9.3 解密建议必须带前置条件
+1589	evidence-collection.md	manual	v2.10.94 §2.0 坑①：tail 截断按行号区间核覆盖
+1590	evidence-collection.md	manual	v2.10.94 §2.0 坑②：二进制毁掉整份 txt 的 grep
+1591	evidence-collection.md	manual	v2.10.94 §2.0 坑③：段内变量必须 export
+1592	evidence-collection.md	manual	v2.10.94 §2.0 坑④：flag 结论只能写「未扫到」
+1593	evidence-collection.md	manual	v2.10.94 §2.0 元判据：状态块两档与 G-14 HARD
+1594	evidence-collection.md	manual	v2.10.94 §2.0 坑③：$OUT 塌成 / 使证据链断
+1595	evidence-collection.md	manual	v2.10.94 §2.0b Windows evtx 分桶与淹没型假零
+1596	evidence-collection.md	manual	v2.10.94 §2.0b 交付门禁硬挂与假留痕反例
+1597	evidence-collection.md	manual	v2.10.95 §2.0d 截断声明下游消费断链与报告结构化声明
+1598	delivery-chain-gate.md	manual	v2.10.95 G-15 条件判据取值域四臂自证
+1599	evidence-collection.md	manual	v2.10.95 采集器 hard_cap_hit 顶层字段真赋值与 Get-CapHits
+1600	evidence-collection.md	manual	v2.10.96 01-triage F 段与 BPF 段全量落盘（去固定行数截断）
+1601	windows-eventlog-forensics.md	manual	v2.10.96 §10.4 组作用域 EID 与采集器接线（H-56 门禁）
+1602	windows-eventlog-forensics.md	manual	v2.10.96 §15.1 账户管理默认审计补栏与口径订正
+1603	delivery-chain-gate.md	manual	v2.10.96 §十一「当前进阶版」计数行机器复算
+1604	windows-eventlog-forensics.md	manual	v2.10.97 §10.4 组作用域 EID 域控真机逐 ID 对真值
+1605	ransomware-response.md	manual	v2.10.98 §内存密钥提取主体已实测与形态边界
+1606	ransomware-response.md	manual	v2.10.99 §内存密钥 ChaCha20 连续锚实测
+1607	ransomware-response.md	manual	v2.10.99 §Salsa20 跨步锚与错锚假零
+1608	ransomware-response.md	manual	v2.10.99 §用后即焚按实现判（副本残留）
+1609	ransomware-response.md	manual	v2.10.100 §24 字节 nonce 只留子密钥
+1610	ransomware-response.md	manual	v2.10.100 §AEAD 本形态 0 份与实现前提
+1611	ransomware-response.md	manual	v2.10.101 §Windows winpmem raw 跨平台捞回密钥
+1612	ransomware-response.md	manual	v2.10.101 §15 候选筛选：扫到密钥不等于能解密
+1613	release-drift-review-sop.md	manual	v2.10.101 §SM-12 混装树一键对齐与方向护栏（元判据层：版本戳漂移）
+1614	ransomware-response.md	manual	v2.10.102 §无已知明文筛选按明文冗余度分三态
+1615	ransomware-response.md	manual	v2.10.102 §魔数长度取值域与批量累积假阳性
+1616	ransomware-response.md	manual	v2.10.103 §V-1616
+1617	ransomware-response.md	manual	v2.10.103 §V-1617
+1618	ransomware-response.md	manual	v2.10.103 §V-1618
+1619	ransomware-response.md	manual	v2.10.103 §V-1619
+1620	ransomware-response.md	manual	v2.10.103 §V-1620
+1621	linux-ir-checklist.md	manual	v2.10.104 §V-1621
+1622	linux-ir-checklist.md	manual	v2.10.104 §V-1622
+1623	linux-ir-checklist.md	manual	v2.10.104 §V-1623
+1624	linux-ir-checklist.md	manual	v2.10.104 §V-1624
+1625	linux-ir-checklist.md	manual	v2.10.105 §V-1625
+1626	linux-ir-checklist.md	manual	v2.10.105 §V-1626
+1627	linux-ir-checklist.md	manual	v2.10.106 §V-1627
+1628	linux-ir-checklist.md	manual	v2.10.106 §V-1628
+1629	linux-ir-checklist.md	manual	v2.10.106 §V-1629
+1630	linux-ir-checklist.md	manual	v2.10.107 §二十九
+1631	linux-ir-checklist.md	manual	v2.10.107 §二十九
+1632	linux-ir-checklist.md	manual	v2.10.107 §二十九
+1633	linux-ir-checklist.md	manual	v2.10.107 §二十九
+1634	linux-ir-checklist.md	manual	v2.10.107 §二十九
+1635	linux-ir-checklist.md	manual	v2.10.107 §二十九
+1636	linux-ir-checklist.md	manual	v2.10.108 §三十
+1637	linux-ir-checklist.md	manual	v2.10.108 §三十
+1638	linux-ir-checklist.md	manual	v2.10.108 §三十
+1639	linux-ir-checklist.md	manual	v2.10.108 §三十
+1640	linux-ir-checklist.md	manual	v2.10.109 §三十一
+1641	linux-ir-checklist.md	manual	v2.10.109 §三十一
+1642	linux-ir-checklist.md	manual	v2.10.109 §三十一
+1643	linux-ir-checklist.md	manual	v2.10.110 §三十三
+1644	linux-ir-checklist.md	manual	v2.10.110 §三十三
+1645	linux-ir-checklist.md	manual	v2.10.110 §三十三
+1646	linux-ir-checklist.md	manual	v2.10.111 §三十四
+1647	linux-ir-checklist.md	manual	v2.10.111 §三十四
+1648	linux-ir-checklist.md	manual	v2.10.111 §三十四
+1649	linux-ir-checklist.md	manual	v2.10.111 §三十四
+1650	linux-ir-checklist.md	manual	v2.10.111 §三十四
+1651	linux-ir-checklist.md	manual	v2.10.111 §三十四
+1652	linux-ir-checklist.md	manual	v2.10.112 §三十五
+1653	linux-ir-checklist.md	manual	v2.10.112 §三十五
+1654	linux-ir-checklist.md	manual	v2.10.112 §三十五
+1655	linux-ir-checklist.md	manual	v2.10.112 §三十五
+1656	linux-ir-checklist.md	manual	v2.10.112 §三十五
+1657	linux-ir-checklist.md	manual	v2.10.112 §三十五
+1658	linux-ir-checklist.md	manual	v2.10.112 §三十五
+1659	linux-ir-checklist.md	manual	v2.10.113 §三十六
+1660	linux-ir-checklist.md	manual	v2.10.113 §三十六
+1661	linux-ir-checklist.md	manual	v2.10.113 §三十六
+1662	linux-ir-checklist.md	manual	v2.10.113 §三十六
+1663	linux-ir-checklist.md	manual	v2.10.113 §三十六
+1664	linux-ir-checklist.md	manual	v2.10.113 §三十六
+1665	linux-ir-checklist.md	manual	v2.10.114 §三十七
+1666	linux-ir-checklist.md	manual	v2.10.114 §三十七
+1667	linux-ir-checklist.md	manual	v2.10.114 §三十七
+1668	linux-ir-checklist.md	manual	v2.10.114 §三十七
+1669	linux-ir-checklist.md	manual	v2.10.114 §三十七
+1670	linux-ir-checklist.md	manual	v2.10.114 §三十七
+1671	linux-ir-checklist.md	manual	v2.10.115 §三十八
+1672	linux-ir-checklist.md	manual	v2.10.115 §三十八
+1673	linux-ir-checklist.md	manual	v2.10.115 §三十八
+1674	linux-ir-checklist.md	manual	v2.10.115 §三十八
+1675	linux-ir-checklist.md	manual	v2.10.116 §三十九
+1676	linux-ir-checklist.md	manual	v2.10.116 §三十九
+1677	linux-ir-checklist.md	manual	v2.10.116 §三十九
+1678	linux-ir-checklist.md	manual	v2.10.116 §三十九
+1679	linux-ir-checklist.md	manual	v2.10.116 §三十九
+1680	phishing-email-forensics.md	manual	v2.10.130 §13.9
+1681	phishing-email-forensics.md	manual	v2.10.130 §13.9
+1682	phishing-email-forensics.md	manual	v2.10.130 §13.9
+1683	phishing-email-forensics.md	manual	v2.10.130 §13.9
+1684	phishing-email-forensics.md	manual	v2.10.130 §13.9
+1685	phishing-email-forensics.md	manual	v2.10.130 §13.9
+1686	phishing-email-forensics.md	manual	v2.10.130 §13.9
+1687	phishing-email-forensics.md	manual	v2.10.130 §13.9
+1688	phishing-email-forensics.md	manual	v2.10.130 §13.9
+1689	phishing-email-forensics.md	manual	v2.10.130 §13.9
+1690	phishing-email-forensics.md	manual	v2.10.130 §13.9
+1691	phishing-email-forensics.md	manual	v2.10.130 §13.9
+1692	phishing-email-forensics.md	manual	v2.10.130 §13.9
+1693	phishing-email-forensics.md	manual	v2.10.130 §13.9
+1694	phishing-email-forensics.md	manual	v2.10.130 §13.9.12
+1695	phishing-email-forensics.md	manual	v2.10.130 §13.9.12
+1696	phishing-email-forensics.md	manual	v2.10.130 §13.9.12
+1697	phishing-email-forensics.md	manual	v2.10.130 §13.9.12
+1698	phishing-email-forensics.md	manual	v2.10.130 §13.9.12
+1699	phishing-email-forensics.md	manual	v2.10.130 §13.9.13
+1700	phishing-email-forensics.md	manual	v2.10.130 §13.9.13
+1701	phishing-email-forensics.md	manual	v2.10.130 §13.9.13
+1702	phishing-email-forensics.md	manual	v2.10.130 §13.9.14
+1703	phishing-email-forensics.md	manual	v2.10.130 §13.9.14
+1704	phishing-email-forensics.md	manual	v2.10.130 §13.9.14
+1705	phishing-email-forensics.md	manual	v2.10.130 §13.9.14
+1706	phishing-email-forensics.md	manual	v2.10.130 §13.9.15
+1707	phishing-email-forensics.md	manual	v2.10.130 §13.9.16
+1708	phishing-email-forensics.md	manual	v2.10.130 §13.9.16
+1709	phishing-email-forensics.md	manual	v2.10.130 §13.9.17
+1710	phishing-email-forensics.md	manual	v2.10.130 §13.9.17
+1711	phishing-email-forensics.md	manual	v2.10.130 §13.10
+1712	phishing-email-forensics.md	manual	v2.10.130 §13.10
+1713	phishing-email-forensics.md	manual	v2.10.130 §13.10
+1714	phishing-email-forensics.md	manual	v2.10.130 §13.10.1
+1715	phishing-email-forensics.md	manual	v2.10.130 §13.10.1
+1716	phishing-email-forensics.md	manual	v2.10.130 §13.10.1
+1717	phishing-email-forensics.md	manual	v2.10.130 §13.10.1

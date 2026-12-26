@@ -1,0 +1,1714 @@
+# 编号 ↔ 内容 断言表（claim_gate.py 读这张表）
+# 格式：编号 <TAB> 关键词|关键词|关键词    —— 每个关键词都必须出现在该编号的正文里
+# 写在条目内部会跟正文一起被替换 ⇒ 恒通过（自欺），所以放表里。
+# ★ V-768~V-788 为人工按语义精选；其余由 _gen_claims.py 生成 —— 生成只防「漂移」，不防「原本就写错」。
+#   生成规则：结构化字面量（编号/反引号内容/带千分位数字）优先；只取「作为子串出现在 ≤2 条正文」的词；
+#   凑不满 2 个就不写（宁缺不写弱断言）。
+1	find . -maxdepth 1|./visible.txt|./.evil-file
+2	tcp/9999 → REDIRECT :8080|iptables -L -n|后对比三种查法
+3	iptables v1.8.11 (nf_tables)|两条路径互为交叉验证|不一致本身就是强
+4	nft list tables|删除规则不会回收表壳|ip filter
+5	常规端口放行只作用于|对排查的意义|表四个链全空
+6	ptrace_scope|restricted|gcore
+7	再决定用哪套检索方案|updatedb|在本环境直接失败
+8	常藏攻击者注入的|这是必须显式声明|进程的环境变量
+9	list-units --type=socket|refresh|sysstat
+10	python3 -c "import sitecustomize"|usercustomize.py|PYTHONSTARTUP
+11	0::/system.slice/nginx.service|几乎可断定是伪装进程|可靠得多的判据
+12	wazuh-analysisd|对定性很关键）。|无法判断线程状态
+13	shared:94|optional|parentID
+14	not a dynamic executable|ps -eo pid,cmd|不改动系统任何文件
+15	LC_ALL=C sort|5793|5800
+16	dmesg_restrict|内核模块的完整条件|需自带静态编译产物
+17	busybox ps|应急随身工具清单的|为静态链接
+18	0285-systemd_rules.xml|Time has been changed|entered failed state
+19	list-units --type=timer|ListenStream=31337|list-unit-files
+20	users:(("systemd",pid=1))|只在有连接时才被拉起|且生命周期极短
+21	microsoft/avml|真的含目标内存内容|可直接全文检索
+22	inline_data|markers.txt|tune2fs -l
+23	inet_diag|tcp_diag|modprobe
+24	events_per_second|client_buffer|queue_size
+25	No module named volatility3.cli.__main__|from volatility3.cli import main|python3 -m volatility3.cli
+26	py/volatility3/schemas/schema-6.3.0.json|symbol_table_name not fulfilled|element_metadata
+27	360,829|15,518|ddebs
+28	（**DOWN**）、|输出与联网时一致|不影响主机自身
+29	need CAP_SYS_ADMIN|a67010b0…6dc9|VMCOREINFO
+30	sleep MARK_A IRKITMEM-ENV-…|229,026|含三类植入标记
+31	REQUIRED_PYTHON_VERSION=(3,8,0)|functools.cache/cached_property|framework/__init__.py:19-29
+32	linux.check_syscall|linux.pidhashtable|107,775
+33	symbols/linux/*.json|Unsatisfied|vol.pslist
+34	vol -f mem.lime linux.banners|真实插件名是顶层|linux.*
+35	路径从发行版配置推导|实现该自动推导逻辑|绝不靠记忆或猜测
+36	aliyun|同步延迟|仓库路径
+37	Volatility 存在但无法运行|tarfile.GNU_FORMAT|chmod 755 bin/*
+38	echo \"...|syntax|不是真实跑通
+39	kernel.unprivileged_userns_clone=0|unconfined_t|getstatus
+40	"additionalProperties":false|format/producer/linux|scripts/sym-verify.py
+41	pidhashtable|sockstat|改子命令
+47	scripts/patch_isf_anon.py|DW_AT_export_symbols = 1|unnamed_615deef4ae78592c
+48	<kit>/symbols/linux/<ver>.json.xz|03-analyze-mem.sh|identifier.cache
+49	{PASS:0, ADVISORY:4, FAIL:3}|detect_pathless_rx.py|安全默认三态门禁
+50	os/updates/addons|yum repolist all|kptr_restrict=0
+51	PASS 35/36 = 97.2%|80,923,628|38,550
+52	check_modules|linux.netstat|ss -tlnp
+53	exe = /memfd:l4memfd_exec (deleted)|vm.memfd_noexec=0|memfd_create
+54	l4_deleted|两条候选条件都不满足|Path=='-'
+55	flags == r-x|命名异常可执行段|建议并入下一版
+56	coreutils: unknown program '<name>'|unrecognized subcommand|fs.protected_regular=2
+57	iptables --version|iptables-legacy*|iptables-nft*
+58	grep hostname /proc/self/mountinfo|grep hostname /proc/mounts|mount \| grep hostname
+59	bool_enable_only|开启不会影响任何现有|直接对文件做字节操作
+60	2026-09-26T01:05:24.126881Z|260925 16:35:59|usr.sbin.mysqld
+61	SET GLOBAL server_audit_logging=OFF|时间戳,服务器,用户,来源,连接ID,查询ID,操作,库,对象,返回码|WHERE retcode<>0
+62	FROM\040t|否则旧名存在用它|本机人工执行过
+63	*-stubs/METADATA.toml|python3-typeshed|scripts-*.data
+64	gunicorn ~ unicorn|name == target|Levenshtein
+65	YTMyMTA=...|单条判据必漏结尾分片|全部高熵分片命中
+66	CN=update.microsoft.com|h2,http/1.1|要判自签必须回端点侧
+67	cap_net_admin,cap_net_raw|wireshark|实测回送业务数据
+68	LinuxIntelVMCOREINFOStacker|Exec format error|LinuxIntelStacker
+69	Set-ADUser -Add @{sIDHistory=<源用户 SID>}|BA33815A|；**显式授予
+70	Promtail|确被采集并可检索|通道覆盖也是落差
+71	反代 → Tomcat **10.1.60**|docBase="/tmp/evildoc"|server=1 location=1
+72	ArchLinuxARM|archlinuxarm|.pkg.tar.xz
+73	architectures=["Intel32","Intel64"]|Abyss-W4tcher/volatility3@5ee05ce7|4,915,733,663
+74	HGFSPublish: publishing N shares|virtualization-host-forensics.md|hgfs_driver_Win8
+75	14,226,504,253|memsize=16384|Ubuntu对照-139
+76	required_python_version|linux.pslist \| wc -l|aarch64/vol3
+77	netstat -tan\|grep LISTEN|irtest-ossec-20260930|libsystemd
+78	Ubuntu26.04-s001.vmdk|ntfsundelete|in_use=0
+79	avml acquire --compress|10-lime-inspect.py|AvmlCompressed
+80	EnterpriseRootCA|RestartNeeded|CAType
+81	停止窗口的检出判据|离线库改动的强指标|ntdsutil
+82	本条下述全部取证结论|拆除者与时点未记录|不受本次拆除影响
+83	netdom … /enablesidhistory:yes|netdom … /quarantine:no|Set-ADObject
+84	… /enabletgtdelegation:yes|msDS-AllowedToDelegateTo|ENABLE_TGT_DELEGATION
+85	1.3.6.1.4.1.311.20.2.3|certutil -dump|otherName
+86	（日志服务）→ **|依赖服务的就绪时间|必须在两侧同时取证
+87	模板已发布|本地层实验|全链闭合
+88	测后已完整卸载|定向复验|策略保持
+89	Enrollment-Flag=0|Name-Flag=1|不可用于客户端认证
+90	cifs/<target> @ 资源域|trustAttributes=72|sendReceive
+91	Subject: CN=ir-esc6|Request ID: 7|被改写回申请者本人
+92	certutil -getreg CA\AuditFilter|域控上存在周期性刷新|实际从未达成这一格
+93	Subject: CN=Ir-esc6|以低权凭据执行即成功|只可能是模板改动所致
+94	Attribute: msPKI-Certificate-Name-Flag|00000000-0000-0000-0000-000000000000|[Guid]::Empty
+95	dsacls /g <SID>:WP;cACertificate|FAKE_CA_STILL_PRESENT=False|CN=LAB-ESC5-FAKE-CA
+96	windowsAuthentication.enabled|Install-AdcsWebEnrollment|TcpTestSucceeded=False
+97	extendedProtection.tokenChecking=None|Requester: <域>\Administrator|providers=Negotiate,NTLM
+98	LDAPServerIntegrity=**1**|tombstoneLifetime=180|msLAPS-Password
+99	Attribute=nTSecurityDescriptor|Object=AdminSDHolder|<SD_TOOL> -just-dc
+100	encodedcommand|1/3/5/10/11|whoami /all
+101	Clear-EventLog|EventRecordID|selection
+102	Certificate Serial Number: 4D61F7AC…|Certificate Thumbprint: 246F6C35…|Pre-Authentication Type: 16
+103	BindString[0]: ncacn_ip_tcp:<成员机>[53641]|lsadump::dcshadow /push|RPC Server is waiting!
+104	0x6ba RPC 服务不可用|两条传输路径均走通|的命名空间与事件
+105	StandardContext.findFilterConfig("…")|URLClassLoader×14 / null×5|setFilterClass(类名)
+106	名称需与包名严格一致|注册名与实现类对不上|端到端复现列入后续
+107	HttpApplication.RegisterModule|InvalidOperationException|ModuleConfigurationInfo
+108	resolv.conf|主机侧进程与配置证据|外泄域名明文可见
+109	encrypted_client_hello|直接提取出目标域名|旗标但运行时拒绝
+110	CONFIG_MODULE_SIG_FORCE=y|module.sig_enforce=1|IRTEST: … loaded
+111	Machine\Scripts\Startup\*.cmd|…cn=policies,cn=system,…|gPCFunctionalityVersion
+112	%s.servlet.http.HttpServletRequest|handlePayloadContext(Object)|supportClass(Object,String)
+113	2026-10-01 23:30|debugfs write|2026-09-28
+114	K7#pQ2vLm9$Zw4Rt|Summer2026!|rockyou.txt
+115	list_del(&__this_module.list)|register_kprobe|acpi_cpufreq
+116	web-security-forensics.md:681|web-security-forensics.md:682|V-100
+117	base64Decode(request.getParameter(pass))|shells/payloads/java/JavaShell.class|shells/cryptions/JavaAes/template/*
+118	Object DN: CN=NTAuthCertificates,…|Class: certificationAuthority|Account Name: ir-esc5
+119	与证书是否可信无关|不要先怀疑攻击链|NT_HASH
+120	RawSecurityDescriptor($bytes,0)|Successfully enabled 'SubCA'|certipy ca -enable-template
+121	C:<WS32>\CertSrv\CertEnroll\<CA>.crl|certutil -revoke <serial> 1|certutil -CRL
+122	Install-AdcsOnlineResponder -Force|…\Crypto\OCSvc|**），注册表键写成
+123	Add-RevocationConfiguration|*RevocationConfiguration*|OCSPResponseSigning
+124	{RequestResponse:92}|{Metadata:92}|{Request:92}
+125	字节命中可能是模板|档事件原文关键字段|谁在什么时候对哪个
+126	10.244.0.0/16|LAB_NET_CIDR|与实验室管理网段撞车
+127	窃取宿主集群凭据文件|technique|webserver
+128	user=system:node:*|staticPodPath|个是系统组件
+129	不同组件常各自持独立|其读操作同样不可见|它是否在降噪清单里
+130	authentication.anonymous.enabled=true|authorization.mode=AlwaysAllow|只读端口在新版已废弃
+131	snapshots/<N>/work/work/#NN|find <snapshots> -type c|find ... -name ".wh.*"
+132	rm -f /bin/busybox|81/fs/bin/busybox|81/work/work/#bf
+133	io.cri-containerd.kind|cri.v1.images|snapshotter
+134	grep -cF 'ExecInContainer'|operationExecutor|审计之外的独立证据面
+135	hostPID: true|两个方向都验证过|而文件读取不经
+136	requestObject.roleRef = cluster-admin|subjects = [ServiceAccount]|kubectl create cronjob
+137	command: ["/usr/local/bin/etcdctl", ...]|encryption-provider-config|healthcheck-client.crt/key
+138	老判据在此版本上恒为|得到方向相反的结论|该事实不存在
+139	options.json.infoBufferSize: "0"|logging.flushFrequency: 0|containerLogMaxSize=10Mi
+140	authentication.anonymous.enabled: false|authorization.mode: Webhook|**只返回含关键词的行**，
+141	这类错误不会报错|后逐位比大小|独立重算一遍
+142	find -name ".wh.*"|jsonpath='{...}'|export LC_ALL=C
+143	{"original-label": "keep-me"}|responseObject.metadata|metadata.labels
+144	KubeletConfiguration.containerLogDriver|Pod.spec.containers[].logDriver|kubelet/config/v1beta1/types.go
+145	requestObject.spec.hostNetwork|hostNetwork+nodeName=master|readlink /proc/self/ns/net
+146	Spec.process.capabilities.effective|00000000a80435fb|00000000a82425fb
+147	path=/run/containerd/containerd.sock|WRITE_ROOT=ALLOWED|hostPath.path=/etc
+148	Client: Version 2.2.2|socket inode=2562|type: Socket
+149	CRB → cluster-admin|secrets --all-ns|rules: []
+150	system:controller:disruption-controller|resources:["*/scale"]|ir249-d3-double-star
+151	kubectl get … --no-headers|out=$(cmd 2>&1); rc=$?|失败模式与其他不同
+153	cri-containerd.apparmor.d (enforce)|NoNewPrivs: 0|判据方向的三条边界
+154	seccompProfile.type=RuntimeDefault|grep '"zzz_nonexistent_key_xyz"'|"seccompDefault": false
+155	hostPID: false|hostPID:false|spec.hostPID
+156	echo … > /hostfs/etc/cron.d/X|lowerdir=…/snapshots/39/fs|不需要知道攻击者动作
+157	verb=get sub=exec user=kubernetes-admin|esc-hostpid|显示全部命中都是
+158	PATHS_IDENTICAL|两个键指向同一路径|包装器下全部返回空
+159	curlimages/<HTTP_CLI>:8.11.1|PodSecurity|两者现象完全一样
+160	H2_PREFACE_RESP|UNIX_CONNECT|tcp/2375
+161	kubectl create … --dry-run=server|create pods kube-system|create pods default
+162	CreateContainer|RemoveContainer|StartContainer
+163	irb5-probe|命令对阳性对照有命中|审计里出现某个容器名
+164	tracepoint:syscalls:sys_enter_setns|yama/ptrace_scope=1|kptr_restrict=1
+165	@a[runc:[1:CHILD], <pid>]: 5|@a[nsenter, 225023]: 1|@a[nsenter, 225044]: 3
+166	含实验标记的审计行|审计归因纪律再确认|证明查询方式有效
+167	静默是配置造成的|I1002 …|不发任何请求
+168	x509.clientCAFile|CN=not-a-kubelet|端口探测会产生该条目
+169	T08-47-50|代理路径才能进审计|规范化组件访问须走
+170	Environment="KUBELET_EXTRA_ARGS=--v=4"|EnvironmentFile=-/etc/default/kubelet|kubelet.service.d/10-verbosity.conf
+171	kubeletEndpoint.Port|daemonEndpoints|grep -c 10250
+172	seccompDefault=false|Bearer anonymous|缺的那格没测到
+173	quay.io/calico/calico:v3.33.0|linux.rootfsPropagation|linux.readonlyPaths
+174	seccompProfile: RuntimeDefault|与路径掩码同样缺失|否则会低估失分范围
+175	三节点规律完全一致|40,334|78,602
+176	ctr containers list|command -v|因为输出格式完全正常
+177	type: RuntimeDefault|securityContext:|行号为各自文件内位置
+178	在受限权限口径下未见|在受限查询口径下未见|不满足时的正确表述
+179	logging.verbosity=2|必须分开的又一实例|认证通过的请求会以
+180	0→1→1→75→269→402|verbosity: 0|评估日志量前先确认
+181	err="verifying certificate SN=…"|err="invalid bearer token"|server.go:387
+182	列了两条候选路径|的事实依据|裸跑无参数
+183	jsonpath|tr|grep -c|文本判据坑的又一例|标记看起来变了没有
+184	SUDO chmod 644|后再本地解析|显示属主仍为
+185	calico component apiserver|Seccomp_filters>0|"sandboxPid"
+186	Seccomp: n/a|ctr tasks ls|${cid:0:12}
+187	级声明与节点实际加载|不一致清单全部为空|不一致清单必须为空
+188	pause:3.10.1|calico-csi|四格齐全的
+189	kube-system/etcd-master|用一个确定不存在的|过滤器本身没生效
+190	说明这条路径本身有效|这个重定向由当前|静默读不出内容
+191	grep -q '"seccomp"'|中同一处硬取也已改|必须先分清哪一法错
+192	namespaces: [a, b]|FOUND=$(cmd)|一起提出来当候选值
+193	[ -r "$KCFG" ]|SUDO test -r|跑时同样的查询返回空
+194	ir-probe:sa-meta|ir-audit-*|三次都只修掉一半症状
+195	.kubelet-keep|上该目录只有一个|不看目录是否存在
+196	规则匹配不到任何请求|不校验对象是否存在|个命名空间早已删除
+197	ir-probe/sa-meta|ir-audit-meta|按可能复用的名字匹配
+198	它读的内容敏感吗|日志量降了多少|有意的性能取舍
+199	{'kubernetes-admin': 9}|2026-10-03T10:16:59Z|18:16:59~18:17:00
+200	SUDO python3 - <<HEREDOC|[: integer expected|namespaces: ["x"]
+201	scripts/15-k8s-audit-dangling-check.sh|16b77d7b6ca55b3cc392d3c12deaf73a|ir-probe/zz-nonexist-sa
+202	ir-probe/zz-fresh-control|限于规则显式列出的|写操作不可见等于
+203	并在报告里显式记录|本环境控制面节点|这个失败长得极像
+204	restartCount|readyz=ok|livez=ok
+205	2026-10-03 11:06:36Z|2026-10-03 11:24:17Z|2026-10-02 05:35:53
+206	[当前规则起点, 下一规则起点)|既可能把整个审计降档|的规则会匹配一切请求
+207	calico-system/calico-node|ir-p1-nsreuse/calico-node|不接受只写名字的写法
+208	是天然的完美阳性对照|必须区分的三种原因|17,020
+209	verbs: [get,list,watch,patch,update]|印证了同一套语义|写操作也零留痕
+210	(get, resource='-', 200)|hasResp=False|143,615
+211	imagePullPolicy: Never|与业务容器可以给出|nodecl
+212	Localhost: profiles/audit.json|两格上实测过同一现象|lhostpriv
+213	格两者一致|阶段出现过
+216	unschedulable|不必改集群或节点配置|天然持有集群凭据入口
+217	**，同节点 kube-proxy 阳性对照同为|方向性更强的一条|MainPID
+218	auditLogMaxBackup|auditLogMaxSize|auditPolicyFile
+219	j.get("labels")|Snapshotter|CreatedAt
+220	kube-system/kube-proxy-c6f8n|SUDO python3 /tmp/x.py|ctr containers ls -q
+221	create crd.projectcalico.org/tiers|calico-system/secrets|http=403
+222	kubernetes.io/config.source=file|spec.nodeName=master|实测四个文件全
+223	TypeError: not enough arguments|hxxps://<apiserverIP>/api/...|rc=7 Connection refused
+224	apiserver_audit_event_total 394003|hxxp://127.0.0.1:10259/metrics|kubectl get --raw /metrics
+225	omitStages=[RequestReceived]|userGroups|缺写维度
+226	user = system:anonymous|kube-probe/1.37|<LAB_NET>.x
+227	Status: Failure|emulation|该端点实测返回什么
+228	不给一个恒零的假数|同批另两次自我纠错|若该观测量不存在
+229	1183842 → 1460527|crictl stop|别把它当默认路径
+230	default_flow_style|ALREADY_PRESENT|safe_dump
+231	的相邻端点仍有留痕|认证身份非资源请求|全部历史重启行
+232	size < offset|改配置后现存历史文件|按上述四条判据跑完
+233	max/median > 3|rate_median|rate_max
+234	resourcequota-controller|正常业务流量未被降掉|不是别的东西在消失
+235	auth_nr = 902|23.71%|31.08%
+236	configmaps/kube-proxy|段收窄的增量价值不在|userExtra
+237	kube-system:generic-garbage-collector|calico-node-certs|including
+238	clusterinformations|profiles[watch]|hostendpoints
+239	scripts/ir_k8s_dseg_semantics.py|UPSTREAM|GAP-3
+240	configmaps,secrets: get,list,watch|2026-10-02T05:05:59Z|建议纳入基线巡检项
+241	configmaps(create,get,update)|secrets(delete,patch)|与最小权限目标相反
+242	certsOpaque|两类差集处置方向相反|查清后才敢判定正常
+243	SUDO cmd2>file|[ -s file ]|三者都表现为静默输出
+244	create tiers|watch tiers|用实测读集反推白名单
+245	audit-2026-10-03T11-32-22.320.log|audit-2026-10-05T00-00-27.959.log|<FILE_READ> audit*.log
+246	2026-10-05T04:24:30|get+list+watch|04:30:52
+247	本小节曾一度只剩标题|判据唯一可靠形式|变更后的生效验证
+248	magic_bad=41|00 02 00 00|magic_ok=0
+249	AutomaticDestinations-ms|CustomDestinations-ms|01 00 00 00
+250	customDestinations-ms|必须按扩展名分档|最近用过哪些程序
+251	只按体积过滤会漏条目|正常的空跳转列表|35,328
+252	AppData\Roaming\Microsoft\Windows\USB|AppData\Local\...\USB|USBSTOR\Enum
+253	NodeSlots, MRUListEx, NodeSlot|<HK_U>\\...\\Shell\\BagMRU|<HK_U>\\...\\Shell\\Bags
+254	restartPolicy|会匹配到命令行本身|当前采集点未观测到
+255	DropInPaths|直接给出真实路径|而真实是装在别处
+256	verification-discipline|SUDO cmd < file|凭据被回显进工具输出
+257	subject=... CN=kubernetes-admin|的客户端证书认证|连接根本没建起来
+258	resp=888|是零应用日志盲区|的结论不能外推到
+259	grep -c 'client-certificate-data'|d41d8cd98f00b204e9800998ecf8427e|BEGIN EC PRIVATE KEY
+260	落盘前已验备份与原件|纠正一条可能的误解|须逐节点确认
+261	kubelet.go|prober.go|Readiness
+262	du -sb /var/log/journal|journalctl --disk-usage|三个方法互相矛盾时
+263	systemctl restart systemd-journald|systemd-analyze cat-config|SystemKeepFree=1G
+264	规则匹配不到任何资源|把不该静音的面静音|本包此前多轮沿用的
+265	roleRef.kind=ClusterRole|tigera-operator-secrets|allowed=True
+266	按实测下发必持续|四身份全部成立|实测读集三元组
+267	nodes/status|语义重新推导匹配规则|不改任何集群配置
+268	复用生成器的构造函数|模拟器与生成器不同构|模拟器的候选构造必须
+269	bgpconfigurations|违反这条的后果不是|把同一组里的任一
+270	匿名探针降噪段仍在|降噪不得吃掉兜底|落盘前四项验证
+271	敏感面访问本就很稀少|若不做这一步就回滚|八个敏感面各一次
+272	轮询探测服务端口|不是打坏集群|不能直接判为
+273	只有相对顺序决定成败|白名单段首条索引必须|评审必须额外检查的项
+274	objectRef.apiVersion|逐层拆开后发现真值为|非资源请求的实际值
+275	kube-controller-manager update leases|kube-scheduler update leases|coordination.k8s.io/leases
+276	窗口长度明确且可比|不是两次独立采集|根因是两次测量时
+277	browsers_with_history|BROWSER_PROFILES|12,877,824
+278	touched_recent_60s|否则等于在测一个常量|新增两个时间维度字段
+279	os.walk(AppData\Local)|st_file_attributes|Application Data
+280	事后删除并复核零残留|值曾经存在过再处理掉|后者的暴露面严格为零
+281	if(...){...} else {ForEach{...}}|MissingEndCurlyBrace|capture_output
+282	value_name_lens=[14,14,14,14,14,48,48]|label_len=0, label_empty=True|device_instance_count
+283	covers_lease_update|get/update|两处各写一套口径时
+284	2026-10-06 02:56:48|<HTTP_CLI> -k|本轮要回答的其实是
+285	KUBELET_EXTRA_ARGS="-v=4"|三节点实测结果|simple
+286	Recent\**\*.lnk|usbmmidd_v2.zip
+287	volatilityfoundation|changed_files|两次独立请求字段一致
+288	t2xx_deleted|进程存活且段存在|全部为无害占位
+289	4.19.90-89.11.v2401.ky10.x86_64.json.xz|7,112,951,101|flags=='r-x'
+290	7.0.0-30-generic|MokListNew|MokAuth-*
+291	CONFIG_MODULE_SIG_HASH|Invalid parameters|scripts/sign-file
+292	interactive authentication is required|mokutil --import|password again:
+293	journalctl -b -1 -k|vmw_irq_handler|WinError 10054
+294	WROTE 两份文件|substitute|09:17:33
+295	_verify_fv_count.py|因为没有可看的空缺|finditer
+296	SetupStatus=24577(0x6001)|CertSrv\CertEnroll\*.crl|CADistinguishedName
+297	namingViolation (0x2099)|noSuchAttribute (0x57)|CN=Trusted Root CAs
+298	type="NS.Type, Asm"|type="NS.Type"|EventId 22028
+299	Policy\EditFlags = 11014e|msDS-KeyCredentialLink|VM_DC_ALT_IP
+300	NTLM_SUPPLEMENTAL_CREDENTIAL|PAC_CREDENTIAL_INFO|enc_tkt_in_skey
+301	New-PSSession -ComputerName localhost|certreq -UserName|改变服务端看到的身份
+302	too many arguments|recv_stderr_ready|cd /tmp/x && …
+303	**零命中**（不是服务没给，是编码不同）。必须|update-ca-certificates|openssl -servername
+304	WWW-Authenticate: Negotiate, NTLM|的读取不可信|逐层实测结论
+305	Enable-WSManCredSSP -Role Server|transport='credssp'|RestrictRemoteSAM
+306	Esc5probe|othername|必须取证书本体读
+307	每一步都做了回读复核|才是跨语言稳定写法|下一步应验证该项
+308	certification_services ↔ 0cce9221|registry ↔ 0cce921e|前两轮一直设的这个
+309	net use \\<relay>\IPC$|Listening on <ip>:445|cmdkey /add
+310	ERROR_INVALID_PARAMETER|ClientMachineName|RawCertificate
+311	marker_start|Shellshock|marker_end
+312	不能一句话概括成|流量里能看到证书|证书已被握手加密
+313	specifies obsolete preference|tls.handshake.epms|#tls.keylog_file
+314	http.request.uri contains "OR"|urlencoded-form.value|http.user_agent
+315	不要拿绝对字节数去比|1724|1740
+316	http2.data.data|http.request.*|是换一整套字段名
+317	client_body_in_file_only on;|127.0.0.1:9000|$request_body
+318	PWN\|base_php\|SF=…|pwned/base_php|avatar.gif
+319	AddType application/x-httpd-php .gif|location ~ \.(php|gif)$|但被扩展名白名单拒了
+320	call_user_func(<请求参数>,…)|base64_decode(<请求参数>)|$f=<请求参数>; $f(<参数>);
+321	network-forensics.md:357|且此前最大请求只有|BLK0001
+322	http.request.uri contains "UPLOADMAGIC"|http.response.code=200|snaplen ≥ 完整帧长（含二层头）
+323	python3 -m http.server|ip link show veth-h|sudo mkdir /tmp/a4
+324	network-forensics.md:356|10.44.0.1:45944|10.45.0.2:42904
+325	nf_conntrack_tcp_timeout_time_wait = 120|nf_conntrack_max|dst=10.45.0.2
+326	iptables … -j LOG|10.44.0.1:48654|与 original 方向的
+327	哪台节点的哪个|此前判据只能回|不可用就断链
+328	0c03e971…|3f01632e…|4bc5c6ad…
+329	4bff0962|6e05f692|任一节点都查不全
+330	user.username=system:kube-scheduler|objectRef.subresource=binding|requestObject.target.name
+331	nodeName=node02|1791601419|第一步必须先固定证据
+332	kubelet-client-<时间戳>.pem|kubelet_env_tokenlike=0|server/agent-token
+333	hostname=kali|PWN_CRON_MARK|可放心作为检测面扫描
+334	NEIGHBOR_SECRET_IR_LAB|拿不到跨节点执行|列出全部容器
+335	exec_create: sh /tmp/payload.sh|command=hostname%3B+id+-u…|container|create|start
+336	ctr -n moby run|docker ps -a|</dev/null
+337	system.slice/…scope|cgroupdriver|恒零命中且无任何报错
+338	kubepods-*-pod<uid>.slice|cgroupDriver: systemd|SystemdCgroup = true
+339	可读，但属 **API 侧**，容器删除后即失效；|HostConfig|不能靠容器运行时日志
+340	dockerd-rootless-setuptool.sh|mkdirat var/run: file exists|…/latest/x86_64/runsc
+341	apache2ctl configtest|DetectionOnly|tail -c +N
+342	dol_eval("('ex'.'ec')('ls')")|SecurityTest.php|'blwm'. 'mark'
+343	percona/percona-server:8.0.36-28|server_audit_file_format|CONNECT,QUERY,TABLE_MAP
+344	http.response.code==426 && websocket|HTTP/1.1 426 Upgrade Required|http.response.code==101
+345	mariadb-client 11.8.6-6|~/.rediscli_history|psql 18.4 (Debian)
+346	PGDATA=/var/lib/postgresql/data/pgdata|pg_stat_statements_reset()|COPY … TO '<path>'
+347	EVAL "return redis.call('set',...)"|MODULE LOAD /usr/lib/…/libc.so.6|can't set protected config
+348	apparmor_parser|auditd.service|landlock
+349	request.getParameter("a").split(",")|getMethod("get"+("Run"+"time"))|ec=ec.replace('e','x')
+350	@@server_audit_file_rotate_size|rm -f <dir>/server_audit.log|socket=/tmp/a9/m.sock
+351	A7PROBE_7f3a9c|mariadbd.exe|mariadb.exe
+352	Get-WindowsOptionalFeature IIS-ASPNET45|MgdVersion:v4.0 / MgdMode:Integrated|IIS-NetFxExtensibility45 = Disabled
+353	user/datadir/port=3399/skip-log-bin|_toolkit-work/_a8_v357.sh|mysqld 8.0.46-37
+354	JasperException: Negative time|File.setLastModified|JspServletWrapper
+355	kworker-u8:0.worker|T_START/T_END|kworker-u8.0
+356	linux-modules-7.1.5+kali-amd64|08829000-089c4000 rw-p [heap]|dd+grep
+357	readlink /proc/<pid>/exe|unlink(self)|creat(self)
+358	dd if=/proc/<pid>/mem bs=1M count=64|T277_MARK_pid21436_tid2_…|session-80.scope
+359	bpftool feature probe kernel|CONFIG_BPF_JIT_ALWAYS_ON=y|CONFIG_DEBUG_INFO_BTF=y
+360	GOSUMDB=sum.golang.google.cn|dir has been modified|all modules verified
+361	Attaching 4 probes|sched_process_exit|sys_enter_execve
+362	基线不全时误报率可达|词表真实误报率已量化|基线不足时宁可不用
+363	cv2.QRCodeDetector().detectAndDecode()|convert -negate|OcvWechat
+364	上线前必做词频比校验|两类误报必须分开记账|贡献随覆盖率单调归零
+365	datos bancarios|同源语料上会全部通过|bankdaten
+366	Outlook2019Retail,Word2019Retail|NewOutlookMigration|Web-ISAPI-Filter
+367	mirrors.aliyun.com/ubuntu jammy|ubuntu-archive-keyring.gpg|unknown armor header
+368	cv2.wechat_qrcode|colored_bg_cream|zxing-cpp
+369	ghcr.io/sigstore/cosign/cosign:v2.4.1|dial tcp 198.27.124.186:443|integratedTime=1727977603
+370	250 2.1.0 Ok|connect from|queue active
+371	AppDomain.CurrentDomain.Id|Application_EndRequest|X-T297-Module=LOADED
+372	Add-WebConfigurationProperty|appcmd add/remove filter|UTF8Encoding($false)
+373	AppDomain.CurrentDomain.GetAssemblies()|CompilerResults.CompiledAssembly|CompileAssemblyFromSource
+374	partner@partner-corp.example|6462E162871: … status=sent|ruser=analyst@lab.internal
+375	set config -section:<sec> /+[…]|SF_REQ_SEND_SUPPORTED_FEATURES|C:<WS32>\inetsrv\filter.dll
+376	Registry requirement already cached|poetry/installation/executor.py:808|resolved "…tgz#d09d1f35…"
+377	.cargo/credentials.toml|ciuser:ci-token-value|docker config.json
+378	CN=NuGet.org Repository by Microsoft|CN=Json.NET (.NET Foundation)|dotnet nuget verify --all
+379	HTTP_FILTER_PREPROC_HEADERS::AddHeader|SF_NOTIFY_SEND_RESPONSE|GetFilterVersion()
+380	system.web/httpModules|<HTTP_CLI>.exe -s -i|ERROR_INVALID_DATA
+381	Assembly.LoadFrom(bin\A19Payload.dll)|Set-WebConfigurationProperty|grant IIS_IUSRS:(OI)(CI)(W)
+382	postconf -Me "smtp/inet" "rawlog_dir=…"|postfix check|[smtp/inet]
+383	DNS:beacon.invalid, IP:127.00.1|server_hostname=beacon.invalid|server_hostname=127.0.0.1
+384	auxiliary/vsploit/malware/dns/dns_query|tshark | grep -aci|dns.resp.name
+385	EncryptedExtensions|msf http_server_ssl|set SSLKEYLOGFILE
+386	runc version 1.0.0-rc6|noNewPrivileges:false|CAP_DAC_READ_SEARCH
+387	NoSuchFieldException: processReaper|getMethod("get"+"Runtime")|java.lang.Runtime@7ab9aeba
+388	C2_PLAINTEXT_MARKER|加上请求帧本身|已记录同族问题
+389	IR.T350.Module.dll|IR-T350-MODULE-OK|c160a982_4f5add01
+390	events_statements_current/history/digest|histogram_generation_max_mem_size|binlog_expire_logs_seconds=30天
+391	PackageReference MySqlConnector 2.4.0|dotnet publish -c Release|t354_app@%
+392	RepositoryUrl=<DOMAIN_A>/ir|lib/net8.0/SampleLib.dll|Ir.Sample.1.0.0.nupkg
+393	Detected LinuxAArch64 layer|swapper_pg_dir|LinuxStacker
+394	Content-Type: application/ocsp-response|5000000004D09160DA646A736C000000000004|<DC_HOST>.<DOMAIN>/<DOMAIN>/LAB
+395	SubscriptionType=CollectorInitiated|DeliveryMaxLatencyTime=900000|SubscriptionManager.dll
+396	System.Runtime.Serialization.dll|2026-10-13T09:18:42.6273593Z
+397	GET /iisstart.htm → 200|GET /test.aspx → 404
+398	2026-10-13 19:53:16.126|2026-10-13 20:03:08.502
+400	release-drift-review-sop.md|pack_expert.py §H-1|pack_expert.py §H-2
+401	{IR_COLD_004436347.EXE-406B0FCD.pf}|IR_COLD_004436347.EXE-406B0FCD.PF|IR_COLD_004436347.EXE-*.PF
+402	__cmdletization_value|nPSBoundParameters|MethodParameter
+403	task_exists=true, task_state=Ready|Import-Module AuditPolicy|Get-AuditPolicy
+404	'C:\Windows\System32\cmd.exe'|MARKER_MISSING|MARKER_PRESENT
+405	InitialDetectionTime=2026/10/14 9:29:50|InitialDetectionTime=2026/10/14 9:30:17|detection_delta=1, quarantine_delta=1
+406	Incorrect function|WERProviderHost|deletejournal
+407	q=%3Cscript%3Ealert(1)%3C/script%3E|netstat -ano :80 LISTENING|Web-Server Installed=True
+408	E_ACCESSDENIED (0x80070005)|Security__ev_4624|Security__ev_4672
+409	DualEngineCacheContainerTracker|HKCU:\Software\Microsoft\Edge|SmartScreenPuaEnabled
+410	ArgumentList|93fa03ab...|e21bad51...
+411	[Environment]::GetEnvironmentVariable|"$env:ProgramFiles(x86)"|C:\Program Files(x86)
+412	可请求任意主体证书|审计双开关缺一不可|判据黄金点
+413	LoadAppInit_DLLs=1|不直接产生安全事件|值是注册表静态痕迹
+414	root\subscription:__EventConsumer|root\subscription:__EventFilter|__FilterToConsumerBinding
+415	ServiceImagePath|ServiceType|日志服务安装事件
+416	Debugger|值都应立即调查|无安全事件记录
+417	WindowStyle|IR_RUN_HIT
+418	2026-10-14T18:00:00|2026/10/14 18:00:00|IR_TASK_HIT
+419	Remove-Item <startupFile> -Force|IR_STARTUP_HIT
+420	\SystemRoot\system32\DRIVERS\WUDFRd.sys|Win32_LogicalDisk|auditpol /backup
+421	sc create type=kernel start=disabled|[SC] DeleteService SUCCESS|bcdedit /enum {current}
+422	EnableScriptBlockInvocationLogging=1|e6b4eaa5-58e4-4f06-925a-842913ecb874|Properties[2]
+423	Set-ItemProperty ModuleLogging=1|C:\Windows\PowerShell\Modules|Import-Module -Force
+424	Set-ItemProperty EngineLogging=1|Path=C:\Windows\Logs\Powershell|EngineLogging\Standard=1
+425	IR_P2_USER_20261014|Target Account|密码修改时自动触发
+426	创建安全启用的本地组|用户创建时自动添加|从本地组移除成员
+427	判据须标注替代关系|自动移除全局组成员|未定位缺口根因
+428	CommandInvocation(Get-DnsClientCache)|CommandInvocation(Get-Volume)|两台平台上都稳定产生
+429	PowerShell\EngineLogging=1|Error Message = ...|Standard/Detailed
+430	Remove-ADGroupMember|4730 = 全局组已删除|4731 = 本地组已创建
+431	与权威文档完全一致|二者真实语义分别是|上都正常产生事件
+432	Get-WinEvent -ListLog 'PowerShellCore*'|LocalMachine=RemoteSigned|LocalMachine=Undefined
+433	Get-AuthenticodeSignature pwsh.dll|UseWindowsPowerShellPolicySetting|；该 release **无上游
+434	$PSHOME\powershell.config.json|4104_MARKER_CORRECT_SCHEMA=1|PowerShellPolicies
+435	msPKI-Certificate-Name-Flag = 0x18000000|SUBJECT_REQUIRE_DNS_AS_CN 0x10000000|SUBJECT_ALT_REQUIRE_DNS 0x08000000
+436	msPKI-Certificate-Name-Flag = 1|**不是客户端预检**，而是对 **KDC 错误码|Administrator.UPN
+437	EDITF_ATTRIBUTESUBJECTALTNAME2 (0x40000)|IF_ENFORCEENCRYPTICERTREQUEST (0x200)|PolicyModules\...\Policy\EditFlags
+438	msPKI-Certificate-Name-Flag = 0x02000000|A.userPrincipalName = Administrator|ATK_ACES_ON_VIC=GenericWrite|Allow
+439	SAN UPN: 'p19v@<DOMAIN>'|该位的判别力只有在|请求中显式携带的
+440	CN=<CA>,CN=Enrollment Services|NamedParameterNotFound|certutil -CATemplates
+441	Get-Service CertSvc|0x441 → 0x641|0x641 → 0x441
+442	TargetUserName=p20d|LogonId=0xdd6b62|SubjectLogonId
+443	CN=<member>,CN=Users,DC=…|TRUST_COUNT=0|GROUPS_P20
+444	p20v.UPN=Administrator|HAS_KB5014754=False|BUILD=17763
+445	Successfully requested certificate|Request ID is 14|（★ **必须显式带凭据**；用
+446	Authenticating against rpc://… FAILED|(SMB) Authenticating … FAILED|中继链在本环境不成立
+447	get_attack_rpc_client|ADCSHTTPAttackClient|ADCSRPCAttackClient
+448	ActiveDirectoryServer:1325|USER_EXISTS=False|USER_EXISTS=True
+449	ip.src==<DC_IP> && tcp.dstport==445|netdfs\NetrDfsRemoveRootTarget|efsrpc\EfsRpcAddUsersToFile
+450	Session Setup Request, NTLMSSP_NEGOTIATE|侧向自己发起的认证|只是一次正常的出站
+451	impacket-smbserver|NetBIOSTimeout|dialect 514
+452	T+6s VISIBLE size=2527B|Get-Service Prefetch|EnablePrefetcher=3
+453	计数恒为 0**，SID 目录内**只有|MainWindowHandle|SendToRecycleBin
+454	HarddiskVolumeShadowCopy2|Get-Service VSS|LiteralPath
+455	{5C8CF1C7-7257-4F13-B223-970EF5939312}|{973F5D5C-1D90-4944-BE8E-24B94231A174}|{DD6636C4-8929-4683-974E-22C046A43763}
+456	ActivitiesCache.db|RequestHeaders|AccessedTime
+457	_srum_idtype_probe.py|Microsoft.*|IdType=0
+458	_toolkit-work/scan_drift_guard.py|个结论落点即视为过泛|抓不到未登记的新主题
+459	TYPE="BitLocker" VERSION="2"|cryptsetup bitlkDump|manage-bde -status
+460	Get-Item ... -EA SilentlyContinue|INVALID_FILE_ATTRIBUTES|FILE_READ_ATTRIBUTES
+461	powercfg.exe : 休眠失败，错误如下: 不支持该请求。|powercfg /h on|hiberfil.sys
+462	MSIEXEC.EXE-BAE57A74.pf|C:\Windows\Installer|PowerShell 7-x64
+463	Windows\System32\config\SYSTEM|app_bound_encrypted_key|SYSTEM hive → bootKey
+464	os_crypt_win|components|urls = 1
+465	RcmOp 258 / 20523|LsmOp 21 / 22|LsmOp 24 / 25
+466	File::Open(share = ReadWrite)|Win32_ShadowCopy.Create|last_update_utc
+467	(ABE) 加密 ⇒ **须采|p5test = 'p3FF'|cookies.sqlite
+468	1311 ERROR_NO_LOGON_SERVERS|1355 ERROR_NO_SUCH_DOMAIN|0x8007052e
+469	ForeignSecurityPrincipals|同刻对端无对应组事件|跨林成员事件一等判据
+470	(realm, kdc)|断点位置两轮一致|未在本轮独立复现
+471	Set-ADUser -Add @{sIDHistory=…}|{0CCE921B}|{0CCE921C}
+472	StrongCertificateBindingEnforcement=2|UPN:esc10target|HackTricks
+473	Authenticating connection ... SUCCEED|administrator::<DOMAIN>:…|Done dumping SAM hashes
+474	打补丁后才有判定逻辑|签出的同一模板证书|UBR 9245
+475	**；★ **改用 NetBIOS 名（|ConnectionRefused|Install()
+476	netdom trust ... /enablesIDHistory:Yes|Domain Admins(Global)→DomainLocal|IsAuditingEnabled()
+477	SIDFilteringForestAware False→True|netdom /enablesIDHistory:No|attrs 8→72(0x48)
+478	attrs=0x48|attrs=0x8|改信任属性后必须验
+479	4624 Type3 pkg=Kerberos|NT_STATUS_ACCESS_DENIED|kinit/kvno/smbclient -k
+480	GOT CERTIFICATE! ID 5|Get-WebBinding|sslFlags=Ssl
+481	**（重启 NTDS）；HTTP→LDAP 中继|curl --ntlm|缺席(0) → **
+482	IShellItemImageFactory::GetImage|StorageFile.GetThumbnailAsync|IThumbnailCache {F676C15D-…}
+483	windows/x64/meterpreter_reverse_http|Started HTTP reverse handler|<WORKSTATION_HOST>\admin
+484	wsmprovhost.exe|**（父进程 = **|工具本身是否正常无关
+485	CmdLine:…msedge.exe --inprivate …:8099/…|HackTool:Win64/Meterpreter.A!dll|**变为 False** ⇒ 该参数在本版本存在且生效。另核
+486	%APPDATA%\volatility3\|Major/Minor 15.18362|msf.py read_streams
+487	argument PLUGIN: invalid choice|PAGE_EXECUTE_READWRITE|registry.hivelist
+488	windows.netscan|winrshost.exe|<VM_IP>:5985
+489	Content-Type: application/json|{"hash":"sha256:deadbeef00"}|^(sha256:)?[0-9a-fA-F]{64}$
+490	front.example.com|Loopback|再归因工具或环境
+491	volatility3/framework/layers/crash.py|CrashControl\CrashDumpEnabled|Stacked layers: ['FileLayer']
+492	RtlAdjustPrivilege(19, …)|AlwaysKeepMemoryDump=1|**(Kernel-Power) + **
+493	Test-NetConnection <host> -Port 8899|copyFileFromHostToGuest|ThreadingTCPServer
+494	Get-WindowsFeature AD-Domain-Services|；③ PowerShell「枚举 + 字符串拼接」须|Install-ADDSDomain
+495	schtasks /create /ru SYSTEM|Set-ADGroup -Add|身份运行的计划任务
+496	Add-Type -OutputAssembly|appcmd delete module|CFGHISTORY_
+497	DomainMode=Windows2016Domain|secretsdump -history|getST -k -no-pass
+498	Skipping invalid vm_area_struct|mm_struct._get_mmap_iter|Unresolved reference
+499	Get-ScheduledTask -TaskName X|Id=106,140,141|ObjectNotFound
+500	SE_PRIVILEGE_ENABLED|SE_PRIVILEGE_REMOVED|OpenProcessToken
+501	FILE_SHARE_READ | FILE_SHARE_WRITE|dwShareMode=0|CreateFileW
+502	objectClass=classSchemaObject|missing boolean operator|lDAPDisplayName
+503	Deleted: 2026-10-17 08:03:58|$OrphanFiles/OrphanFile-14|Parent MFT Entry: 5
+504	两个面给出相反答案|在结构上就看不到它|数据的删除痕迹也在
+505	grep -ac "b_deleted" ext4.img|grep -ac "n_deleted" ntfs.img|strings -e l
+506	GUID Partition Table (EFI)|debugfs -R "logdump -a"|DOS Partition Table
+507	affconvert -q disk.raw disk.aff|ewfmount case01.E01 mnt_ewf|ewfverify -u case01.E01
+508	grep -ac 指纹|33,536,200|与在挂出物上都能命中
+509	affconvert src.ext4 disk.aff|；★★ **凡 libewf 工具在自动化里跑，一律带|给的是**基名**，libewf **自己补
+510	import pyaff4.aff4|python3-dfvfs|afflib-tools
+511	{1AC14E77-…}\mspaint.exe|HRZR_PGYPHNPbhag:pgbe|USERPROFILE\user
+512	SecureTimeAggregator.dll|RealTimeProtection=True|TamperProtection=False
+513	C:\Windows\Minidump\101526-7859-01.dmp|1=Full 2=Kernel 5=Bitmap 7=Small|C:\Windows\MEMORY.DMP
+514	LastWriteTime = 2026-10-10 00:10:18|Attributes = Archive|SparseFile = False
+515	FAILURE: CreateFile: (5)|Users\All Users\…|WSearch=Running
+516	Create time:10/13/2026 22:59:27.516|0x620,80,180 (efvCurrent = 9100)|10/17/2026 02:54:40 UTC
+517	SystemIndex_1_DATA_13|对本库导不出数据行|导出类工具的判据是
+518	[System.IO.Directory]::GetFiles|Ctx_WinStation_API_service|Get-Acl '\\.\pipe\<name>'
+519	IsInRole(Administrator)=False|Filesystem state: clean|ro,relatime,norecovery
+520	wsl --mount --vhd D:\wslprobe\off1.vhdx|Dwslprobeoff1vhdx|4,791,970
+521	fsutil usn queryjournal D:|JOURNAL_NOT_REPLAYED|ORPHAN_PRESENT
+522	HKCU\…\PowerShell\ScriptBlockLogging|capability-boundaries.md §二.5|Process Command Line:
+523	DomainMode=ForestMode=**Windows2016**|Set-ADUser -Description|Set-ADUser -Title
+524	auditpol /get /subcategory:{0CCE923A-…}|{bf967950-…}|且被账户管理事件记录
+525	read_ok=True magic=MZ|Proc Creation|再逐项复原并做反证
+526	UEFISecureBootEnabled=0|Confirm-SecureBootUEFI|Get-Process lsass
+527	LsaPplConfig.efi|LsaCfgFlags|disabling
+528	AttackSurfaceReductionRules_Ids|1116/1117/1121/1122/1125|..._Actions=Enabled
+529	{48c6e35c-7b80-4403-9cc5-267ef8ad9a52}|secretsdump -just-dc-user krbtgt|aes256-cts-hmac-sha1-96
+530	{0CCE923C-69AE-11D9-BED3-505054503030}|5136/5137/5138/5139/5141|Get-Acl -Audit
+531	DN: OU=ir513x,DC=lab3,DC=com|Old DN: CN=ir_b1,OU=ir513x,…|New DN: CN=ir_b1,CN=Users,…
+532	DirectoryEntry.ObjectSecurity|(AU;SA;WPDTCRSD;;;WD)|DN: CN=ir_f1,…
+533	NTDS/Netlogon/DNS/ADWS/KDC/W32Time/WinRM|nltest /dsgetdc:<LAB_DOMAIN>|<DC_HOST>.<LAB_DOMAIN>
+534	Microsoft-Windows-AppLocker/EXE and DLL|Get-AppLockerPolicy -Local|Get-WinEvent -ListProvider
+535	#MARK3605BC74 Write-Output 'b2'|#MARK47AA7746 Write-Output 'b1'|FromBase64String
+536	CodeIntegrityPolicyEnforcementStatus=0|CiPolicies\Active\{PolicyTypeID}.cip|PS_UpdateAndCompareCIPolicy.Update
+537	2019-03-19 12:37:22|2026-10-17 21:59:14|IRLAB_W30_312B18
+538	[System.IO.File]::SetCreationTime|vmrun copyFileFromGuestToHost|CreationTime = 2020-01-01
+539	READ_USN_JOURNAL_DATA_V0|FSCTL_QUERY_USN_JOURNAL|2026/10/16 6:59:47
+540	Only in .../diff: ir_tamper_marker.txt|docker image inspect .RootFS.Layers|overlay2/<cid>/diff
+541	直接决定下面|这是个新变量|V-542
+542	log_error_verbosity=3|Access denied …|默认值差异导致假阴性
+543	[Note]|不要按级别筛|会系统性漏掉
+544	log_timestamps=SYSTEM|TZ=Asia/Shanghai|…T09:46:12+08:00
+545	字符哈希形成对照|账号变更记录|凭据泄露源
+546	不是被关掉的证据|有人特意开过|也不能推出
+547	caching_sha2_password|mysql/user.MYD|前缀 ⇒ 8.0+（
+548	mysqlbinlog: command not found|SHOW BINLOG EVENTS|mysql:5.7
+549	NO_AUTO_CREATE_USER|现场拿不到版本号时|sql_mode
+550	**完整落在 MariaDB 的 binlog**，而同一口令在|权限表哈希|均为哈希
+551	master_info_repository=FILE|mysql.slave_master_info|master.info
+552	<datadir>/<basename>.err|master_log_file|master_log_pos
+553	Xid_log_event|复制线程确实在写|无对应客户端连接
+554	log_slave_updates=0|数据可能是复制来的|的典型假阴性
+555	从库侧的高价值证据面|实测还原出卡号明文|才能解出行镜像
+556	binlog_annotate_row_events=ON|Annotate_rows|关掉该变量后才须
+557	information_schema.processlist|repl@<从库IP> | Binlog Dump|SHOW PROCESSLIST
+558	SELECT @@super_read_only|read_only=ON|不等于数据未被改
+559	恒为 0**（V-539 已记，它构造的是"当前状态记录"）。要判断**是|fsutil usn queryjournal C:|nativeA_ced4f5a2.txt
+560	System_DateModified=2026-10-13 22:59:23|esedbexport -t SystemIndex_Gthr|invalid file header signature
+561	Everyone Read,Write,Delete|C:\ir_audit\probe.txt|WIN.AUDIT_SILENT
+562	recoveryenabled Yes → No|bcdedit /enum {default}|Error: Invalid command
+563	ControlledFolderAccessProtectedFolders|(Get-Process -Id $PID).Path|ERROR_ACCESS_DENIED
+564	CN=Users,DC=lab3,DC=com|S:AI(AU;SA;CC;;;WD)|SACL_COUNT=3
+565	SecurityDescriptorFlagControl|Directory object not found|1.2.840.113556.1.4.417
+566	LAB3\administrator|IR_WEF_EXPL|IR_WEF_FQDN
+567	VirtualizationBasedSecurityStatus|IsolatedCredentialsRootSecret|SecurityServicesConfigured
+568	IR_WEF_LOCAL|事件日志权限不够|打在了错误的层上
+569	提供程序支持 [WSManEnumerate] 方法，但却无法加载该方法|Resources/Resource/Security/@Sddl|(A;;GR;;;S-1-5-20)
+570	WSManFault Code="2150858801"|SupportsFiltering|0x80338031
+571	SourceInitiated|PushSettings|IR_WEF_PUSH
+572	cp /var/lib/etcd/member/snap/db|etcdutl snapshot status|etcdctl snapshot save
+573	crd.projectcalico.org/ipamhandles/...|scripts/etcd_snapshot_scan.py|create_rev
+574	requestReceivedTimestamp|两个方向的误判都要防|对象变了但审计无事件
+575	NF_CONNTRACK_PROCFS|[0:0] → [9:540]|grep NFLOG/ULOG
+576	X-aws-ec2-metadata-token|iam/security-credentials|PUT /latest/api/token
+577	compacted revision 858532|finishedCompactRev|rev_from=bbolt_key
+578	envoy.filters.http.router|upstream_cx_total == 0|GET :9901/config_dump
+579	peerauthentications.security.istio.io|SUBSCRIBED TYPES 4 (CDS,LDS,EDS,RDS)|docker.io/istio/pilot:1.31.1
+580	sidecar.istio.io/inject=false|（TLS transport socket）——|DownstreamTlsContext
+581	2026-10-18T14:39:12Z/1|issuer=O=cluster.local|root-cert.pem
+582	evidence-collection.md|是 NTFS **备用数据流（ADS）**，|format fs=ntfs quick
+583	system-product-name = OpenStack Nova|openstack/latest/meta_data.json|169.254.169.254/32 dev lo
+584	mkdir etc/istio: permission denied|istio-ca-root-cert|requestPrincipals
+585	linuxDataplane: BPF|cali_rule_ctrs2|cali_v4_ip_sets
+586	Add-Computer|0x80338112|NameTarget
+587	DeliveryMaxLatencyTime: 900000|ReadExistingEvents=false|BatchInterval
+588	SDS: PUSH ... resources:2|<credentialName>-cacert|get/list/watch secrets
+589	FelixConfiguration.spec|whisker-backend:3002|Goldmane/default
+590	bpfEnabled=false|cali_ctlb_*|prog_array
+591	{"emitFlows":false}|11:06:45Z|11:07:30Z
+592	直到旧证书自然过期|E32B14FC|E32B14FE
+593	connection_security_policy|Connection reset by peer|backend home
+594	creationTimestamp=12:11:50Z|resourceVersion=995908|12:11:45Z ~ 12:12:30Z
+595	DB saved on disk|redis-ver 3.2.12|redis-bits
+596	Group=redis|redis:redis|TTY=pts/0
+597	systemctl is-enabled firewalld|Ready to accept connections|grep -n '^\s*requirepass'
+598	passwordauthentication yes|#PermitRootLogin yes|permitrootlogin yes
+599	.......T.  c /etc/rc.d/rc.local|cat 临时文件 > /etc/rc.d/rc.local|是**正常现象**（配置本就允许被改）⇒ **不能用「
+600	systemctl restart rc-local|ConditionResult|Active since
+601	awk 'END{print NR}' /etc/redis.conf|退出码不是有效仪器|不是本次改动导致
+602	systemctl enable firewalld|systemctl start firewalld|firewall-cmd --list-all
+603	Get-LocalGroupMember Administrators|HKLM\…\SpecialAccounts\UserList|结尾**的名字当「计算机账户」约定，
+604	Logon Account: hack168&|Account Disabled|**），失败码
+605	0xc0000034 STATUS_OBJECT_NAME_NOT_FOUND|Trojan:Script/WebShell!MSR|MpCmdRun -Restore -Name X
+606	wakuang.zhigongshanfang[.]top|requests.get('hxxp://<域名>'|127.0.0.1 localhost
+607	POST /admin/plugin.php?action=upload_zip|GET .../shell.php?888666=619|%73%68%65%6c%6c%2e%70%68%70
+608	无法判断程序执行次数|看不到执行过什么命令|不是被攻击者关闭的
+609	SignatureEnd = 0xFFFFFFFF|Revision = 0x0210|VMware Virtual N…
+610	WinBSOD: Synthetic MSR[0x40000100] 0x124|<vmdir>\vmware.log|WRITE(10) ... (ok)
+611	BugcheckCode|158 → 0x9E|30 → 0x1E
+612	Microsoft-Windows-Kernel-WHEA/Errors|Microsoft-Windows-Disk/Operational|Kernel-WHEA/Operational
+613	Started /etc/rc.d/rc.local Compatibility|ExecStart=/etc/rc.d/rc.local start|systemctl is-active rc-local
+614	systemctl list-units --all 'redis*'|systemctl is-enabled redis|systemctl is-failed redis
+615	logfile /var/log/redis/redis.log|bind 127.0.0.1:6379|initServer()
+616	test-memory "1"|换版本要重测一次基准|文件内真加一行坏指令
+617	取 digest，**按 sha256 读**，与|（mtime 差异）是常态，不构成「被改」；|rpm -q --dump systemd
+618	9c5865d7e94b71fe922b22f45926dbe6|IR-before-reclean-20261021|算法因此被反向证明
+619	unknown option to 's'|case "$3" in $pat)|sudo -u <user> -l
+620	chown redis:root|sha256 9c5865d7…|，先用 sha256 与
+621	实测 size/hash|期望 size/hash|把已知改动按字节加减
+622	Accepted 127.0.0.1:47822/47824/47826|CONFIG SET loglevel verbose|**两级都有**（都是
+623	Accepted <ATTACKER_IP>:54766|User requested shutdown...|Accepted 127.0.0.1:41594
+624	sed -i 's/^X11Forwarding.*/#&/'|sshd -T -C user=…,host=…,addr=…|grep -n -i '^<关键字>'
+625	systemctl show -p ReadWriteDirectories|systemctl restart redis|systemd --version
+626	status=203/EXEC|ExecStartPost|ExecStartPre
+627	redis-cli ... shutdown nosave|SHUTDOWN NOSAVE|stop/restart
+628	$f=$_POST['a'];$f($_POST['b'])|create_function|blocks_modify
+629	e45e329feb5d925b...|POST /version2.php|AES-128-CBC(key)
+630	flag1{Network@_2020_Hack}|$body_bytes_sent|$bytes_sent
+631	命名的空文件、或数据库字段 ⇒ 目录级|属主的文件；出现 **|.user.ini
+632	一次运行得到一位信息|只有独立证据才能防|批量探测会打草惊蛇
+633	处裸写的案号年份段|落点仍是结论库本身|作为已沉淀的证据
+634	triggerable/triggerable_tmp_autostart|retained/retained_persist_tmp_target|retained/retained_persist_changed
+635	cloud-config.service|file_view_mismatch|rootkit_suspected
+636	cross-kernel-isf-and-memory-analysis.md|checkModuleVisibility|kobject_del()
+637	persistent_networked_abnormal_path|internal/yara/parser.go|find -name '*.yar'
+638	#define TAINT_TECH_PREVIEW 29|integrity/checker_linux.go|UNSIGNED_MODULE
+639	linir-three-state-triage.md|linux-cookbook-errata.md|带出 STAT 与完整路径，
+640	attack-chain-mapping|改变内核模块表、V-525 探针残留污染|{605,606,607,639}
+641	#requires -Version 5.1|ParseFile|验或凭经验看都会漏
+642	Select-Object -First|$hit[0..n-1]|取全量后在内存里截取
+643	$array += $orderedDict|[void]$bag.Add($o)|$script:sys = ...
+644	ParserError|terminator|而文件内容本身正确
+645	w32tm /query /source|chcp 65001|需要的配置值走注册表
+646	7045/4698/4688|服务指向的只是包装器|中间层是服务包装器
+647	HKLM\...\Run\systems|\systemTesst|重启后照样被拉起
+648	install_date|反之若只有恶意对象|的时间线互相印证
+649	Established=0|cpu_seconds|只出现一次的是短连接
+650	meta.errors|*_readable|统计某目录里有几条
+651	SunloginClient_15.5.0.61000_x64.exe|的无关文本都有|应急场景值得
+652	36.155.184.206:8080|仅端口落在矿池常用表|伪装时端口表完全失效
+653	ActiveScriptEventConsumer|NTEventLogEventConsumer|MSFT_SCMEventLogEvent
+654	\programdata\microsoft\windows defender\|\programdata\microsoft\windows\|\programdata\package cache\
+655	三态以上必须分开计数|NO-EVENTS|是环境事实不是错误
+656	bytes -eq 0|空通道导出物同样有|精确总条数代价高
+657	需要管理员权限导出 Security 通道；非管理员只会得到|唯一可靠路径是|拿不到一致快照
+658	Trojan:Win64/XMRig.C!MTB|nssm.exe pid=2652|c3pool\xmrig.exe
+659	av.defender.sig_age_days = **0**|av.defender.rtp_enabled = false|rtp=false
+660	Trojan/Python.CoinMiner.c|明文矿池关键词匹配表|正解是配置与代码分离
+661	c.readFile(tid, fid, 200000)|max_size|取文件时一律不传
+662	Backdoor:PHP/Chopper.E!dha|php-cgi.exe|可断定木马被访问过
+663	MSFT_MpScan|处置记录必须写进报告|时间是否等于采集
+664	Start-Service WinDefend|DisableAntiSpyware|0x800106ba
+665	eval|assert|system|exec|$_POST|$_GET|AdminColor
+666	scripts/ir_remediate_web.ps1|IdleTrigger|未做长时间空闲观察
+667	templates/attack-chain-diagram.md|且正文能查到原始记录|每个节点带具体时间戳
+668	ZC_MYSQL_ENGINE => 'MyISAM'|zb_users/c_option.php|data/<库>/<表>.MYD
+669	lib.upload.js|include.php|有一批文件同一秒落地
+670	Exploitation|本身就是可交付的结论|查不到不等于可以不写
+671	c_option.php.bak_*|yyyyMMdd_HHmmss|反过来一旦第一步失败
+672	COM\setting.ini|mysql.user.MYD|data\*.err
+673	port=3306 / bind_address=*|my.ini.bak|编码都可能被顺手改掉
+674	SHOW VARIABLES LIKE 'skip%'|SELECT @@skip_grant_tables|SELECT CURRENT_USER()
+675	SELECT PASSWORD('X')|NEW_PWD_OK|表里的口令到底是不是
+676	LocalPort|两个方向都实测错过|验证连的又是旧实例
+677	Win32_Process.ParentProcessId|mysqladmin shutdown|phpStudyServer.exe
+678	System32\sethc.exe|先各自对一个已知事件|跨源比较前先验时钟
+679	##CustomLog "logs/access.log" common|#ErrorLog "logs/error.log"|#CustomLog … combined
+680	windows-persistence-triage.md|Created=2010-11-21 11:24:10|2024-05-06 15:33:41
+681	{CEBFF5CD-…}\Count|两者并存才是完整判据|runCount
+682	run=5 / last=15:33:51|…\phpstudy\|删除动作本身也是证据
+683	C:\phpStudy\WWW\l.php|move_uploaded_file|file_put_contents
+684	winevt\Logs\*.evtx|System 6005|日志起点本来就在那里
+685	不是主机取证所得|该值实际来自桌面|内嵌的比对常量
+686	deleteFile('C$', 'Windows\Temp\x.ps1')|Where-Object { $_.PSIsContainer }|remote-ops-and-transfer.md
+687	2025-07-22 13:58:20|2025-07-30 08:39:49|2026-07-22 13:58:19
+688	Get-NetTCPConnection -State Listen|netsh interface portproxy|V-684
+689	4634.LogonDuration|4624 Type=10|08:28:31
+690	Remove-MpPreference -ExclusionPath ...|DisableIOAVProtection|ExclusionExtension
+691	guard start (pid=...)|Add-MpPreference|connect failed
+692	C:\Windows\Temp\_ir\|hashlib.md5/sha256|sysguard/sysupdate
+693	Program Files\Windows Defender\|否则交接方下次看到|WdFilter
+694	ForEach-Object|Invoke-History|Write-Section
+695	GetObject('Win32_Process')|SpawnInstance_|getProperties
+696	Test-NetConnection 22/8848|(Windows) 与|192.168.1.x
+697	requestFiltering|.jpg/.ashx|Chrome/143
+698	Session.Add("k","e45e329feb5d925b")|Context.Application["payload"]|key="3c6e0b8a9c15224a"
+699	MpKsxxxxxx|RsFx0203|aoxfflvv
+700	Win32_UserAccount.LocalAccount=True|结尾是**计算机账户**的合法命名（|能显示但**易被肉眼跳过**（本次
+701	$system\...\Recent\frpc.toml.lnk|Administrator\Downloads|C:\Users\<u>\Downloads\
+702	poc-yaml-alibaba-nacos-v1-auth-bypass|jdbc:mysql://198.51.100.20:3306/...|nacos.core.auth.enabled=true
+703	lastb -f /var/log/btmp.1|分钟无任何口令尝试|分钟再来一次成功
+704	$HOME/.ssh/authorized_keys|ssh-rsa ... sys@solar|失败（06:20）→ 建
+705	2025-12-25 02:51:48|:q 1766469603|nacos.service
+706	FullEventLogView|Desktop\flag|Optimization
+707	Invoke-WebRequest -OutFile|[Net.HttpWebRequest]|(Get-Item).Length
+708	D41D8CD98F00B204E9800998ECF8427E|[IO.File]::OpenRead($p).Length|Hidden, System, Archive
+709	smss/csrss/wininit/services/lsass|而同期确实发生了建号|net.exe
+710	C:\Windows\Prefetch\*.pf|LogAllowed=False|LogBlocked=False
+711	POST/DELETE /nacos/v1/auth/users|config/config|totalCount
+712	Permission{...action='w'}|建号前后同一查询的|正好是一条用户记录
+713	POST /v1/auth/users/login|globalAdmin=true|*:config/*
+714	{"sub":"nacos",...}|nacos/nacos|RabbitMQ
+715	审核从未真正生效|这件事上是等价的|reg add
+716	2026-10-23 17:40:28 ~ 19:03:14|2025-12-22 ~ 2026-10-23|TerminalServices-*
+717	与攻击者是否清理无关|是两种完全不同的结论|不是攻击者回拨时钟
+718	192.168.NN.x:3306|solar_order_db|socks5:1080
+719	wmic timezone get bias|两台被控机的时钟基准|同一动作在两侧都留痕
+720	image=data:image/svg+xml,…|drawio_to_svg.py|shape=image
+721	layout_semantics.py|0.50~0.80|Internet
+722	topology_builder.py|Diagram.check()|build_cur()
+723	audit_routes()|两者在数字上完全一样|个随机种子重排后路由
+724	vssadmin delete shadows|WIN32_OWN_PROCESS|错误: 意外故障: 没有注册类
+725	dir C:\Windows\System32\2|2>nul&2\2026-Fast.exe
+726	retention=false|11-19 15:29|4625 = 0
+727	LocalAccountTokenFilterPolicy=1|hSamrGetGroupsForUser(solar)|hSamrGetMembersInAlias(544)
+728	FreeSpace > Size|logicaldisk|freespace
+729	只记录 exe 名与时间，**不含命令行参数**，不能还原|**创建**时间 | **首次执行时间**（|谁在什么时候被执行
+730	dir /o-d C:\Windows\Prefetch|VSSVC.EXE-B8AFC319.pf|PfSvPerfStats.bin
+731	dir /s /b|10,447|10,751
+732	G-02|G-04|G-05
+733	(680-52-6)/11≈56|font-size=10|用户双击桌面「发票.p
+734	gkr-daemon.service|后 **2 秒内**以新 PID、|里一眼看不出异常），
+735	pkill -9 -f '/tmp/kworkerds'|rm -f /tmp/kworkerds|pkill -f '<path>'
+736	restart_app.sh|把守护脚本删了还复活|它是否在持久化链上
+737	name,type,flags,addr,offset,size,...|.data.rel.ro|Elf64_Shdr
+738	10235 = 0x27FB|SYN-SENT|\x27\xfb
+739	grep -rl /bin /usr/bin|ls -lid /bin /usr/bin|取**交集**。单靠前者会被**被篡改的
+740	flag{/xxx/xxx/xxx/xxx}|drag_and_drop|但必须分清哪个是答案
+741	会误以为已经查干净了|加密器跑在用户上下文|8,040,209
+742	VSSVC.EXE.pf|删掉的样本条目会消失|残留证据一直在被消耗
+743	HKCU\Network|crontab -l|在本机怎么查都补不上
+744	ransomware-response.md|仍要靠现场的那份证据|冗余与过期都发现不了
+745	客户拿不到可执行判断|恢复路径判断整个反转|矛盾不是要裁决的对象
+746	RemoteRegistry|仅在前两条都不可用时|会与攻击时间线混淆
+747	Get-WinEvent -MaxEvents 1|maxSize = 20 MB|autoBackup
+748	并在报告里标为未决项|本来可用于定性的证据|不是只看有没有差异
+749	删机前最后一轮复盘|的句子必须逐条回查|自己解释自己的漏项
+750	sqlqack@meeeware.net|SendKeys|clip
+751	prework_gate.py --workledger|references/work-ledger.tsv|work_item
+752	AppendedExtension|ChangeWallpaper|settings_get_*
+753	GetProcAddress|VirtualProtect|CreateThread
+754	ignoreallfailures|bootstatuspolicy|先提取破坏性命令清单
+755	不能证明加密没发生|先按顺序查四张表|加密在该目录中断
+756	DeleteSystemRestorePoints: false|不能断言被攻击者删除|主载荷字符串里明确有
+757	加密文件尾的固定标记|2f206315…|5126f476…
+758	iwr http[:]//<C2>/Wq12D.exe -OutFile …|wevtutil cl security|HostApplication
+759	python report_gate.py 报告.md|scripts/report_gate.py|![](不存在的图.svg)
+760	ip.src/ip.dst/tcp.dstport/http.host|203.0.113.1 → 203.0.113.2|safeline-detector:8001
+761	index.php?m=home&a=assign_resume_tpl|(select(0)from(select(sleep(15)))v)|';print(md5(31337));$a='
+762	filename="1712661380595.jpg"|Content-Type: image/jpeg|SYSTEM "file://…"
+763	username=admin&password=<TEST_CRED>|Vulnerability: Brute Force|Hello world!
+764	6f3249aa304055d63828af3bfab778f6|cf67355a3333e6e143439161adc2d82e|f7e0b956540676a129760a3eae309294
+765	colasoft_packets_防火墙内网口.cap|专项/arp.pcap|响应数 / 请求数
+766	C:\...\dedecms\a\newfile1.php|nfilename=/a/newfile1.php|assert($_GET[1]);
+767	TerminalServices-RemoteConnectionManager|LocalSessionManager|原本就有人登着的桌面
+768	ws=|SYN 次数
+769	403|不存在的 `.php`
+770	type=10|4778
+771	分段计数|分段粒度
+772	四层叠加|word/media|空分母
+773	SVG 图源|X_*.svg|24 个时间戳
+774	不可分单元|180,508
+775	可用宽度|page_break_before
+776	`Location` 里|会话键名
+777	唯一 URI 率|1,241
+778	条件具备|DB_PASS|范围外
+779	我方致变|binlog 未开
+780	wordWrap|cantSplit
+781	排除项必须打印|改个前缀
+782	份数差|12,366
+783	对账|57 个用户名
+784	七组|旧口令失效
+785	结论表|编号表
+786	单号写法|检查了错的编号
+787	seam_check|H-22|断表
+788	fv-claim.tsv|恒通过|泛词命中
+789	漂移|Certifica|子串出现
+790	dedecms.zip|EXTRA|152
+791	长度分布|499|829
+792	dataId=password|requirepass|自清理验证
+793	cmdstat_config|CWD|dump.rdb
+794	2 分 13 秒|+0000|强相关
+795	phpStudySrv|回滚路径要自证|双证据
+796	update user ok|备份 0 字节|回读目标值
+797	newPassword|data-urlencode|15 秒 TTL
+798	base_dic_full.zip|扩展名只是猜测|逐条确认再删
+799	--guard|read_only|退 5
+800	回滚步骤|误执行|mode_changed
+801	ver.txt|0 字节|哈希
+802	894,915|36 B|同名不等于同字节
+803	终态一致性|既定终态|停完记得停回去
+804	IR-STATUS|虚报|漏报
+805	白名单条数|事实清单|H-24
+806	阉割版专家包|三档|tier_split
+807	白名单式|错位|假阳性
+808	采集管道|两轮采样|自身进程链
+809	umask|mkdir|短暂可读
+810	0CCE922B|4672|Circular
+811	112 条 4688|新增 4688|双查
+812	svchost.exe -k netsvcs|229|162
+813	S-1-5-32-549|SeImpersonatePrivilege|SeTcbPrivilege
+814	4663 = 0|4673 = 0|改属主
+815	30,664|系统目录篡改|mtime
+816	打印后台加载非常规 DLL|ImageLoaded|spool\drivers
+817	combine rules|ImageLoaded|0x1400
+818	RelativeTargetName|0x120089|5145
+819	0x80070002|两层开关|AuditFilter
+820	PreAuthType=16|CertSerialNumber|对不上
+821	w3wp|IIS APPPOOL|iissvcs|IntegrityLevel
+822	RestartNeeded|重启后|W3SVC|InstallState
+823	ParentIntegrityLevel|0xe3b80|23 个字段
+824	77 ms|1,831 ms|6,579 ms
+825	Tses=0|同一 `ParentProcessId`|环境所致
+826	409 ms|0x3ada24|0x3ada4f
+827	secure_path|sudo -E|第一道分界
+828	PATH[0]|PROCTITLE|item=0.name
+829	auid|euid|COMMAND=
+830	12 组|父进程 IL|75%
+831	ParentProcessGuid|PID 复用|conhost.exe
+832	11/12|订正|ParentProcessGuid
+833	IIS APPPOOL|天然误报源|System32
+834	cs-uri-query|access log|命令原文
+835	No Auditing|4104|子类别 GUID
+836	PID 复用间隔|693 s|mscorsvw
+837	time-taken|sc-bytes|POST
+838	写盘延迟|Stop-Website|2672
+839	Get-Process|8/8|A2
+840	IIS APPPOOL|CHILD|29
+841	ParentCommandLine|-ap|应用池
+842	php-cgi.exe|132 / 132|真·假零
+843	php-cgi ← w3wp|6 / 6|DefaultAppPool
+844	php.exe -r|只差父进程名|运维常态
+845	instanceMaxRequests|118 条|3 个实例
+846	1 / 5|ParentProcessGuid|子事件自己
+847	China Standard Time|UtcTime|8 小时
+848	sleep 12|journald|彻底无痕
+849	/bin/sh|/usr/bin/dash|10 倍
+850	auid=4294967295|9 / 9|sudo -u www-data
+851	id -x|200 个|xxd -r -p
+852	a2=62626262|自己|分母
+853	pid=8648|ppid=8648|一跳对接
+854	10 / 10|枚举|未测清单
+855	56%|Runtime.exec|白名单
+856	-Dcatalina.base|CATALINA_BASE|多实例
+857	UseShellExecute=true|漏 50%|回显没有
+858	procarray|漏 2 / 6|CreateProcess
+859	csc.exe|conhost.exe|白名单
+860	vmtoolsd|父都不是容器|真命中
+861	3/T|零事件上界|复发周期
+862	BLOCK_DUP|连续两个相同块|seam_check
+863	bypass_shell|七种|漏 43%
+864	四条路|数据源|未发现命令执行
+865	POST|彻底无痕|执行中|Prefetch
+866	KYSEC_MODIFY|kysec.log|res=warn
+867	augenrules|Rule exists|ausearch
+868	audit=0|零留痕|Permission denied by kysec
+869	KYSEC_STATUS|old_status|permissive
+870	GV$OB_SQL_AUDIT|CLIENT_IP|环形|audit_log_path
+871	audit_dml_state|pg_query_audit|0_adt|verify_result
+872	objdump -T|GLIBC_|同基线|.ky10
+873	KYSEC_PROTECT|KYSEC_PPRO|denied|readonly
+874	max_log_file|num_logs|1.8|161,479
+875	KYSEC_NETCTL|netctl|unauthorized|http=000
+876	KYSEC_KMODULE|protect list|Operation not permitted
+877	Operation not permitted|is in use|not currently loaded
+878	PermissionError|sendto|connect_ex
+879	模块名称错误|kmod_list_kdk|kysec-sync-early
+880	No rules|auditctl -l|rules.d
+881	/dev/null|-if|pipe
+882	permissive=1|entrypoint|runcon
+883	audit_enabled=0|CONFIG_CHANGE|RefuseManualStop
+884	immutable mode|Operation not permitted|audit_enabled=2
+885	augenrules|op=add_rule|AUID="unset"
+886	(deleted)|fdinfo|cp /proc
+887	enriched|0x1D|grep -ac
+888	boot_aggregate|violations|policy
+889	unlinkat|nametype=DELETE|renameat2
+890	af_unix.conf|_TRANSPORT=audit|space_left_action
+891	remove_rule|res=0|immutable mode
+892	minus_e|augenrules|auditctl -R
+893	Device or resource busy|INTEGRITY_POLICY_RULE|MMAP_CHECK
+894	appraise_data|IMA-signature-required|binary_runtime_measurements
+895	NoWarm|run_start.cmd|HTTP 200
+896	0x800710E0|id=153|StartWhenAvailable|DisallowStartIfOnBatteries
+897	auditctl -e 0|enabled 0|audit_initialized
+898	systemd-journald-audit.socket|imjournal|DAEMON_END
+899	printk|模块名称错误|rmmod not allowed
+900	1450~1458|pblk|KYSEC_VERIFY
+901	无效的参数|kysec_get|假成功
+902	op=terminate|status=9/KILL|START − END
+903	RestartPreventExitStatus|pid 0|0.153
+904	行首锚|+83%|DAEMON[_]END
+905	1,166 B|68%|lost
+906	kylin-kms-activation|user-runtime-dir@0
+907	24123|ausearch -p|shell 内建
+908	Succeeded|不自愈|0.059
+909	There was an error in line 6|Rule exists|auditctl -D
+910	op=remove_rule|CONFIG_CHANGE|不回填
+911	/run/log/journal|volatile|130965
+912	No rules|wc -l|callbacks suppressed
+913	USER_LOGOUT|PAM:session_open|terminal=
+914	6964202D756E|CRED_REFR|ses=236
+915	freed 0B|Deleted archived journal|--rotate
+916	imjournal.state|89.6%|差额 0
+917	res=0|op=remove_rule|Operation not permitted
+918	log_format|NOTCONFIGURED|1,111 B
+919	ascii_runtime_measurements|每文件首次一次|1800~1806
+920	cap_fver|0x1D|DAEMON_START
+921	RatelimitBurst|begin to drop|Burst=50
+922	imuxsock|不产生双写|单写
+923	USER_LOGIN|ses=35|USER_ACCT
+924	Operation not permitted|immutable mode|-R
+925	auid=1000|euid=0|需要密码
+926	appraise_data|callbacks suppressed|停 auditd
+927	include 白名单|TAG[pid]|四道门
+928	权限不够|pgrep -x|2>/dev/null
+929	Access to the path|where.exe|ProcessName
+930	(deleted)|lsof +L1|空间
+931	being used by another process|Share.Delete|sharing violation
+932	maintain objects list|-ErrorVariable|openfiles
+933	顺带满足|逐门对因|合成用例
+934	ConfigFile|ConfigHash|起算点三锚
+935	逐门对因|分层|本版改动过|每 5 版
+936	三重失效|干净环境|子命令|竖线
+937	现象|别名|虚词归一化|零重叠|留空
+938	淹没|全量过滤|分母|__PSScriptPolicyTest
+939	HKCU|TargetObject|远程通道|残留
+940	4732|SilentlyContinue|Add-LocalGroupMember|操作没发生
+941	syntax error|polenabled|E4N|既不扩大也不收窄
+942	identified by|8 个星|pwd=Secr3t|password_min_length
+943	remote_port|同秒|u_nosuch|2× 以上高估
+944	verify_result|篡改计数器|不是链式|377
+945	缺号|不可恢复|index_table_new|无声
+946	孤儿 inode|system_start|create a new audit file|重建
+947	endTime|now()|905|复测
+948	整分钟|1,048,697|封口记录|done/
+949	24 次|不能作为|编号是否连续|误报
+950	could not open audit file|3,876|移回即恢复
+951	3c68fbef|succesT|1 字节等长
+952	9_adt|3,378|时间洞|续写
+953	610|7,018|user_logout
+954	sha_code is null|602|字符串
+955	45999|remote_port|配对
+956	原窗口|新窗口|索引选文件
+957	:adm|detail_info|还原后
+958	0d 00|verify_result|login_success
+959	改成 15|补算|10 true
+960	20→19|flag|0 行
+961	2 条|invalid data|未定义
+962	2,339|447|重建
+963	15→17|done/|95 秒
+964	16_adt|exceed|done/
+965	deleted|0 行|inode
+966	41 55|长度前缀|csv
+967	19.965|remote_port|3,600
+968	AuditMsgHdr|末尾结构|type` 列
+969	(0,13,1)|空（零长度）|单向
+970	000…0|HMAC|独立验证
+971	分界线是|0 B / 0 条|4 行
+972	倒数第 69 字节|逐字相同|静默退出校验
+973	不可复现|查询本身就是销毁动作|35
+974	25,307 B|md5sum|封存件不会重建
+975	左移一格|gs_clean@::1|client_conninfo
+976	解析成功/失败|清空重建|14
+977	canonicalization|/tmp/audbak|index_table_new
+978	10 列错位|199 条一条不少|25,307 B
+979	值向右错一格|最左列空出|订正 V-975
+980	hread_id|verify_result=false|缓冲区残渣
+981	41 00 00 00|25015|139842
+982	75 字符|上一条查询|invalid byte sequence
+983	−68|空串|+1
+984	不做前序就没有伪造|查询顺序与列清单|收窄 V-977
+985	15 → 17 → 15|整文件写回|逐格一致
+986	没吃掉后续记录|剩下的那条是前一条|条数骤降
+987	两个头字段都只能往|伪造不出现|读指针滑到想要的位置
+988	钉在第 9~11 字段|0 / 20|29~31
+989	同一取样形状|单次查询无法区分|连查 ≥3 次
+990	降级|一字未变|按类型核对
+991	长度前缀|69 字节|读不成 64 字节
+992	同会话|连接形态|2f 7f
+993	列清单|75 字节|80 字节
+994	换记录|36 55|整份文件里搜不到
+995	select 1|2/3|字符串残渣
+996	只剩|端口字段|2 行
+997	每轮都有 1 个异常值|条数核对|该条与其后记录一起消失
+998	清空重建|17|同效
+999	第 1 次查询后|cp -a|不动文件
+1000	原样写回|增长|对照
+1001	两套判据|条数|cp -a
+1002	解析|结构完整|错位
+1003	is corrupted|1:1|绝对路径
+1004	os.utime|完全不变|碰过
+1005	列错位|mtime|辅助
+1006	914 B|无害|整份重建
+1007	文件号|双倍|后台线程
+1008	七种|一致|两套
+1009	值右错一格|gs_clean|15400
+1010	三样|条数|列内容
+1011	降级|七列一字未变|最安静
+1012	交替出现|坏档位|预测后果
+1013	轮转|重启|2 倍
+1014	+1,401|+0|WAL 管理
+1015	停在|假阴性|以主库为准
+1016	坏档位|13 与 12|整体剔除
+1017	system_switch|原主库|互不相交
+1018	挂住|synchronous_standby_names|restart
+1019	switchover|completed|备库侧
+1020	Need repair|只读|不自动
+1021	most_available_sync|仍挂住|配置文件
+1022	自动重连|Need repair|不需要
+1023	immediate|corrupted|重建只对应
+1024	同源重叠|并行重叠|重合度
+1025	kill -9|corrupted|470
+1026	cmServerRelation|device_count|一节点一实例
+1027	慢 30 秒|并行重叠|配准
+1028	switchover success|降级方|12 秒
+1029	failover success|16 秒|132797
+1030	failover success|措辞|从备库视角
+1031	136887|仍是 Primary|决策层宕机
+1032	system_stop|203 B|40,787 B
+1033	PROBE_P4_NEWPRI|真实交集|247
+1034	142 条|60~65%|模板文本
+1035	没有业务可写|心跳是常数项|gs_rewind
+1036	20 B 头|off += len|附加块
+1037	319,677|page cache|落盘
+1038	关机序列|will reboot now|Crash recovery
+1039	list-boots|pg_log|uptime
+1040	still running|回填|对照实验
+1041	system_stop|system_start|gs_ctl stop
+1042	Pending|Need repair|cluster_state
+1043	failover success|pending mode|detail_info
+1044	条数|14 秒|第一轮
+1045	13/14/15|异步复制|跳号
+1046	481,686|静止|审计文件不动
+1047	create table|audit_system_object|gs_rewind
+1048	create a new audit file|index_table_new|重建
+1049	system stop fast success|CM|人工
+1050	cm_agent|200 ms|system()
+1051	INSERT 0 1|cms=0|放行者
+1052	CMServer State|Down|退出码
+1053	46 s|11 s|58 s
+1054	CMDEND|cm_agent start, pid|每分钟
+1055	read-only transaction|Standby Normal|未测
+1056	synchronous master is now standalone|canceling wait for synchronous replication|already committed locally
+1057	pending mode|read-only transaction|WAL 同步等待
+1058	13:40:01|Degraded|quorum 还没恢复
+1059	80 次|38 行|13:39:03.504
+1060	audit_dml_state|默认是 0|完整 SQL 原文
+1061	quorum 丢失导致的只读|实例进程自己的状态|在 SQL 层真写一次
+1062	Status (Cached)|不做活性检查|start_service_time
+1063	文件数量是启动次数的函数|1624495231|大小列
+1064	连「关」都设不了|isdefault 由 1 变 0|ERROR 4147
+1065	observer.config.bin|部署意图|运行值
+1066	Not support oracle mode|statement type not supported|__all_tenant_security_audit_record
+1067	DECAYMARK|43 条/秒|约 2 分钟
+1068	3385|min(request_time)|不跨实例
+1069	USER_CLIENT_IP|整批攻击全部归到代理机|谁把会话送进来
+1070	OB_PASSWORD_WRONG|含义相反|-1045
+1071	凑不够|还有一台活着|读也停
+1072	现拼|攻击者只打了一台|整台的行都不见了
+1073	FOLLOWER|攻击者打的是主库|接入点
+1074	没有双写|两台都收|一次收全
+1075	14,370|有没有人操作|恢复期内部 SQL
+1076	每台独立生效|B 没重启所以 B 的还在|变没变
+1077	TAG_LOG178|日志还能补上 SQL|SQL 正文
+1078	client_ip_=|漏一半|逐台 grep
+1079	-4043|OB_PASSWORD_WRONG|假零
+1080	observer_477501|各自建|该机启动次数
+1081	87,169|DriverPath 为空|AddPrinterDrivers
+1082	869|316|无需用户操作
+1083	19:18:09|19:09:58|时间线被整体平移
+1084	nt authority\system|316|UNIDRV.DLL, evil.dll, evil.dll
+1085	809|810|811|812|Old\28\evil.dll
+1086	NO_SYSMON|sysmon_eid7_evil=0|清理是异步的
+1087	回放不经过 SQL 层|dml_action|gsql@[local]|787
+1088	25006|read-only transaction|login_success
+1089	55P02|cannot be changed now|gs_guc reload
+1090	0CCE921D|SACL|4663
+1091	Handle Manipulation|0CCE9223|4656
+1092	Add-Content|ReadData|WriteData
+1093	/run/systemd/journal/syslog|imuxsock|回补
+1094	syslog.socket|is-active|V-909
+1095	irbiz-b|生命周期|Started
+1096	SYSLOG_IDENTIFIER|journalctl -u cron|V-1054
+1097	queue.filename|irtestmq|补投
+1098	pConfigFile|pDataFile|nt authority\system
+1099	Get-PrinterDriver|rc=124|Version-3
+1100	0x7E|Remove-PrinterDriver|spooler
+1101	CODE_TO_TOKEN|device_code|sessionId
+1102	CONSENT|No enum constant|consent_granted
+1103	eventsEnabled|adminEventsEnabled|eventsExpiration
+1104	redirectUris|ipAddress|authDetails
+1105	reset-password|invalid_grant|logout
+1106	mtime|debugfs|qemu-img|backing chain	qemu-nbd
+1107	syslog-ng|destinations|level|logger	latest.log
+1108	时区|1793877462
+1109	date set|1793877566
+1110	stratum|reftime
+1111	clock jump|latest.log
+1112	sshlockout|198.51.100.9
+1113	filter reload|94→94
+1114	噪声地板|288
+1115	changed configuration|1793877888
+1116	54225|17682
+1117	9096|18034
+1118	filterlog|src,dst,srcport,dstport
+1119	killed 18|146
+1120	原始目的|3744348063
+1121	开放了哪些端口|filter 之前执行
+1122	没有括号|42003
+1123	63744|源地址伪装
+1124	NO_TRAFFIC|5353
+1125	PID 1544|1 = CG
+1126	IsolatedCredentialsRootSecret|Enterprise 开过 CG
+1127	0x80070002|112 条
+1128	112|175|41
+1129	InstallLocation|SignatureKind
+1130	0x80073CFF|AppModelUnlock
+1131	explorer.exe|201
+1132	High(0x3000)|Medium(0x2000)
+1133	S-1-15-2|桌面 AppX 容器
+1134	0.5 秒|24 条
+1135	No Auditing|22 条
+1136	全 ABSENT|26H2
+1137	Enabled=False|49670
+1138	PCC|23 个 DLL
+1139	ConfigurationFile= |DataFile=
+1140	0x80073CFF|TrustedPeople
+1141	Enterprise|New-SelfSignedCertificate
+1142	176|TrustedPeople
+1143	0x800B0109|0x80073D19
+1144	mandatory=false|rk.typo
+1145	Basic.Ack|exchange 确认收到
+1146	messages_unacknowledged|requeue
+1147	collect_statistics_interval|disable_stats
+1148	JobThread|6000 ms
+1149	callbacklog|补报
+1150	1003.log|handleCode
+1151	gluesource|P5GLUE_MARKER
+1152	address_list|执行器地址为空
+1153	handle_code=0|callbacklog
+1154	xxl_job_log|落库
+1155	executorFailRetryCount|alarm_status
+1156	/joblog/clearLog|type=9
+1157	999001.log|补报
+1158	GlueTypeEnum|script exit value
+1159	GLUE_GROOVY|loadNewInstance
+1160	BEAN|gluesource
+1161	iptables|callbacklog
+1162	registry|内存态
+1163	延迟 9 s|按时间戳
+1164	共享 DB|来源字段
+1165	alarmEmail|零邮件
+1166	CAS|只投递一封
+1167	alarm_status=3|不会补发
+1168	SIGKILL|永久黑洞
+1169	MIME|LogId=
+1170	RAMJobStore|marker
+1171	JobListener|零历史
+1172	时间戳阶梯|scheduledFireTime
+1173	EXECUTED|补发来源
+1174	跨主机分区|callbacklog
+1175	同一 logId|日志仍只有 1 条
+1176	address_type=1|xxl_job_registry
+1177	差 8 小时|归一化
+1178	acks=0|TCP 发送缓冲
+1179	消费完成|段文件
+1180	commitSync|整批
+1181	server.log|消息体
+1182	auto.create|typo
+1183	retention|0 字节
+1184	重启|8 条
+1185	msgId|SEND_OK
+1186	commitlog|重读
+1187	reconsume|%RETRY%
+1188	Diff Total|offset
+1189	预分配|稀疏
+1190	冻结的旧值|controller quorum
+1191	NotEnoughReplicas|挂起
+1192	acks=all|min.insync
+1193	收缩有窗口|lag.time.max
+1194	unclean|KRaft
+1195	leader=-1|暂时没有可写 leader
+1196	多副本|消费不删
+1197	du|索引文件
+1198	字节追平|回到 3
+1199	LeaderElectionCommand|手动触发选举
+1200	SEND_OK|不代表有副本
+1201	HA 连接 21.7|slaveAckOffset
+1202	FLUSH_SLAVE_TIMEOUT|别等这两个状态
+1203	SIGKILL|剔除路由
+1204	SIGSTOP|空闲扫描
+1205	No route info|指纹
+1206	退到从节点|只有写失败
+1207	读不到|14996
+1208	级阶梯|delayLevel
+1209	DLQ|maxReconsumeTimes
+1210	SEND_OK|SYNC_MASTER|brokerId=2
+1211	pollNameServerInterval|1000 ms|1 条失败
+1212	RemotingConnectException|RemotingTimeoutException|3000(ms)
+1213	心跳超时|11.1 s|16.2 s
+1214	Begin to change to slave|enableElectUncleanMaster
+1215	term|FOLLOWER|7.1 s
+1216	377 = 预置 10|diff=0
+1217	No route info of this topic|connect failed
+1218	49 142 ms|486 = 48 预置|p50 只有 4 ms
+1219	多数派恢复|+49.15 s|leader 变更
+1220	空载对照组|10/10 None|list_queues
+1221	classic 镜像|2522 条 0 失败|多数派概念
+1222	quorum_status|synchronised_slave_pids|Log Index
+1223	非 leader|418 次|563 ms
+1224	args[0]|空串|ConnectionRefusedError
+1225	comsvcs|176,860|MiniDumpWithFullMemory
+1226	WinRM|交互登录|MSV1_0
+1227	WDigest|UseLogonCredential|不可区分
+1228	[Array]::IndexOf|lsass.exe|exit 6
+1229	hostfwd|405|ACCEPT_NO_BYTES
+1230	0xc0000189|blocked until reboot|RequirePlatformSecurityFeatures
+1231	VMMonitorModeExtensions|SecondLevelAddressTranslationExtensions|AvailableSecurityProperties
+1232	Boot0002|BOOTX64.EFI|c637ff8e
+1233	300 条全丢|confirm|synchronised_slave_pids
+1234	404 NOT_FOUND|不可用|受控关闭
+1235	ha-promote-on-shutdown|ha-promote-on-failure|四个组合
+1236	空队列|已同步|synced
+1237	2.5 s|LOST=0|已同步
+1238	prefetch=1|basic_get|basic_consume|50 条
+1239	redelivered|unacked|50 条
+1240	x-delivery-count|delivery-limit|x-death.reason|3.9.27
+1241	x-death|maxlen|reason|original-expiration
+1242	NoneType|confirm_delivery|UnroutableError|异常
+1243	500 messages to synchronise|4096|dup=0|全量
+1244	x-quorum-initial-group-size|quorum_status|成员数 3|5 节点
+1245	0.34 s|49 142 ms|多数派|200=200
+1246	No route info|SyncStateSet|enableElectUncleanMaster=false|SIGSTOP
+1247	3/3|14 / 2 / 19|SYNC_MASTER|未标定
+1248	30/30|diverge=0|tstat=23|位点收敛
+1249	examineTopicStats|空载对照|连续 3 次|三组独立
+1250	2→19|单次消费|位点收敛|未测
+1251	No route info|tstat=20|slaveReadEnable|got=0
+1252	examineTopicStats|TopicStatsTable|fetchPublishMessageQueues|javap
+1253	strip()|9878|sort -u|假 FAIL
+1254	loss=[30,30,30]|unclean=false|不计 loss|A 臂
+1255	CLUSTER_COUNT=1|2/3|master=None|No route info
+1256	0 命中|61 处|宽形态|提示级|历史案例证据值
+1257	264 个|tracked|发布包 0 命中|不重写 git 历史
+1258	retryMaxTimes=1|10.1 s|queues=1 perm=6|%DLQ%|持续在线
+1259	5/5|SEND_OK|10 条|去重 5 种|幂等
+1260	retry=1 / dlq=0|BindException|10942|持续在线|纪律 29
+1261	inequivalent arg|x-queue-type|type=classic|messages=30|30 条
+1262	30/30|154 ms|type=quorum|去重 30 种|统计快照
+1263	net_tick_timeout|inconsistent_database|Network Partitions|running=1|management HTTP API
+1264	24,140 B|5,388 B|0.2232|50/50/50|SENT / GOT / UNIQ
+1265	5 s 统计快照|Banner/Versions|unknown flag|11 字符|最小影响面
+1266	read_uncommitted|read_committed|position=0|endOffset|isolation.level|LSO
+1267	abort|1648 B|endTxnMarker|isControl|读到不等于数据有效
+1268	Ongoing|CompleteAbort|LSO|position=0|普通消息
+1269	跨 topic|不会出现部分可见|A 有 B 没有|部分可见
+1270	isControl|endTxnMarker|DumpLogSegments|离线|isTransactional
+1271	listTransactions|describeTransactions|Ongoing|CompleteAbort|从列表里消失
+1272	ProducerFencedException|transaction.timeout.ms|hold:90|自动中止|fence
+1273	Basic|Base64|可逆|明文 userinfo|Authorization
+1274	_authToken|ClearTextPassword|userinfo|settings.xml|pip.conf
+1275	644|权限|同机任何本地用户可读|stat -c
+1276	bash_history|环境变量|/proc/|命令行 `--index-url`|没配过
+1277	50 次|server id|401 挑战|未观察到|未复现
+1278	504B0304|D0CF11E0|魔数|扩展名
+1279	vbaProject.bin|列条目|全程离线|ZipFile
+1280	[Content_Types].xml|反斜杠|正斜杠|不能跨版本外推
+1281	Tracker 签名|PROPERTY_STORE|958 B|不能反推被清理
+1282	MountedDevices|DMIO:ID|CdRom|53f5630d|卸载后键仍在
+1283	Zone.Identifier|ZoneId=3|HostUrl|ADS
+1284	WpsCustomData|ETExtData|WPS 保存过|OLE 目录
+1285	docx|OLE|SaveAs2|扩展名与容器
+1286	is_zipfile|返回 True|PK\x03\x04|前 4 字节|嵌了 OOXML
+1287	Word.Application|Microsoft Word|Version=12.0|ProgID|CLSID
+1288	xlsm|扩展名|vbaProject.bin|17 个条目
+1289	dmarc=pass|header.from|smtp.mailfrom|对齐
+1290	adkim|aspf|strict|relaxed|翻转
+1291	dmarc=none|p=none|没有记录|解析器
+1292	Authentication-Results|逐条追加|InternalHosts|dkim=|field added
+1293	RejectFailures|550 5.7.1|milter-reject|END-OF-MESSAGE|250
+1294	field added|NO_SIG|Connection refused|VERDICT=True|选择器公钥
+1295	IgnoreHosts|Connection refused|milter_default_action|端口释放|NO_SIG
+1296	IgnoreHosts|127.0.0.1|文件路径|RC=65|空清单
+1297	adkim|aspf|dkim=pass|重放|SPFSelfValidate|TrustedAuthservIDs|转发循环|opendmarc
+1298	milter_default_action|tempfail|reject|451|554|MAIL FROM|CONNECT|Connection refused|队列
+1299	InternalHosts|Mode|dkim=|no signature data|签名头|external|internal
+1300	resolv.conf|symlink|systemd-resolved|127.0.0.53|dig @|默认解析器|写穿
+1301	SPFSelfValidate|loopback|spf=pass|v=spf1 -all|假 PASS|回环
+1302	TrackerDataBlock|MachineID|Droid|Win10 18363|Win11 26100|81|bare|不能反推被清理
+1303	Zone.Identifier|Invoke-WebRequest|curl.exe|BITS|URLDownloadToFile|certutil|ADS|HostUrl|裸 API
+1304	mynetworks|loopback_users|454|Relay access denied|401|guest|跨机|双机|接入控制|localhost
+1305	SPFSelfValidate|spf=pass|spf=fail|回环|跨机|v=spf1 -all|假 PASS|默认解析器
+1306	550 5.7.1|451|554|MAIL FROM|CONNECT|跨机|Received|两臂|外推|unknown
+1307	250|dsn=5.4.4|bounced|postqueue|qmgr removed|NO_DELIVERY|queued as|队列空
+1308	dnf history clear|history.sqlite|WAL|No transaction|ids=|rm -f|dnf 4.16.2|子命令
+1309	dnf.log|dnf.rpm.log|SUBDEBUG|rpm -qa|540|重建|118784|WAL|时间戳|多路交叉
+1310	VM2|默认库|vmrun list|差集|台账|不存在|假零|ubuntu-vm2|单次 TCP|重试|四路|V-357
+1311	3.9.27|3.9.23|Erlang 24.2.1|Erlang 25.3.2.6|join_cluster|Running Nodes|版本差|Network Partitions|routed=True|publish|get|三节点|镜像
+1312	2v1|机架分区|完全分区|pause_minority|0/0/0|iptables|8 条|net_ticktime|多数派|少数派|V-1263|routed=True|15672|dist 口
+1313	running=True|partitions=None|awaiting recovery|5672|15672|25672|000|145|systemctl restart|200|客户端|分布层|应用层|Running Nodes
+1314	170 包|220 MB|21 包|15 MB|erlang|元包|install_weak_deps=False|install_rc=124|rpm -q|OTP 25|超时|9~211 kB/s|最小事务
+1315	bash -s|stdin|/dev/null|127.0.1.1|PUT|GET|routed=False|24141|parse_err|cookie|% 格式化|SFTP|宿主机|VM2|退格符|正样本
+1316	getdents64|d_reclen|bpf_probe_write_user|隐藏进程|5.15|ALIVE
+1317	readdir|直接路径|pgrep|/proc|kill -0|三路
+1318	cgroup.procs|cgroup|交叉|旁证|独立视图
+1319	tracepoint|link|bpftool|bpf_probe_write_user|基线|告警
+1320	d_reclen|自洽|align8|字节级|5629|误报率
+1321	arg#0|子程序|__always_inline|link|maxitems|假成功
+1322	core_pattern|euid=0|init ns|557056|handler|root
+1323	Unsafe core_pattern|suid_dumpable|相对路径|写入时|单向证据
+1324	/var/crash|segfault|apport|kern.log|0 条|痕迹
+1325	cluster_status|rc=124|多数派|autoheal|挂住|反向
+1326	autoheal|两侧|自动合并|etimes|uptime|三节点
+1327	pause_if_all_down|advanced.config|BOOT FAILED|rabbitmq-server.log|节点列表|映射
+1328	pause_if_all_down|部分可见|全部不可见|停服|cluster_status|两臂
+1329	cluster_status|rc=124|分区|挂住|autoheal|inconsistent_database
+1330	iptables|分区|双向|随机源端口|断言|对照臂
+1331	Kafka|min.insync.replicas|ISR|事务|收缩|三副本
+1332	InitProducerId|NotEnoughReplicas|TimeoutException|transaction_state|报错指纹|分区
+1333	悬挂事务|read_committed|LSO|静默截断|read_uncommitted|Ongoing
+1334	ghostscan|假阳性|KASLR|ownerless|cgroup|exec_missing|printk
+1335	未实测|未覆盖|声明过期|机检|不漏项|确定性
+1336	ha-sync-batch-size|policy|全量同步|batch|耗时|mirror
+1337	mirroring_sync_max_throughput|移除|policy|beam|版本差异|环境不具备
+1338	PSL|快照|时效|后缀|tldextract|注册域
+1339	private|include_psl_private_domains|DMARC|假对齐|注册域|github.io
+1340	投递|confirm|process_data_events|回读|收敛|假成功
+1341	ghostscan|召回|正样本|bpf_only|Task list mismatch|Hidden PIDs|区分度|三臂
+1342	ownerless|owner_pids|BPF|增量|name=unknown|区分度|假阳性
+1343	policy key|三层取证|beam_disasm|假零|glob|validator|set_policy
+1344	逃逸链|core_pattern|handler|init ns|PID 1|core dump|子进程崩溃
+1345	core_pattern|%P|%p|pid ns|core dump|容器|取证
+1346	procfs|/proc/sys|sysctl|只读重绑|EROFS|容器逃逸|core_pattern
+1347	pause_if_all_down|三台同挂|全员停服|cluster_status|rc=64|pause_minority|拓扑
+1348	分区恢复|自行恢复|awaiting recovery|running=3|逐台核|cluster_status
+1349	recover|start_app|systemctl restart|恢复动作|awaiting recovery|Starting node
+1350	autoheal|三台各配|ignore|中间态|running=0|mgmt|分区恢复
+1351	syslog|log_sink_syseventlog|error.log|rsyslog|journal|配置生效
+1352	general_log|slow_log|截断|query_log_limit|MariaDB|server_audit
+1353	ghostscan|pid ns|bpf_iter|差集|容器|扫描器|隐藏进程
+1354	dnf|history.sqlite|自动重建|dnf.log|WAL|yum|ID 起点
+1355	Kafka|ISR|kill -9|SIGSTOP|网络断|一致|broker
+1356	假死|真死|ps -o stat|端口在听|僵尸连接|established|broker
+1357	元数据请求|describe|挂住|超时|假死|AdminClient|重试
+1358	token|npm|pip|Bearer|Basic|Authorization|config list|_authToken
+1359	token|600|environ|/proc|nobody|泄露面|PIP_INDEX_URL
+1360	vhd|cab|file|qemu-img|7z|cabextract|gcab|清点
+1361	二维码|zbar|边距|quiet zone|分片|PDF|渲染
+1362	pkill|UID 0|影子账户|euid|sshd|cmdline|自证
+1363	userdel|UID 0|process 1|影子账户|强制删条目
+1364	vmtoolsd|getty|reset|guest-ops|零通道|sshd|超时
+1365	端口|banner|connect|SMTP|AMQP|判活|孤儿
+1366	日志|truncate|偏移|NUL|空洞|O_APPEND|重写
+1367	pid 文件|换行|拼接|24852485|kill|cmdline
+1368	/proc/net/tcp|十六进制|7A69|31337|假零|LISTEN|ss
+1369	busybox|独立副本|export|missing|来源|0 行
+1370	ld.so.preload|cannot be preloaded|ignored|IOC|污染|exec
+1371	kysec|kmod|防卸载|rmmod|EPERM|permissive|allow|deny|全局
+1372	KYSEC|dmesg|rmmod not allowed|audit|ausearch|取证落点|环形缓冲
+1373	kysec_get|退出码|rc=0|模块名称错误|防卸载保护|stdout
+1374	kmod|insmod|不持久|whlist.db|残留|只拦卸载
+1375	gVisor|runsc|uname|/proc/version|4.19.0-gvisor|假版本|沙箱
+1376	runsc|gvisor_sentry|runsc-sandbox|根本不存在|PID 1|cgroup
+1377	runsc|沙箱|/etc/shadow|overlay2|隔离|数据面
+1378	gVisor|runsc|残留|dmesg|/tmp/runsc|取证|事后
+1379	OCSP|签名证书|Install-AdcsOnlineResponder|Get-Certificate|OcspSvc|EKU
+1380	OCSP|cmdlet|Get-Command|ocsp.msc|Responder|吊销配置
+1381	OCSP|HTTP 200|malformedRequest|30 03 0A 01 01|吊销|签名证书
+1382	AIA|OCSP|URL|certutil|CDP|CRL|verify
+1383	OCSP|通道|MISSING|W3SVC|留痕|Application
+1384	FlowLogsPolicyEvaluationMode|Successfully loaded configuration|默认值|Continuous|Disabled
+1385	/var/log/calico/felix|from environment variable|启动|hostPath
+1386	ownerReferences|Installation|回滚|rollout|age
+1387	枚举|flowLogsFile|Disabled|Enabled|socket
+1388	pending|enforced|EndOfTier|分叉
+1389	calico-apiserver|Bearer|text/html|whisker-backend
+1390	iptables|flowLogs|FlowLogsEnabled|Goldmane|能力缺失
+1391	PolicyEvaluationMode|Continuous|iptables|数据面
+1392	cali-|DataplaneDriver|bpftool|globals
+1393	/proc/kallsyms|modules 链表|list_del_init|kobject_del|三源互证
+1394	ghostscan|Module list linkage tamper|tainted|md5|OK
+1395	跨重启|基线|io.systemd.nat|pid|42 行
+1396	rmmod|vmallocinfo|重启|清理
+1397	OCSP|吊销配置|WMI|certutil|quser|交互式会话
+1398	x64_sys_call|kcore|hits|kprobe
+1399	set_memory_rw|CR2|SIGKILL|refcnt
+1400	detach_pid|soft lockup|wait_consider_task|No such file
+1401	register_kprobe|kprobe|addr|20
+1402	malformedRequest|垃圾请求体|responseStatus|singleResponse
+1403	successful (0x0)|Basic OCSP Response|Cert Status: good|lab1-ca-ocsp
+1404	Produced At|This Update|旧 CRL|Key Compromise
+1405	Restart-Service OcspSvc|ISAPI|CRL 有效期|in-memory cache
+1406	unauthorized (6)|nonce|Revocation Provider Signing|忽略缓存
+1407	certutil -getconfig|交互式 CA 选择框|rc=124|Start-Job
+1408	CN=ocsp-test-01|CN=Administrator|0x80094004|回读产物
+1409	revoked|keyCompromise|Produced At|This Update|Last Update|StopPending|Start-Service W3SVC|HTTP 503|V-1404
+1410	query_log_limit|1085 B|4001 B|半行 0|数字节|行数齐全|,0|V-350
+1411	rootless|/var/lib/containers|~/.local/share/containers|uid_map|vfs|1000|V-340|假零|纪律 66
+1412	MaxAge|RefreshRate|Cache-Control|Produced At|CRL 有效期|B64|ETag|80 s|V-1404
+1413	0x100|OCSP_SF_ALLOW_NONCE_EXTENSION|605|861|nonce|V-1406|sha256|Produced At|unauthorized (6)|MaxNumOfRequestEntries
+1414	-CAfile|UnknownError|1648 B|OLE|d0cf11e0|28 表|内嵌 CAB|7z l|V-1360
+1415	bpf_program__attach_lsm|LOAD_RC=0|call_int_hook|/sys/kernel/security/lsm|CONFIG_BPF_LSM|mprotect|hits/denies=0|NOTE|检测面 PASS|纪律 64
+1416	audit_lines|type=EXECVE|p1d_lsm|audit_denies=0|假 PASS|find/auditctl/grep|纪律 18
+1417	pre_handler|regs->di|open_fd=-1|EBADF|override()|--unsafe|EINVAL|hits=470|changed=15|A584|V-1401
+1418	d_reclen|proc_ls=0|ps_lines=0|taskcount=262|softlockup_hits=0|grow=1945|p1d_ph_target|V-1316|V-1400|PASS|枚举面隐藏
+1419	attach.go 245|FlowLogsEnabled:true|26/24/10|Successfully loaded configuration|/whisker-backend/flows|SPA HTML|curl code=000|纪律 2|纪律 61
+1420	rawlog_dir|A1 LOGIN|.in|明文口令|凭据可见|103 B|1397 B|A2 SELECT INBOX|A1 OK|dovecot 2.4.5|post-login|P1C-RAWLOG-BODY-SECRET-42|FETCH 1 (BODY[])|pop3
+1421	0/30|10/10|old_payload_hits|new_payload_hits|returned_items|messages=0|messages=30|/get|rejoin|镜像队列|stop/start|forget_cluster_node|同步态|假象|get_bytes=4941|纪律 20/21/51
+1422	双假成功|Pod 全未重建|部分重建|generation 17→19|9td79|86 s|13h|rollout status|ownerReferences|Installation|creationTimestamp|V-1386|v2.10.42|env updated|successfully rolled out|3/3
+1423	d0cf11e0|MsiPatchSequence|PATCH_CAB|transform 子存储|19,894,272 B
+1424	AuditFilter|0x4|5125|Security|5120|SACL
+1425	MaxNumOfRequestEntries|1709|W3SVC|30 03 0A 01 06|HTTP 500
+1426	Bearer|Basic|裸 token|gem|cargo|Coursier
+1427	writes_failed|query_log_limit|rotate_now|,0|1978
+1428	lsm=...,bpf|LSM support for eBPF active|errno=1|key2|attach_btf_id=0
+1429	error_injection/list|__do_sys_getpid|4242|bpf_override_return|1088
+1430	linuxDataplane|bpftool prog|KUBE-SERVICES|rc=28|kube-proxy=disabled
+1431	logrotate|insecure permissions|/var/log/syslog|HUP|按需创建
+1432	forget_cluster_node|stop_app|reset|join_cluster|3.9.27
+1433	TongWeb|version.sh|end_date|create_date|The license has expired|hwclock
+1434	8088|9060|tongweb.home|JulLogManager|tongweb-bootstrap
+1435	accessLogEnabled|audit.log|ir_exec|EXECVE|hex|java 的子进程
+1436	server.log|硬链接|links|/proc/<pid>/fd|日期文件
+1437	ir_time|clock_settime|audit.log.1|BACKWARD|newermt|adjtimex
+1438	CRCRLF|TABLE_GAP|seam_check|1568|三态|行尾
+1439	logrotate|su|775|skipping|inode|rsyslog
+1440	kube-proxy|Iptables|ClusterIP|KUBE-SERVICES|cali|数据面
+1441	TongWeb|console.xml|accessLogEnabled|domain1|密文|配置副本
+1442	FileCreateMode|imfile|rsyslog|0600|轮转|inode
+1443	License error|Servlet.init|console|twprobe|server.log|时间跳变
+1444	adjtimex|clock_settime|syscall=159|轮转|vmtoolsd|soft
+1445	seam_check|反引号|TABLE_COLS|三态|V_ORDER|BLOCK_DUP
+1446	反向假零|待办清单|nonce 回带|AuditFilter|V-1424|判据编号
+1447	缓冲|audit.log|96 字符|密文|2FA|停服
+1448	linuxDataplane|conntrack|DNAT|TimeoutError|calico-node|typha
+1449	仲裁队列|leader|--offline|forget_cluster_node|add_member|11.2 s
+1450	对照臂|Δlines|jsencrypt|PublicKey|登录|归因
+1451	审计粒度|静置对照臂|到达认证层|2 行|验证码|否定类结论
+1452	致远|ApacheJetspeed|logs_sy|console.xml|停服|RSA
+1453	启停|逐行解密|增量窗口|每个动作 1 行|TongWeb start|对照臂|action
+1454	明文表格|离线解密|ServerUtil.decrypt|auditor|四账户|行长|false|edit|update
+1455	取证明明|自己写 1 条|rec-total|磁盘快照|pageNum|只读动作
+1456	验证码|SHOW_CAPTCHA_FLAG|假零|对照臂顺序|正样本|csrf.token|会话
+1457	monitor|auditor|404|DENY|user/list|ALLOW|csrf.token|无权访问
+1458	missing_lines|多重集差|DENY|tail|缓冲延迟落盘|追加时间轴|审计行数
+1459	Impersonating node|quorum queues cannot be shrunk|rc=64|全集群离线|停机断言|mnesia
+1460	1/3|2/3|假零|10/10|多数派|messages|get
+1461	台账|ping|ARP|abandoned|租约文件|运行列表|凭据
+1462	mysqlbinlog|libncurses.so.5|ncurses-compat-libs|glibc|strings|tr -cd|V-548
+1463	log_error_verbosity|log_bin|general_log|master_info_repository|UTC|Access denied|NO_AUTO_CREATE_USER
+1464	<secret>|CREATE USER|SET PASSWORD|binlog|41 字符|DECODE-ROWS
+1465	general_log|SET GLOBAL|不记|log_output|0 行|假零
+1466	_HiStOrY_V2_|\040|\134q|0600|MYSQL_HISTFILE|非交互|~/.mysql_history
+1467	--defaults-file|/tmp/mysql.sock|ss -lntp|mysqld is alive|[client]|-S
+1468	Slave_IO_Running|Seconds_Behind_Master|master.info|25 行|第 6 行|第 4 行|跨机从
+1469	Xid_log_event|BEGIN|Connect Out|INSERT|DECODE-ROWS|ROW
+1470	STOP SLAVE|NULL|START SLAVE|WHILE_STOPPED|log_output|0 行
+1471	innochecksum|Unable to lock file|PIPESTATUS|RC=0|停服|0600
+1472	error: 140|Wrong create options|CHECK TABLE|正样本|ldd|fe fe 07 01|myisamchk|USE_FRM
+1473	mysql.func|udf_sys_exec.so|error.log|335|1126|CREATE FUNCTION|PPID|func.MYD
+1474	LOAD_FILE|NULL|rc=0|1290|secure_file_priv|白名单|root:x:0:0
+1475	INTO OUTFILE|0666|1290|目录外|WRITE_OK|probe.txt
+1476	general_log_file|760 B|11 行|Tcp port|Time|开启|OFF
+1477	NO_AUTO_CREATE_USER|1133|IDENTIFIED BY|Super_priv|user.MYD|binlog|哈希
+1478	event_scheduler|ENABLED|TRIGGERS|shadow|event.MYD|1442|binlog
+1479	events_statements_history|history_long|NO|每线程 10 行|CONCAT|error.log
+1480	--user=root|uid=0|plugin_dir|root:root 755|UDF|mysql
+1481	Ver 8.4.11|ldd|ncurses|1.5 GB|glibc
+1482	log_bin|binlog.000001|ROW|SHOW BINARY LOGS|主机名
+1483	verbosity|MY-010926|MY-013360|Access denied|+2
+1484	event_scheduler|68 秒|2 行|ENABLED|0 行
+1485	mysql.ibd|MYD|27|明文|字符串级
+1486	1064|1524|caching_sha2_password|A$005|GRANT
+1487	name, dl, type|ret|udf_sys_exec84|17→17|bool
+1488	local_infile|33060|751 B|11 行|X Plugin
+1489	同机三版本|8.0.45|8.4.11|5.7.44|不能按大版本
+1490	ACTIVE|1524|233724FCD|$A$005$|caching_sha2_password
+1491	SHOW CREATE TABLE|ret tinyint|8.4 才消失|name / ret / dl / type
+1492	11 → 11|MY-010926|verbosity=3|0 行|Access denied
+1493	log_bin=1|event_scheduler=ON|local_infile=0|secure_file_priv=NULL|68 秒
+1494	13 → 13|PPID=3019|752 B|11 行|udf_sys_exec80
+1495	mysql.ibd|25 MB|1064|Super_priv=Y|ir80b
+1496	default_authentication_plugin|authentication_policy|33060|ldd|NO_MISSING
+1497	B5_06|环形先进先出|AFTER_RESTART=0|16 条|setup_consumers
+1498	9 个页|427 / 454 / 1055|4294967295|FIL_HEADER|innochecksum
+1499	dr-xr-x---|Permission denied|nobody:nobody|RC=0|namei -l
+1500	31 → 38|skip-grants user@skip-grants host|FLUSH PRIVILEGES|ALTER USER|零增量
+1501	Access denied (using password: NO)|Failed to start mysqld daemon|NO_3310|六项归零复验
+1502	License check failed|2019-06-01|LISTEN@5|NO_9060|java=2
+1503	Term=1|Term=2|ogcm1|follower|messages=10
+1504	Removing a replica|cannot be shrunk|RC=0|delete_member
+1505	94/队列|0/20|静置 12 秒|publish_rc=0
+1506	/usr/sbin/rabbitmq-queues|vm8|rabbitmqctl list_queues|10 条
+1507	page.login.invalid|page.login.cap|pubkey|try2~try6
+1508	388 B / 4 行|194 B / 2 行|静置 30 s|missing_lines
+1509	467|typha|120|DNAT|EndpointSlice
+1510	calico-system|RESTARTS|3m15s|Readiness probe failed|3/3
+1511	gtid_mode|MASTER_AUTO_POSITION|gtid_executed|Auto_Position|slave_master_info
+1512	rpl_semi_sync_master|yes_tx|315|rpl_semi_sync_master_enabled|clients=1
+1513	group_replication.so|ACTIVE|group_replication_group_name|INSTALL 前 0 行
+1514	disabled=2|goback|无权访问|monitor|infoKeys
+1515	result=false|2 行|11 行|auditlog/list|空筛选
+1516	20 个|2 s|UID|EndpointSlice|470
+1517	FIL_PAGE_TYPE|偏移 24|innochecksum|770|FIL_PAGE_PREV
+1518	next_record|相对|0x80|770/770|supremum
+1519	1236|gtid_purged|RESET MASTER|8 行|6 行
+1520	3.005098|yes_tx|status|no_times|318
+1521	yes_tx|3.003|non-ignorable|plugin_load_add|clients=1
+1522	slave_master_info|1045|ch2|10000|三个
+1523	011526|RESET MASTER|OFFLINE|mgr|quorum
+1524	UNREACHABLE|23 s|super_read_only|1290|7 s
+1525	License error|500|2019-06-01|9060|请求
+1526	MSG_FLAG|captcha|301 s|180 s|重启
+1527	194|388|inode|links=2|data-rec-total
+1528	buffered|1405|keepMaxFiles|淘汰|9827e870
+1529	1272|1546|120|40/40|EndpointSlice
+1530	checkToolsState|unknown|121 s|21000|softPowerOff
+1531	0.430 ms|671|1138|3.00367825|wait_for_slave_count
+1532	UNREACHABLE|18 s|Members removed|多数派|自动回到 ONLINE
+1533	DESIRED=0|kube-proxy=disabled|6 行|KUBE-KUBELET-CANARY|3/3
+1534	1,255,600|97 B|rotationBySize|inode|2019-06-02
+1535	40.823|43.990|14.907|netem|ens160
+1536	5.99|16.000|21.99|expel_timeout|0.398
+1537	calico_connect_v4|cali_v4_nat_fe3|95|bpfEnabled|cgroup_inet4_connect
+1538	1,048,544|872 B|1 MiB|inode|109 B
+1539	21.445|81.341|85.235|20.95|81.18
+1540	30%|26 s|unreachable_majority_timeout|super_read_only|MY-011711
+1541	tcp_v4_connect|strace|bpftrace|inet_addr|KERNEL
+1542	linuxDataplane|bpfEnabled|v3.33.0|v1.44.0|cali
+1543	1,048,484|1,417 B|buffered|2.9 KB|inode
+1544	P64DROP|窗口重叠|43 s|阳性对照|0.750
+1545	MY-011735|H1 不成立|no_reset|:1-11|3092
+1546	27,444|388 B|keepMaxFiles|9827e870
+1547	MIXED|aria_log|caching_sha2_password|mysql.ibd|31
+1548	ld-linux.so.2|ELF 32-bit|glibc.i686|No match|i686
+1549	EoL|38980223|零差异|51 列|caching_sha2_password
+1550	wsrep_25.25|STATEMENT|mysql.host|1064|24 张表
+1551	VERSION_WITH_UPDATE|mysql_upgrade_history|maturity|8.4.13.0|DISABLED
+1552	POSITIVE_CONTROL|Wrong create options|glibc 2.28|RC=1|同批表
+1553	wsrep_load|libssl.so.1.0.0|compat-openssl11|Reverting to no provider|gcomm
+1554	xenial|dpkg -x|SST received|loaded successfully
+1555	Receiving IST|seqnos 9-10|Bypassing state dump|4569
+1556	MYSQL_CLIENT|nobody|code 23|Permission denied
+1557	safe_to_bootstrap|gvwstate.dat|rsync_sst_complete|干净停机
+1558	safe_to_bootstrap|gcomm://) failed|It may not be safe|最后离开
+1559	Gap in state sequence|Prepared IST receiver|SST received|Receiving IST
+1560	pc.ignore_sb|my_uuid|side_a|cert_failures
+1561	wsrep_sst_mysqldump|AUTH|sstuser|rsync
+1562	parentCID|.vmsd|createTimeHigh|vmware.log
+1563	3/3 Synced|Selected 0.0 (n1)|Receiving IST: 1 writesets, seqnos 15-16|仍可写
+1564	galera-4 26.4.27|libssl.so.1.0.0|linux-systemd|10.11.18
+1565	IST preload starting at|Draining apply monitors|Lowest cert index boundary|26.4.27
+1566	Recovered view from SST|SST succeeded for position|Installed new state from SST|SST complete, seqno
+1567	Recovering GCache ring buffer|gcache.recover|safe_to_bootstrap|pc.recovery
+1568	941310|US-ASCII|不触发|价格
+1569	wp-admin|逐条相同|前台|排除集
+1570	X-Forwarded-For|审计日志 0 条|原样回显|不检视
+1571	ruleId|942100|编码变体|大类
+1572	块号|unique_id|事务|--id-A--
+1573	0x8009480f|certreq|OCSPResponseSigning|策略模块
+1574	CertAdm.OCSPAdmin|GetConfiguration|__ComObject|cmdlet
+1575	DetectionOnly|17/17|应用侧新增内容|200
+1576	application/json|413|ARGS|131072
+1577	0x80092013|CRLF_REVCHECK_IGNORE_OFFLINE|CRYPT_E_REVOCATION_OFFLINE|CRLFlags
+1578	0x1000000|0x40|吊销|离线
+1579	EDITF_ATTRIBUTESUBJECTALTNAME2|0x83EE|0x483EE|EditFlags
+1580	DISP_E_UNKNOWNNAME|CreateCACertificateConfiguration|GetConfiguration|晚绑定
+1581	ocsp.msc|already installed|DISP_E_UNKNOWNNAME|不重建
+1582	NETWORK SERVICE|分配签名证书|刷新吊销数据|四件
+1583	NETWORK SERVICE|icacls|SigningCertificate|分配签名证书
+1584	Produced At|This Update|revoked|Revocation Time
+1585	CERT_TRUST_IS_REVOKED|dwErrorStatus|CertContext|0x40
+1586	WannaCry|UTF-16LE|lockbit|tasksche.exe
+1587	WannaKey|WanaKiwi|CryptReleaseContext|NoMoreRansom
+1588	解密器|四列|未重启|离线备份
+1589	tail -40|Failed password|09-logs-authhits|317 条
+1590	authorized_keys|strings|二进制|661 B
+1591	父shell|newuidmap|恰好|getcap
+1592	redis.conf|2/3|ZmxhZ3s|27 条
+1593	G-14|ledger=1|现场档|退 4
+1594	$OUT|根目录|manifest|export
+1595	Get-WinEvent|hard_cap_hit|truncated=True|4720 / 4732 / 4625
+1596	gate_result.json|--no-gate|假留痕|3269 B
+1597	IR-EVTX-COVERAGE|950 条未取回|三臂断链实证
+1598	G-15|采集规模|四臂自证
+1599	Get-CapHits|赋值次数 0|995 条
+1600	固定行数截断|1686|反向选择
+1601	H-56|单向包含|文档 ⊆ 采集器
+1602	漏列|V-425|默认全记录
+1603	edition_delta_check|当前进阶版|1587 / 725 / 2312
+1604	逐 ID 对真值|4727|4733
+1605	密钥调度|0xf55bd62e|133506a7
+1606	expand 32-byte k|114|24 s
+1607	跨步|0 / 20 / 40 / 60|连续 32 字节
+1608	用后即焚|副本|5c2375b1
+1609	子密钥|HChaCha20|XChaCha20
+1610	AEAD|context|决定因素
+1611	winpmem|9,663,676,416|Driver Unloaded
+1612	15 个互不相同的合法密钥|sha256|假阳性
+1613	--fix-sm12|安装树混版本|方向护栏
+1614	明文冗余度|筛不出|唯一筛出真值
+1615	魔数长度|累积假阳性|36.7%
+1616	滑动窗口|跨窗口相等|W·p
+1617	跨文件公共前缀|私有格式|筛不出
+1618	多解态|跨文件投票|命中数
+1619	context|连续结构|9,663,676,416
+1620	System.Object[]|扫不到|state 不连续
+1621	反向扫|/proc/<pid>/exe|用户态
+1622	四处逐一复核|refcnt|unloaded
+1623	pam_systemd|user@0|etime
+1624	sftp-server|SIGPIPE|MSYS_NO_PATHCONV
+1625	A 臂|B 臂|auid
+1626	取证命令自己|comm="grep"|命中数凭空
+1627	pre_handler|filldir64|1693
+1628	ir_exec_tmp|irtest_sh|目录命中
+1629	msg|去重|record
+1630	pre_handler|filldir64|ctx->pos
+1631	直接映射区|结构体里的指针|内核代码
+1632	rwsem_down_write_slowpath|D 状态|目录 inode
+1633	stop soft|poweroff -f|revertToSnapshot
+1634	倒退到 33 min|回滚后还能取|机内证据
+1635	收尾慢过超时|先查后重试|磁盘链变长
+1636	regs->di|pt_regs|ubuf
+1637	d_reclen|前一项|copy_to_user_nofault
+1638	kill -0|旁路|直接路径
+1639	first_skip|前两项|buffer 第一项
+1640	ctx->actor|ctx->pos|iterate_dir
+1641	orig|filtered|slot_miss
+1642	AllowUsers|sshd -T|reload
+1643	readdir|kill -0|cgroup.procs
+1644	grep getdents|完整列表|dmesg
+1645	12288|增量|不可清除
+1646	busybox ps|scandir|getdents64|旁路
+1647	ss -antp|lsof|归属|curl
+1648	ausearch -p|execve|argv|auditd
+1649	netstat|LD_PRELOAD|/proc/net/tcp|差集
+1650	/sys/module|lsmod|comm -23|增量
+1651	--start recent|grep -c|取证命令|阳性对照
+1652	/etc/ld.so.preload|静态|busybox|exec
+1653	ss -ltn|netlink|netstat|归属
+1654	lag_old_after|恢复滞后|maps|新进程
+1655	disable|逃生口|dyn_cat_maps|直通
+1656	SINGLE_GATE|SFTP|回滚|自锁
+1657	ausearch|auditd|EXECVE|argv
+1658	applet|绝对路径|阳性对照|dyn_cat_maps
+1659	seq_read_iter|kretprobe|busybox|静态
+1660	sock_diag|ss -ltn|netstat|lsof
+1661	不跳过内核函数|oops|rmmod|快照
+1662	enable_patch|逃生口|四处清零|视图恢复
+1663	46A0|十进制|hex|假零
+1664	观测臂|阳性对照|patched|假零
+1665	kallsyms|符号-模块差值|V-115|适用范围|双摘|四源全零|5.15
+1666	LiME|kcore|离线内存取证|struct module|盲扫|召回|四源全零|阳性对照
+1667	字符串残留|结构命中|假阳|阳性对照|target_raw_hits|候选
+1668	ISF|offsetof|自证|vmemmap|dbgsym|Volatility|布局
+1669	avml|覆盖率|4 GiB|物理地址|段表|iomem|分母
+1670	kobject_del|free_module|kernfs|oops|rmmod|恢复链表|快照回滚|重启
+1671	CRLPeriod|responder|This Update|手动刷新|审计覆盖|7d12h20m|keyCompromise
+1672	ClockSkewMinutes|thisUpdate|mtime|edb.log|回拨|同一份 CRL
+1673	Next Update|CRL Number|12h42m|有效期|旧版
+1674	CRLPublicationURLs|转义|CDP|CertEnroll|残留|证伪
+1675	OcspService|ConfigurationStatus|按撤销配置|回读
+1676	ocspisapi|成对重启|StopPending|轮询
+1677	同键重复|逐次前进|NONCE_BYPASSES_CACHE|不构成证据
+1678	两个正交维度|换查询键|响应有效期|CRL 代次
+1679	0x8007054b|ERROR_NO_SUCH_DOMAIN|nltest|不自愈|白重启
+1680	4 对象：8589934595|8589934592|8589934593
+1681	4592 vs 4595|NetworkMessageId=9a5f99fc|逐值一致
+1682	无 `Authentication-Results` 头|七条中只有|其余 4 条零证据
+1683	s-port=80|sc-substatus=4|无 443 的 503 记录
+1684	未跑 `Get-QuarantineMessage`|ex_send_mtl.ps1|源头已把中文替换成
+1685	WSSecurityAuthentication=True|IncludeMimeContent=true|ResponseClass="Success"
+1686	email.policy.default|body=0 B|email.policy.SMTP
+1687	Install-AntispamAgents.ps1|没数据 ≠ 未通过|AntiSpam.Common.dll
+1688	38654705664|占位值|一致率 1/20（5%）
+1689	ProxiedClientIPAddress|信封侧|p156.probe
+1690	2148074254|BackEndStatus|SecureChannelFailure
+1691	evil.example.net|不误报|魔数 `MZ`
+1692	bounce@mailer.example.net|X-Originating-IP|atch=0
+1693	MSGTRKMD|DELIVER=0|STOREDRIVER
+1694	TRANSPORT.RULES.RejectMessage|550 5.7.1|两条 FAIL
+1695	ADInvalidCredentialException|CredSSP|网络登录
+1696	Hygiene.ManagementHelper|FileNotFoundException|ServerRole=Mailbox
+1697	NullReferenceException|MSExchangeCompliance|SSL/TLS 安全通道
+1698	EwsEnabled|回滚目标|显式
+1699	0xc0000064|0xc000006a|0CCE9215
+1700	AgentLog|CommonDiagnosticsLog|0 命中
+1701	4999|InternalProcessRecord|Watson
+1702	Received-SPF|Antispam-Report|才写的头
+1703	假探针|Get-TransportAgent|PoisonMessage
+1704	ConfirmPreference|Restart-Service|自杀
+1705	Get-ContentFilterConfig.Enabled|Get-RecipientFilterConfig.Enabled|回默认
+1706	BackEndStatus=SecureChannelFailure|cadata|没有 ECP 虚拟目录
+1707	36871|10013|64AF20E3
+1708	verify=False|localhost:444|BackEndStatus
+1709	SAN|不再回退 CN|HTTP 401
+1710	ipport=|appid|certstorename=MY
+1711	Subject:P161|裸词|3 封
+1712	-LogOnly|300 秒|-LogPath
+1713	Get-InboxRule|AdminAuditLogEnabled|影响面
+1714	679 毫秒|EstimateResultOnly|231
+1715	AuditOwner|ItemId|Safe Links
+1716	Exchange Admin Center|SPA|404
+1717	恶意软件筛选器|GetObject|节点缺失

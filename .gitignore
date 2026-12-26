@@ -12,7 +12,10 @@ eval/out/
 eval/verify_release_*/
 
 # 出包中间产物与发布物（zip 体积大且可复算）
-release/build/
+release/build/*
+!release/build/vendor/
+release/build/vendor/*
+!release/build/vendor/ir-kit-work/
 release/out/
 
 # ★ 密钥与运行期工作区 —— 绝不入库

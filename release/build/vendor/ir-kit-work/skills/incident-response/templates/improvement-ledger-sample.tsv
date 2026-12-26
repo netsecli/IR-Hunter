@@ -1,0 +1,16 @@
+﻿# 改进项闭环追踪台账 · 样例（分母 = 能力复盘产出的改进项，不是「现场做过的事」）
+# 来源：能力复盘与补充规划_20261104.md §五 P1~P10；本文件随 v2.9.198 入库。
+# 规则：编号连号不许删行；作废只能改「豁免」并写理由；已关闭必须挂真实存在的复验证据。
+# 校验：python scripts/improvement_ledger_check.py --check （由 H-49 在出包前调用）
+# ★ 责任主体与验收人必须是人：专家包不替人判断改进项是否真的做完。
+id	source	item	owner	status	verify	acceptor	reviewed	note
+IMP-1	R:P1	端到端 case 编排（N0~N7 决策链 + 路由脚本）	伙伴（现场负责人）	已关闭	references/case-runbook.md;scripts/case_route.py	伙伴复核	2026-11-04	v2.9.197 落地
+IMP-2	R:P2	接报访谈清单 + 升级通报模板	伙伴（现场负责人）	已关闭	templates/intake-interview-template.md;templates/escalation-notice-template.md	伙伴复核	2026-11-04	v2.9.197 落地；报告模板补 1.0 回填位
+IMP-3	R:P3	业务价值 / 业务优先级 / 可停机窗口字段进处置方案	伙伴（现场负责人）	已关闭	templates/handling-plan-template.md	伙伴复核	2026-11-04	v2.9.198 落地；缺值写未知、不许填默认值
+IMP-4	R:P4	改进项闭环追踪台账 + 新鲜度校验	伙伴（现场负责人）	已关闭	templates/improvement-tracker-template.md;scripts/improvement_ledger_check.py	伙伴复核	2026-11-04	v2.9.198 落地；口径与 --workledger 同构
+IMP-5	R:P5	业务日志 / 消息队列 / 定时任务平台侧关联	伙伴（现场负责人）	待办	-	伙伴复核	2026-11-04	需先搭环境；属环境建设，不占 FV 编号
+IMP-6	R:P6	内部威胁技术侧数据外泄取证	伙伴（现场负责人）	待办	-	伙伴复核	2026-11-04	需现有靶机窗口；红线是不得对「人」下结论
+IMP-7	R:P7	邮件服务器侧投递 / 点击日志	伙伴（现场负责人）	待办	-	伙伴复核	2026-11-04	Postfix 在；OAuth / EWS / OST 仍不可达须继续标注
+IMP-8	R:P8	CM 线备侧 ddl/dml 可见性 + 纯远程一次完成链	伙伴（现场负责人）	待办	-	伙伴复核	2026-11-04	受第 1 批「做完就停」护栏约束；属诚实边界
+IMP-9	R:P9	网络设备侧 / 身份 SaaS / OAuth 钓鱼 / ESXi	伙伴（现场负责人）	豁免	references/capability-boundaries.md	伙伴复核	2026-11-04	伙伴 11-04 确认没有环境；排后不是不做，资产到位前不许出结论
+IMP-10	R:P10	角色错位项转清单 / 模板交给人	伙伴（现场负责人）	已关闭	templates/human-handoff-checklist.md	伙伴复核	2026-11-04	v2.9.198 落地；六项各含执行主体 / 交接字段 / 验收人

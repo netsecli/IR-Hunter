@@ -1,0 +1,835 @@
+# 工作面台账 · 分母 = 每一件「现场做过并得出结论」的工作单元
+# 由来：2026-10-24 用户指出「做了 5 台靶机、换过模型，已经做完的工作没沉淀进包」。
+#       旧门禁 --sediment 的分母是「本轮新增编号」，只沉淀了的那几条会被判全绿；
+#       没进编号体系的那部分它根本看不见 —— 这是「分母错」，不是判据错。
+# 用法：每做完一个现场，就在末尾追加 W 行；每行必须挂判据号，挂不出来就是还没沉淀。
+# 列：w  site  date  work_item  v_refs  a_refs  status  note
+#   site    现场代号（**禁止写真实 IP / 主机名**，门禁 WL-08 会拦）
+#   v_refs  V 编号，逗号分隔，支持 V-a~V-b 区间；无判据填 `-`
+#   status  done（已沉淀）| gap（做了没沉淀，门禁必红）| exempt（确无判据，须写理由）
+# sites: 12
+W1	SITE-01	2026-10-21	入侵判定：目标文件头 9 字节出现 REDIS00xx 魔数 = SAVE 铁证	V-595	A205	done	同一 payload 在 authorized_keys 与 dump.rdb 同时存在
+W2	SITE-01	2026-10-21	落盘物属主 root:root 判 redis 实际以 root 运行，不看单元 User=	V-596	A206	done	sudo 日志交叉三条 COMMAND=/bin/redis-server
+W3	SITE-01	2026-10-21	配置差异三件套（rpm -V 报差异 + bind 0.0.0.0 + 无 requirepass）= 未授权事实	V-597	A207	done	不必等流量证据
+W4	SITE-01	2026-10-21	清理 rc.local 的完美还原判据 = 与包内原件整文件一致，而非 rpm -V 无差异	V-599,V-620	-	done	还需压掉连续空行才与原值相等
+W5	SITE-01	2026-10-21	rc-local 是 static 单元 disable 无从生效；真判据 = ConditionFileIsExecutable + 生成器链接	V-600,V-613	-	done	oneshot 的 is-active 会长期停在 active(exited)
+W6	SITE-01	2026-10-21	systemctl is-active 对本次开机从未加载的单元返回 unknown（三态）	V-614	-	done	unknown 既不是 inactive 也不是 failed
+W7	SITE-01	2026-10-21	redis 配置自检仪器：--port 0 让正常配置也 exit(1)，报错只进 logfile	V-601,V-615	A225	done	正确仪器 = 真实配置 + 零 argv + timeout -s KILL
+W8	SITE-01	2026-10-21	redis 报的第 N 行是可算的：文件行数 + 1 + argv 位置	V-616	-	done	行号越界即可排除文件本身
+W9	SITE-01	2026-10-21	rpm -q --dump 的 digest 列是 sha256 不是 md5，跨算法比较会造出假差异	V-617	-	done	本轮初稿把两个算法当成同一算法相比
+W10	SITE-01	2026-10-21	清理验收三段式：离线预测 -> 上机比对 -> 往返，且预测算法先被反例验证	V-618	-	done	预测算法不先自证就会一路假绿
+W11	SITE-01	2026-10-21	判据脚本自身的六类假绿：断言通过不等于事实成立	V-619	-	done	rc=0 来自最后一条命令，语法错误被吞
+W12	SITE-01	2026-10-21	字节差可加和：用它反推还有几行没找到	V-621	-	done	21 字节差由三处改动构成
+W13	SITE-01	2026-10-21	Accepted 是 verbose 级日志，默认 notice 下 redis 完全不记录客户端连接	V-622	A232	done	无连接记录 = 假零
+W14	SITE-01	2026-10-21	配置 mtime 落在事件窗口 + 紧随 loopback shutdown 与自动拉起 = 例行改配置	V-623	-	done	五次同形态，不是攻击行为
+W15	SITE-01	2026-10-21	报告里『只有归因、没有实证』的句子必须逐条回查；不得用自己的推测解释自己的漏项	V-749	A273	done	首轮漏了一个时间线事件，又用镜像构建把它解释掉了
+W16	SITE-01	2026-10-21	IOC/邮箱/哈希一律取原始字节，禁止读低分辨率回显人工转录	V-750	A273	done	转录把 q/b、ee/e 各错一个字母
+W17	SITE-02	2026-10-21	$ 后缀隐藏账户必须三枚举器交叉；有 $ 不等于被隐藏	V-603	A213	done	真隐藏还要写 SpecialAccounts\UserList
+W18	SITE-02	2026-10-21	SID 尾号递增 = 账户删后重建，判 RID 连续性不判账户名	V-604	A214	done	1000/1001/1002，前两个被 4726 删掉
+W19	SITE-02	2026-10-21	Defender 边取证边销毁证据；隔离区恢复必须先把文件另存再清条目	V-605	A215	done	检出到隔离 11 秒，触发器就是递归列目录
+W20	SITE-02	2026-10-21	重启过的机器 DNS 缓存必为空；矿池域名只在二进制里	V-606	A216	done	PyInstaller cookie 88 字节不是 24
+W21	SITE-02	2026-10-21	插件型 webshell 的参数名即口令、值即探活随机数	V-607	A217	done	编码形式是同源指纹
+W22	SITE-02	2026-10-21	三个默认关闭的审计面同时断掉时必须换路线，不写『本机无日志』	V-608	A218	done	4688 未开 + 无 Sysmon + Prefetch 0
+W23	SITE-02	2026-10-21	先体检证据面再取证，顺序不能反	V-608	A218	done	否则会误判攻击者什么都没执行
+W24	SITE-03	2026-10-21	sshd_config 首次匹配生效，末尾追加同类指令无效，sshd -T 才权威	V-624	A234	done	八问靶场第 1~3 题
+W25	SITE-03	2026-10-21	systemd 219 没有 ReadWritePaths，写错只报 Unknown lvalue 且单元照样启动	V-625	A235	done	静默失效
+W26	SITE-03	2026-10-21	ExecStop/ExecStart 以 User= 身份执行，不是 root	V-626	A235	done	700 root:root 的 wrapper 会 203/EXEC
+W27	SITE-03	2026-10-21	RPM 自带 redis-shutdown 发裸 SHUTDOWN（等于 SAVE），每次 stop 都落 dump.rdb	V-627	A236	done	会污染取证现场
+W28	SITE-03	2026-10-21	蚁剑/菜刀族：eval($_POST[X]) 的 X 就是连接密码	V-628	A237	done	比解密流量快
+W29	SITE-03	2026-10-21	冰蝎默认密钥不是连接密码，只说明用了默认配置	V-629	A237	done	e45e329feb5d925b
+W30	SITE-03	2026-10-21	只有日志没有响应体时，响应字节数可验证 flag 长度	V-630	A238	done	200 25 即 24 字符加换行
+W31	SITE-03	2026-10-21	隐藏 flag 通常是正常文件的副本：先按属主变化筛再 diff	V-631	A238	done	www 变 root
+W32	SITE-04	2026-10-24	卷影可用性四口径缺一不可，第一个口径单独看会误导	V-724	A259	done	工具被删会报没有注册类
+W33	SITE-04	2026-10-24	启动项存在不等于载荷存在；2>nul&2\x.exe 是路径解析陷阱	V-725	A260	done	不是重定向
+W34	SITE-04	2026-10-24	加密行为会把自己的日志起点挤出留存窗口	V-726	A260	done	Security 20MB 环形缓冲
+W35	SITE-04	2026-10-24	bind 成功不等于有权限调用；管理员组不等于远程能做管理员的事	V-727	A261	done	UAC 远程过滤是默认值
+W36	SITE-04	2026-10-24	wmic 多字段 table 输出会列错位，取数必须 /format:list	V-728	A260	done	总容量与剩余自相矛盾即仪器坏了
+W37	SITE-04	2026-10-24	Prefetch 是日志被撑爆后唯一还能定位入口的时间线源	V-729	A262	done	首次执行 14:25，6 分钟后全盘加密
+W38	SITE-04	2026-10-24	.pf 时间戳会被维护任务触碰，文件新不等于刚执行过	V-730	-	done	VSSVC.EXE.pf 而 vssvc.exe 不存在
+W39	SITE-04	2026-10-24	计数结论必须给出分子与分母，并做子集必小于全集校验	V-731	-	done	旧报把两个分母当成了分子
+W40	SITE-04	2026-10-24	远程取不到输出时的剪贴板回传通道，以及 Win7 粘贴通道的三条死因	V-729	A262,A263,A264	done	管道接 clip 绕过 SendKeys 长度上限
+W41	SITE-04	2026-10-24	处置准入四档：证据离机是硬前置，回显与截图不算固定	V-741	A268	done	客户问『应急完可以处置了吗』
+W42	SITE-04	2026-10-24	证据在衰减：用机器还在不在跑推残留证据还剩多少	V-742	A269	done	紧迫性来自保证据不是防扩散
+W43	SITE-04	2026-10-24	观测时点不等于事件时点，net use 为空只证明现在没有映射	V-743	-	done	窗口内无 不等于 未发生
+W44	SITE-04	2026-10-24	两个口径打架时不要二选一，去加第三个口径	V-745	A271	done	没有注册类 vs sc qc 配置正常
+W45	SITE-04	2026-10-24	清零类与缺失类判据先读留存配置和最老一条时间戳	V-747	A271	done	否则没有和看不到永远分不开
+W46	SITE-04	2026-10-24	能用换入口解决的不要改目标机配置（会污染系统当前态）	V-746	A272	done	改一行就能打通 SMB，但选择 RDP
+W47	SITE-05	2026-10-24	Linux 挖矿的三层复活源：先修程序 -> 再清进程 -> 最后清守护	V-734	A265	done	第三层是被感染的系统命令本体
+W48	SITE-05	2026-10-24	pkill -f '<path>' 会杀掉自己的会话，且后续步骤静默丢失	V-735	A265	done	改用 kill PID 或 pkill -x
+W49	SITE-05	2026-10-24	守护脚本可以零恶意代码，判恶意性要看调用链	V-736	A265	done	172 字节只有一行 stat
+W50	SITE-05	2026-10-24	感染程序的声明清单只能从 .data.rel.ro 指针数组取	V-737	A266	done	编译器会重排字符串常量池
+W51	SITE-05	2026-10-24	断网主机 SYN-SENT 不等于没有外联，必须报三态	V-738	A267	done	外联在尝试、未建立
+W52	SITE-05	2026-10-24	感染面计数双口径，先断同 inode 再谈条数	V-739	-	done	事实 10 项 vs 病毒意图 11 项
+W53	SITE-05	2026-10-24	『分析 X』类结论的取值域必须与 X 同域	V-740	-	done	判据正确但答的不是被问的那个问题
+W54	SITE-05	2026-10-24	判据回流：报告结论必须能沿 结论-判据-能力-落点 走回去	V-744	A270	done	四列可追溯表
+W55	SITE-05	2026-10-24	处置最小改动：dpkg -V 报的差异先归因，环境既有配置不擅自回滚	V-748	A272	done	三处 nginx/gdm/pam 差异非本次感染
+W56	IR-KIT	2026-10-24	工作面台账：现场每做完一件事就登记并挂判据号，否则换模型就会重做一遍	V-751	A274	done	本条是元判据，管的是沉淀链本身
+W57	IR-KIT	2026-10-24	旧沉淀门禁的分母错：只查已编号的判据，看不见没进编号体系的工作	V-751	A274	done	与假零同族，但发生在验收侧
+W58	SITE-06	2026-10-25	通道选择：WinRM 5985 只读远取，未改 TrustedHosts	V-746	-	done	换入口优先于改配置；全程只读
+W59	SITE-06	2026-10-25	勒索家族与后缀判定：.LIVE ＋ FILE RECOVERY_ID ＋ onionmail	V-752	A275	done	勒索信模板是仿 Phobos，需与真家族区分
+W60	SITE-06	2026-10-25	Web 访问日志 1572/1606 行不可解析，判为假零	V-726	-	done	文件存在且行数像样，但内容不可用
+W61	SITE-06	2026-10-25	1102 与 104 双证：11:18:28 清除 Security 与 System 日志	V-758	A278	done	反取证盲区 = 未清 Defender 与 PowerShell
+W62	SITE-06	2026-10-25	Defender 5001（10:45:08）实时保护被关，早于加密 29 分 38 秒	V-758	A278	done	与 Set-MpPreference 命令双向印证；持久化自查无恶意项
+W63	SITE-06	2026-10-25	PowerShell HostApplication 还原 8 类命令（含 C2 与载荷名）	V-758	A278	done	无 4104 时该字段是首选证据源
+W64	SITE-06	2026-10-25	Prefetch 计数为 0 判为假零（SysMain 默认 Stopped）	V-725	-	done	先证仪器可用，再下零结论
+W65	SITE-06	2026-10-25	loader 与主载荷分离：.text 8KB / .data 278KB 高熵 / 无密码学常量	V-753	A276	done	算法不在 loader 里，别在外壳上找
+W66	SITE-06	2026-10-25	主载荷配置结构自泄：扩展名白名单 / 排除目录 / MaxDate	V-752	A275	done	Vala 的 GVariant 配置以明文存在二进制中
+W67	SITE-06	2026-10-25	零加密先找排除规则：phpstudy_pro 投 184 份信却 0 加密	V-755	A275	done	是白名单跳过，不是加密失败
+W68	SITE-06	2026-10-25	代码里有某函数不等于该动作发生过（vssadmin vs DeleteSystemRestorePoints=false）	V-756	-	done	字符串/配置/实测三者必须分开表述
+W69	SITE-06	2026-10-25	影响面分层：业务数据 8817 个 / 全量 128168 个	V-731	-	done	对外数字用业务口径，AppData 缓存不计入损失
+W70	SITE-06	2026-10-25	恢复五路逐一排除：备份 / 卷影 / 回收站 / 明文残留 / 密钥流复用	V-757	A277	done	全部不可行，需厂商解密器
+W71	SITE-06	2026-10-25	加密文件尾固定 8 字节标记可用于批量巡检	V-757	A277	done	尾 1D69DDB827000000；长度=原文+8
+W72	SITE-06	2026-10-25	动态分析准入：运行即再加密且先毁恢复能力	V-754	A277	done	样本内置 5 类破坏命令，禁止在业务机运行
+W73	SITE-06	2026-10-25	持久化与横向自查：Run/计划任务/服务/启动夹/映射盘均无恶意项	-	-	exempt	常规自查项，判据已在 windows-persistence-triage.md，本轮无新增
+W74	SITE-06	2026-10-25	报告出图门禁返工：无调用点 + 不认外链图 + 新检查无自证	V-759	A279	done	G-09/G-10/--scan + 打包 H-21a~f 硬阻断
+W75	SITE-06	2026-10-25	攻击链图改由生成器产出并带签名（撤销手绘两张）	V-759	A279	done	spec.json -> SVG+mmd，metadata 记 generated-by
+W76	SITE-06	2026-10-25	历史 6 份无图报告欠账登记（待逐份补图）	-	-	exempt	属既有交付物追补，非本轮新增结论，明细见 A279 ①
+W77	SITE-06	2026-10-25	H-21 能失败的实测：反例塞进当日窗口后包出不来	V-759	A279	done	rc=6 实测，1/4 份缺图即阻断
+W78	SITE-07	2026-10-25	25 个 pcap 全量画像：包数/协议分层/HTTP 方法/状态码/特征串	V-760	A280	done	98 MB；tshark 字段聚合，未落盘原文
+W79	SITE-07	2026-10-25	抓包位置三态实测：docker0 NAT / WAF 内部容器网 / 防火墙内网口	V-760	A280	done	WAF 侧 5000~6800 包零业务流量（Host=safeline-*）
+W80	SITE-07	2026-10-25	攻击载荷逐条解码：SQL/盲注/命令注入/包含/上传/XXE/CSRF	V-762	A280	done	反弹 shell + XXE 读 passwd + 上传三不一致
+W81	SITE-07	2026-10-25	四款扫描器与伪装 Baiduspider 的指纹提取	V-761	A280	done	AWVS payload 进 UA 54% 404；xray 静态前缀重复 84% 404
+W82	SITE-07	2026-10-25	噪音识别（SSDP/WAF 自身/pgsql）与泛洪形态判定	V-761	A280	done	11,916 包源 IP 仅 3 个 ⇒ 单点泛洪非分布式
+W83	SITE-07	2026-10-25	专项 zx_tp 那 48 个 200 逐帧复核：响应体去重后仅 3 种，webshell 写后验证两次均 404	V-763	A280	done	写→验请求对才是判据：cacheFile 写入回 200，随后 GET 该文件名 404
+W84	SITE-07	2026-10-25	全库 25 份 pcap 的 200 响应体横向去重体检（请求/响应/200/种类/最常见页面）	V-763	A280	done	爆破 515 个 200 仅 2 种 body；防火墙内网口 4160 请求 0 响应
+W85	SITE-07	2026-10-25	XXE 复检：帧 #46 响应体完整 20 行 passwd（订正上一轮「只见载荷」）	V-763	A280	done	root 到 mysql 全量；「看到载荷」≠「载荷生效」
+W86	SITE-07	2026-10-25	爆破复检：515 次中 513 失败 2 成功，成功口令落在少数派 body 里	V-763	A280	done	成功页与失败页仅差 59 字节，状态码完全相同
+W87	SITE-07	2026-10-25	单向抓包判定：响应数/请求数 比值决定这份 pcap 能得出什么结论	V-765	A281	done	比值≈0 只能判谁在打打什么，报告不得出现是否成功
+W88	SITE-07	2026-10-25	三项后续工作的准入判定：换业务口抓包 / 补 access.log 对齐 / 看 zx_tp 响应体	V-765	A281	done	第三项已完成；前两项前置不具备（靶机未开机 + pcap 网段与实验室不符），按四档准入记为「不能做」并写清前置
+W89	SITE-08	2026-10-25	目标机时间轴与攻击面圈定：重启窗口 2 分钟内取证，排除内存进程；圈出 FTP/Web/MySQL/RDP 四面	V-767	A282	done	LastBootUpTime 距取证仅 2 分钟，进程列表不可用于行为还原
+W90	SITE-08	2026-10-25	pcap 会话对定攻击者与靶机，逐端口只切「非 404/403」请求并按时间取段	V-768	A282	done	先钉关系再看次数：连接次数最多的源并非最后接管者
+W91	SITE-08	2026-10-25	模板型 getshell 双验：反推正确 URL（少一层 /dede）+ 实测解析（PHP 7 无 assert）	V-766	A282	done	文件在盘上 46 B 且路径 200，仍因 Parse error 判定为死马
+W92	SITE-08	2026-10-25	RDP 成功三档判定：1149 只等于密码对，接管须 id=25 重连 + 4624 type=7，并叠 ws= 与 SYN 次数	V-767	A282	done	两次 1149 仅一次走到第三档，ws= 与 2 次 SYN 互相印证
+W93	SITE-08	2026-10-25	对照题解复检：读题解原文并与其行号（831/916/938/944）逐条比对	n/a	A283	done	题解的行号与我的 access.log 完全对得上（831=最后一次 login，916=新建模板，938=编辑模板，944=phpinfo 403），说明看的是同一份证据
+W94	SITE-08	2026-10-25	403 语义就地反证：已存在 .php / 不存在 .php / 不存在 .txt / 目录 四组请求	V-769	A283	done	不存在的 .php=403（phpstudy 自定义页 2208B）、不存在的 .txt=404、目录=403 ⇒ 403 在本机=「文件不存在」，题解的「存在但无权限」不成立
+W95	SITE-08	2026-10-25	4624 登录类型全量统计 + 4778/4800 提取 + 4625 分段计数	V-770,V-771	A283	done	type=10 全库 0 次、type=7 仅 1 次（即接管）；4625 首条是 127.0.0.1/type=2 的本地误输，真窗口 15:43:27~15:53:09 共 8559 次
+W96	SITE-08	2026-10-25	补做注册表 ProfileList 隐藏账户检查（题解明确要求的一步）	n/a	A282	done	仅 S-1-5-18/19/20 + RID 500，无 1001 及以上残留 SID
+W97	SITE-08	2026-10-25	盘上全量时间窗扫描（15:19~16:01）找攻击期写入的文件	V-766	A283	done	除 newfile1.php 外还发现 templets/default/ab.htm（同内容 46B）与 dede/.txt（2B），前者是题解与上一版都漏掉的第二份马
+
+W98	SITE-09	2026-10-25	流量总体画像：21,274 请求 / 6 源 IP / 方法分布 / 速率与唯一 URI 率二维分账	V-763	A280	done	唯一得手 .200 仅 94 次、0.33 req/s
+W99	SITE-09	2026-10-25	得手判定五道判据：三次注入响应体 180,508 B 全等判未生效、302 必须看 Location	V-763	A280	done	只看状态码会把 302 权限拦截误判成提权
+W100	SITE-09	2026-10-25	口令泄露路径：DB_PASS / DB_USER / resource_backups 整包 0 命中 ⇒ 只能写条件具备 + 行为推断	-	A280	done	泄露发生在抓包之前或流量外，不得写成流量证实
+W101	SITE-09	2026-10-25	全站源码自查 13 项缺陷（upload 仅校验扩展名 / GET 即可触发 DELETE 等）	-	A280	done	H-01~H-13，其中严重 2 项
+W102	SITE-09	2026-10-25	我方致变如实登记：GET 触发 DELETE，106 条医生记录重建、binlog 未开无法按时间点回滚	-	A280	done	修复前备份晚于该操作，不能用于恢复
+W103	IR-KIT	2026-10-25	报告出图闭环：10 阶段攻击链 SVG → PNG → 插入 docx → G-11/G-12 复跑通过	V-772,V-773	A284	done	生成器产出带签名，图注与读法说明齐备
+W104	IR-KIT	2026-10-25	生成器折行修复（ASCII 连写不可分 / 节点 n=10 / 标题字号降级）+ 断言有效性反证	V-774,V-775	A285	done	自证字符串换成旧实现必 FAIL 的两条
+W105	IR-KIT	2026-10-25	今日能力审计：8 轮工作单元逐条对包，查出 5 处漏沉淀	V-776,V-777,V-778,V-779,V-780	A286,A287	done	第一版审计有泛词假阳性，加 6 条已沉淀判据做对照后才采信
+W106	IR-KIT	2026-10-25	医院现场三条分析判据补沉淀：302 看 Location / 四维分账 / 配置项 0 命中	V-776,V-777,V-778	A286	done	落 references/network-forensics.md §12
+W107	IR-KIT	2026-10-25	docx 排版四铁律 + 我方致变披露入库	V-779,V-780	A287	done	落 references/ir-program-and-reporting.md §17
+W108	IR-KIT	2026-10-25	修 --scan 分母：按交付物收，非交付文档显式排除且打印；补两条反例自证	V-781	A287	done	封包时被自家发布记录挡住打包才发现，判据对分母错
+W109	IR-KIT	2026-10-25	复盘分母改取交付物结论表（表 2-5/2-8/2-9/2-10/3-1），逐条对包	V-785	A288	done	记忆分母会漏、编号分母必然全绿
+W110	SITE-09	2026-10-25	数据影响四层与份数差核对（首页 10 条 vs 全表 12,366 条）	V-782	A288	done	L1 只看有没有访问会把「看一眼」写成「拖库」
+W111	SITE-09	2026-10-25	抓包↔数据库对账（73 用户名 → 库侧 57 存在）＋ 35 项七组对比验证	V-783,V-784	A288	done	页面提示成功 58 次、库侧 57 条，差值对应另一源 IP
+W112	IR-KIT	2026-10-25	修 --sediment 区间解析：表 A 单号写法不再退回计数反推；补自证 ⑫	V-786	A288	done	旧正则单号匹配失败，把 A288 判成 A282，检查了错的编号
+W113	IR-KIT	2026-10-26	写 seam_check.py：断表/编号倒序/重复编号/行尾混用/列数 + --diff 接缝回读	V-787	A289	done	自证双向：4 坏样本必抓、3 好样本必放行（两张表连写/子编号 V-372.0）
+W114	IR-KIT	2026-10-26	工具首跑抓到 README 索引表「两行合并」并修复（ddos 行吞掉 acceptance 描述）	V-787	A289	done	H-14/H-15 全放过，因为总行数没变
+W115	IR-KIT	2026-10-26	挂打包门禁 H-22a~d，并单独证明接线：注入断表 ⇒ --scan 退 2	V-787	A289	done	自证只证明能抓，接线才证明会拦
+W116	IR-KIT	2026-10-26	写 claim_gate.py：编号↔内容断言（条目外注册表 + 范围限定 + 五项自证）	V-788	A290	done	五自证：合格/错配/缺行/过弱/孤儿
+W117	IR-KIT	2026-10-26	建 fv-claim.tsv：V-768~787 共 20 条 claim，逐条验证关键词真在正文	V-788	A290	done	V-786/V-787 共用词导致互换查不出，换成专属词后才有效
+W118	IR-KIT	2026-10-26	挂打包门禁 H-23a~d，并做注入证明（只换正文 → 退 2，报 5 处错配）	V-788	A290	done	整段交换不会触发，因为标题跟着正文一起走
+W119	IR-KIT	2026-10-26	写 _gen_claims.py：按结构化字面量 + 子串频次选词，批量补 claim	V-789	A290	done	选词三条：字面量优先 / ≤2 条 / 凑不满不写
+W120	IR-KIT	2026-10-26	修解析器：条目边界由 #{2,4} 收到 ##/###（19 条曾被误判正文为空）	V-789	A290	done	V-357 实为 2,158 字符长条，被 #### 截断
+W121	IR-KIT	2026-10-26	claim 覆盖率 3%→100%（779/779），H-23c 强制边界提到全量并做注入证明	V-789	A290	done	注入 V-789 无 claim ⇒ 退 2
+W122	SITE-10	2026-10-26	用 dedecms.zip 做文件清单差集定位多余文件（替代特征 grep）	V-790	A291	done	特征 grep 命中 20 处全是 CMS 正常代码，差集后 uploads 下 0 脚本
+W123	SITE-10	2026-10-26	以响应体长度分布判定 webshell 正在执行（886 次）	V-791	A291	done	只记状态码会把静态 200 和命令回显 200 混同
+W124	SITE-11	2026-10-26	Nacos 未授权读出 password 配置（= Redis 口令）并做写能力自清理验证	V-792	A291	done	配置表复核仍 3 条：123 / flag / password
+W125	SITE-11	2026-10-26	查 Redis 写文件痕迹：登记自身命令污染、dir 相对 CWD、重启归零	V-793	A291	done	cmdstat_config=2 是取证方自己的两条 CONFIG GET，不能当攻击证据
+W126	SITE-10	2026-10-26	两机时区对齐（+0000 vs +0800）后判定「同时被用」为强相关	V-794	A291	done	不对齐会把 2 分 13 秒错判成相隔 8 小时
+W127	SITE-11	2026-10-26	二层机 nginx 日志（+0000）与 DMZ（+0800）对齐后再判两机先后顺序	V-794	A291	done	时区不对齐会把先后顺序判反
+W128	SITE-10	2026-10-26	下线 8080 整栈：停 SCM + 停组件进程，端口/进程双证据判下线，并自证可回滚	V-795	A292	done	只停服务时组件仍在跑、站点仍 200；启一次 7 端口全回再停
+W129	SITE-11	2026-10-26	Nacos 开鉴权/换密钥/轮换口令/删配置中心里的口令，全部回读校验	V-796	A292	done	PUT 回 200 但口令被 # 截断；回读哈希才发现
+W130	SITE-11	2026-10-26	Redis 绑定本机 + 改口令 + 关保护模式，外部探测确认 6379 不可达	V-796	A292	done	sed -i 改属主致 Redis 起不来，chown 后 PING 恢复
+W131	SITE-10	2026-10-26	dedecms 改后台口令 + 删 Web 目录源码包；按差集清理时误伤核心词库并登记恢复路径	V-798	A292	done	误删 include/data/base_dic_full.zip（894,879 B），未取回，站点仍 200
+W132	IR-KIT	2026-10-26	写 remediation_run.py（变更类处置六段执行器：失败即回滚 + 基线差集出误伤清单）与模板 remediation-change-template.md，并自证 6/6	V-795	A292	done	自证含反例：期望不匹配 ⇒ 退 2 且自动回滚（文件被删）
+W133	IR-KIT	2026-10-27	给 remediation_run.py 加 --guard 两关（无基线/无必选回滚即拒），并补 read_only 旁路与四象限自证	V-799	A292	done	实测：无基线退 5；只读复核被误拦后加 read_only 放行
+W134	SITE-11	2026-10-27	用工具跑真变更：.176 /var/www 777→755 收权，含基线/回读/攻击者视角/回滚自证，并修掉「回滚走成功路径 / 基线时点错 / 权限位不进差集」三问题	V-800	A292	done	www-data 在 755 下写被拒、回滚到 777 可写，站点全程 200
+W135	SITE-10	2026-10-27	从官网取回 DedeCMS-V5.7.118 整包并抽出词库文件（894,915 B）	V-802	A293	done	与误删的 20180109 版差 36 字节，报告写明版本差
+W136	SITE-10	2026-10-27	恢复 include/data/base_dic_full.zip 并校验 zip 可读（内部 2,606,070 B）	V-802	A293	done	目录文件数 10→11，哈希与源一致
+W137	SITE-10	2026-10-27	打上游安全补丁 20250730（11 文件），哈希验收 + 回滚双向自证 + 重新下线	V-801	A293	done	11/11 哈希对上；还原后 jsencrypt=False、再打回 True；端口 0 监听
+W138	SITE-10	2026-10-27	给 report_gate 加 G-13/G-14 状态块与台账双向核对，并给真报告补 IR-STATUS 块与三条自证用例	V-804	A294	done	虚报与漏报两个方向都要拦
+W139	SITE-10	2026-10-27	沉淀变更终态一致性：补丁需启服务，打完必须复位到既定终态并回读复核	V-803		done	与 V-795 成对
+W140	SITE-10	2026-10-27	纠正「白名单条数当 KPI」的偏差：定判据 V-805（交付事实清单、客户自行审批）	V-805	A295	done	0 条才是正确状态
+W141	SITE-10	2026-10-27	给 av_surface_check 加 --client-packet 生成产品无关申请材料；pack 加 H-24a~d 并反证会咬	V-805		done	破坏一行即 FAIL（42 vs 43）
+W142	SITE-10	2026-10-27	三档真拆：新增 tier_split.py 产出 L1/L2/L3 三个可分发 zip，各带 sha256	V-806	A296	done	L1 热度 0 / L2 零脚本 / L3 逐文件一致
+W143	SITE-10	2026-10-27	pack 加 H-25（复用 tier_split --check，不重写第二套口径）	V-806		done	漂移的门禁比没有门禁更危险
+W144	SITE-10	2026-10-27	L2 命令级改写：scripts/ 与 bin/linir 指向 <L3>，索引行标「本档不含」（48/48）	V-807	A297	done	白名单式，避免误伤
+W145	SITE-10	2026-10-27	三档自检加三条机检：裸命令 0 / 错位路径 0 / 索引行全标注（并修假阳性）	V-807		done	错位是被门禁抓到的语义错
+W146	SITE-10	2026-10-27	复现并修复 01-triage.sh 隐藏进程假阳性：原写法 10/10 次冒 3 个采集器自身进程	V-808	A298	done	两轮采样取交集 + 排除自身进程链
+W147	SITE-10	2026-10-27	双向反证：假阳性归零（改前 10/10 → 改后 0）+ 假 ps 过滤 sleep 仍能报出	V-808		done	只证一侧等于只改一半
+W148	SITE-10	2026-10-27	补 01-triage.sh 证据目录权限：umask 077 先于 mkdir，已存在目录只告警不擅改	V-809		done	实测 0022=>755 / 077=>700
+W149	SITE-10	2026-10-27	收尾加 stat 回读权限打印（不是「我设了」而是「它是多少」）	V-809		done	新建 700 / 已存在 755 未改且告警 1 行
+W150	IR-KIT	2026-10-30	成员机默认审计实测：auditpol 与 secedit 双口径，逐子类别定默认开/关，并实算 Security 容量与留存窗口	V-810		done	4688/4697/5140/5145/4663/4656 默认关；4672/4624 开；128MB Circular 可回溯约 19 天
+W151	IR-KIT	2026-10-30	证明「日志里有 4688」不等于「现在正在审计」：策略不审 + 库里残留上百条 + 造进程 8 秒零新增，三证并列	V-811		done	只看历史条数会得到相反结论，故定为「读策略 + 造动作回查」双证
+W152	IR-KIT	2026-10-30	未引号服务路径：朴素判据与严格判据在两代系统上对比，定位误报根因（空格在参数里不在可执行路径里）	V-812		done	朴素 162/229 条 vs 严格 0/0 条，误报率 100%；列为进场基线扫描项
+W153	IR-KIT	2026-10-30	特权分配配置面基线：secedit 导出逐读，确认哪些特权属天生持有、哪些出现即异常	V-813		done	SeTcb 无显式分配；SeImpersonate 由服务账户与管理员持有；SeBackup/Restore 含 Server Operators
+W154	IR-KIT	2026-10-30	改文件所有权后回查安全事件，确认该动作在默认审计下是否留痕	V-814		done	4663/4673/4674/4672 全为 0 ⇒ 只能靠 owner 属性基线差集，日志侧空手
+W155	IR-KIT	2026-10-30	向系统目录写入文件后回查安全事件，确认系统目录篡改的可观测性	V-815		done	写入成功且零事件 ⇒ 结论必须靠「哈希基线 + 签名 + 时间窗」三条同时成立
+W156	IR-KIT	2026-10-30	打印驱动目录的模块加载可观测性：放入 DLL 再触发加载，回查 Sysmon ImageLoad	V-816		done	EID 7 命中且带加载路径；批量确认「该路径加载」本身不判恶，须叠签名状态
+W157	IR-KIT	2026-10-30	Sysmon 规则三处「配置回显成功但事件为 0」实测：多条件默认与、过滤字段名、lsass 访问掩码误判	V-817		done	自检覆盖 EID 1/3/5/7/10/11/12/13；0x1400 属正常 WMI 查询，不可单独作判据
+W158	IR-KIT	2026-10-30	组策略首选项文件被读取时 5145 能否定位到具体文件与读取者（改用独立客户端，绕开双跳限制）	V-818		done	RelativeTargetName 精确到文件、IpAddress 定源、AccessMask 区分读写；与 V-111 一写一读互补
+W159	IR-KIT	2026-10-30	证书审计两层开关：auditpol 已开仍零事件，定位到 CA 自身配置项并用单变量验证因果	V-819		done	该项默认不存在 ⇒ 置位并重启服务后，同一签发动作立刻产生 4886/4887
+W160	IR-KIT	2026-10-30	证书型登录的事件形态：确认预认证类型取值，并订正「证书字段存在即命中」的错误写法	V-820		done	三处证书字段恒在、口令登录时为空 ⇒ 判据须为「类型=证书 且 序列号非空」
+W161	IR-KIT	2026-10-30	服务宿主进程形态：装 IIS 取 w3wp 的 EID1 全字段，确认工作进程身份不在 SYSTEM 名下	V-821		done	User=IIS APPPOOL\<池名>、IntegrityLevel=High、父 svchost -k iissvcs；按 SYSTEM 筛得假零
+W162	IR-KIT	2026-10-30	卸载终态：卸 Web-Server 后「立即回读 vs 重启后回读」对照，确认 restart_needed 的判定时机	V-822		done	卸载后 W3SVC 仍 Running、w3wp 仍在，重启后才复位；inetpub 运行期目录残留单独登记
+W163	IR-KIT	2026-10-30	UAC 字段校准：取 EID1 全部 23 个字段，确认无父进程完整性字段，并造出 medium 起点	V-823		done	EID1 无 ParentIntegrityLevel；runas /trustlevel 不降 IL；FilterAdministratorToken=1 且重新登录才得 Medium
+W164	IR-KIT	2026-10-30	UAC 同意侧实测：正常提权全时间线与 consent 存活四次对照，逐次记录操作者是否看到界面	V-824		done	四条含 77 ms 与 1,831 ms，方向相反 ⇒ 有无/时长/会话号三不可用；成因未定不作结论
+W165	IR-KIT	2026-10-30	session 0 对照：远程通道启动自动提权组件，观察是否出现高完整性同名实例	V-825		done	只有 Medium 无 High ⇒ 环境所致假零；UAC 类实验必须在交互会话做
+W166	IR-KIT	2026-10-30	UAC 绕过侧实测：免提示路径的完整时间线与派生链，事后回滚注册表与配置	V-826		done	全程 409 ms，LogonId 由 0x3ada4f 跳 0x3ada24 并派生命令解释器；载荷以 High 执行
+W167	IR-KIT	2026-10-30	Linux PATH 劫持机制对照四组 + 同名文件误报量化	V-827		done	sudo 与 sudo -E 均由 secure_path 覆盖；同名+可执行位+mtime 贴近四条全中而文件未被执行
+W168	IR-KIT	2026-10-30	Linux audit 可得性：execve 落点定位、无规则假零、目录规则失效、远程取数阻塞，事后 purge 复位	V-828	V-829	done	exe 是解释器、落点在 PATH[0]；auditctl -D 后服务仍 active 零新增；ausearch 须重定向 stdin
+W169	IR-KIT	2026-10-30	UAC 四条判据仪器化：写成可执行查询并在真机跑，量出条件 1 的假阳性率	V-830		done	6 小时窗口 12 组候选仅 3 组真提权（75% 假阳性）；加父 IL=Medium 后 3/3 全中、召回未损；时间跨度过滤无效
+W170	IR-KIT	2026-10-30	分组键对照：ParentProcessId vs ParentProcessGuid	V-831		done	PID 键 14 组 / GUID 键 12 组，被合并的 2 组均为 conhost（PID 6900、6452）；首版对照写成空检查（数分组键自己恒为 1）
+W171	IR-KIT	2026-10-30	webshell 打 w3wp 派生链：装 IIS+ASP.NET、传最小 aspx、8 条命令、采 EID1 与 access log	V-832	V-835	done	父三字段恒 -（10/10）且已排除权限因素；判据 A 8/8 全真 0 误报；ASP.NET 编译进程 10 分钟 11 条为误报分母；4688=No Auditing 整类未开；4104 不记 -Command
+W172	IR-KIT	2026-10-30	补测 w3wp 父字段四条边界：回收/闲置/洪水/并发 + Server 2022 对照 + POST 型 + 直接 powershell + Sysmon 状态与 PID 复用史	V-836	V-838	done	推翻上一版『恒为 -』：11/12 实例完整（Server 2022 27/27）；强相关变量＝PID 复用间隔 8.4s vs ≥693s；POST 命令原文丢失且默认无 sc-bytes；access log 有写盘延迟
+W173	IR-KIT	2026-10-30	验证 v2.9.112 判据 A 在多池/回收/自定义池标识三种现场下的命中：建 ShellPool(8081) + CustomIdPool(8082, SpecificUser)，三池各打命令，四种判据写法对照	V-839	V-841	done	回收后 0/8（100% 假零）· 多池 Select-First-1 只覆盖一个 · 窗口边界 GUID/PID 集合版 6/20 · 自定义池标识 User=CHILD\Administrator 漏 2 条（B: 14 vs 29）· 纯 ParentImage 版 10/10 全真 0 误报
+W174	IR-KIT	2026-10-31	Windows 非 IIS 容器实验：装 nginx 1.24 + PHP 8.1 NTS(php-cgi)，一句话探针跑 10 条命令；再装 Web-CGI + fastCgi 应用 + 处理器映射，建 PHPSite(8083)/PHPSite2(8084, PHPPool2)，发 120 次请求触发回收；三组判据对照	V-842	V-845	done	132 条 cmd 上：w3wp 原文判据 0 / 父字段缺失兜底 0 / 父进程集合 132 / php.exe CLI 1；nginx 侧父字段 10/10 完整；回收 3 实例 118 条事件缺失 0
+W175	IR-KIT	2026-10-31	两跳归因与窗口陷阱：按 ProcessGuid 精确 join 父事件；45 秒窗口内建索引 vs 不限时间；两站点两池归因对照	V-846	V-846	done	窗口内 join 1/5，按 Guid 查 5/5 与 6/6（6 条父事件全早于窗口起点）；8083→DefaultAppPool / 8084→PHPPool2 可分；第一版用 -like *guid* 命中子事件自己（空检查）
+W176	IR-KIT	2026-10-31	IIS 访问日志与事件日志时间基准对拍：同一请求取 Sysmon TimeCreated / UtcTime / W3C 行首三方对比	V-847	V-847	done	VM 时区 +08:00；Sysmon 09:51:07 本地 / 01:51:07 UTC；IIS 日志 01:51:07 UTC ⇒ 差 8 小时
+W177	IR-KIT	2026-10-31	Linux php-fpm webshell 执行侧：nginx+php8.1-fpm+auditd 现场，经一句话探针跑命令；命令在跑/结束两时点对六个面取证	V-848	V-849	done	在跑时 ps 可见 sh -c sleep 12（父=fpm worker 8648）；结束后 ps/who/last/history/journald 全 0，只剩 audit 与 access log；exe=/bin/sh 恒 0、exe=dash 234、comm=sh 22
+W178	IR-KIT	2026-10-31	auid 维度与参数编码定点实测：五类命令走 webshell 取 (auid,uid) 分布；七类参数判明文/hex 形态	V-850	V-851	done	auid=unset∧uid=33 17 条（13 sh + 4 子进程），comm=sh∧uid=33∧auid=unset 9/9；sudo -u www-data 是 auid=0 被排除；200 字符明文、id -x 转 hex ⇒ 规则是含空格
+W179	IR-KIT	2026-10-31	自污染与 fpm 日志对账：核对 hex 命中来源；用 fpm access log 的 pid= 与 audit ppid= 对接；复位 VM1 现场	V-852	V-853	done	hex 命中里的 1 条是 grep 自己的 execve；fpm pid=8648 == audit ppid=8648；VM1 站点/池/映射/目录/进程全复位，Web-CGI 卸载待重启收尾
+W180	IR-KIT	2026-10-31	Tomcat 容器实验：装 OpenJDK 17 + Tomcat 9（控制台方式），JSP 探针跑 10 条命令（5 直接 exec / 5 经 cmd），回读 EID1 全字段；再测归因锚点与重启后形态；VM1 全复位	V-854	V-856	done	集合 {w3wp,php-cgi} 命中 0 / java.exe 10-10；16 条 java 子进程里 cmd 只 7 条（漏 56%）；锚点 -Dcatalina.base="C:\tomcat"；重启后 PID 3480→5712、GUID 换新、父字段 0 缺失
+W181	IR-KIT	2026-10-31	ASPX 三种派生写法对照：同一探针 cmd / Process.Start(FileName=程序) / Process.Start(程序) 各打一遍，回读 EID1 与父链；删除探针并回读	V-857	V-857	done	窗口内父=w3wp 4 条里 cmd 只 2 条（漏 50%）；5 分钟 8 条 whoami.exe：5 条父=w3wp、3 条父=cmd；ShellExecute 支页面 200 但无 stdout ⇒ 判据删除 Image 条件
+W182	IR-KIT	2026-10-31	PHP 四种执行形态对照：重装 nginx+php-cgi，同一探针按 system / exec / proc_open(数组) / proc_open(串) 各打，回读 EID1 父链；删除现场并回读	V-858	V-858	done	system/exec/proc_open(串) 出 cmd.exe /s /c；proc_open(数组) 直接起 whoami.exe/ipconfig.exe；6 条里 cmd 4 条（漏 33%）
+W183	IR-KIT	2026-10-31	容器子进程基线：三类容器同时在线空转 12 分钟采样，再跑一组正常运维动作（正常 aspx 编译/访问/应用池回收/nginx reload/php-cgi 重启/Tomcat 重启）后采样	V-859	V-859	done	空转：w3wp/php-cgi/java/nginx 派生全 0，窗口 EID1 11 条（0.9/分）；运维 28 秒：只派生 csc.exe / conhost.exe / 同容器进程，命令类工具 0 次 ⇒ 白名单法；与前三轮 webshell 派生物零交集
+W184	IR-KIT	2026-10-31	核对取证通道自污染：窗口内我方执行通道产生的命令类事件是否会被"父=容器"判据误收	V-860	V-860	done	4 条命令类事件（cmd 父=vmtoolsd、powershell 父=cmd）父都不是容器 ⇒ 按父筛一条不进；自污染不需额外排除规则
+W185	IR-KIT	2026-10-31	核查「容器子进程基线要采多久」：查 NIST SP 800-137 原文 + 微软 Defender for Identity 学习期 + 已发表溯源检测研究的训练窗口，并推导零事件的 95% 置信上界	V-861	V-861	done	NIST 800-137 第 12 页「频次非静态、非统一」；微软学习期 5 天/8 天/15 天/1 周/4 周/1 个月/30 天；arXiv 2307.08349 生产数据 5 天（前 3 天训练）⇒ λ≤3/T：12 分钟 0 条只等于 <15 次/小时，24 小时 <3 次/天，<1 次/天 需 3 天；V-859 原句「静默」已降级为上界
+W186	IR-KIT	2026-10-31	给结构门禁加第 ⑤ 项：连续两个相同块 ⇒ FAIL（BLOCK_DUP），并在真实长文档上做破坏测试	V-862	V-862	done	seam_check.py 新增 BLOCK_DUP；自证 5 坏样本全抓 + 5 好样本全放行（含相同示例代码/相邻分隔线）；真实文件插入一份重复块 ⇒ rc=2 定位 L69/L79，原文件 rc=0；包内 61 文件扫描 0 误报
+W187	IR-KIT	2026-10-31	PHP 七种起子进程方式实测（一个探针七个 mode），并顺带把 VM1 做成重启自愈（ONSTART + 每 10 分钟 Ensure）	V-863	V-863	done	7 条命中：cmd.exe 4 / whoami.exe 3 ⇒ 漏 43%；proc_open("串",bypass_shell=>true) 不经 shell，推翻 v117 边界「预期经 shell」；探针已删；容器被杀后由 SYSTEM 任务 5 秒拉起，重启后 ONSTART 0x0 且四入口 200
+W188	IR-KIT	2026-11-01	核查「数据源决定能查什么」是否已有覆盖（伙伴指出明文/POST/加密三条路），确认 A299⑤ / V-313 / V-315 / V-317 / A280 / A291 已覆盖，仅补入口与顺序纪律	V-864	V-864	done	结论：四条路全有既有实测，本轮**无新增实测**；新增 V-864 + A305（索引型）+ 手册 §16.10；硬纪律「无数据源时禁止写未发现命令执行」
+W189	IR-KIT	2026-11-01	伙伴手动卸载 Sysmon 后，做「无主机审计态」同批命令两态对照（GET 3 条 / POST 2 条），并测内存态、Prefetch、USN、4688	V-865	V-865	done	结论：GET 3/3 可还原、POST 2/5 彻底无痕；Prefetch 在 Server SKU 为空不能兜底；Sysmon64 是受保护服务（LaunchProtected=0x3）只能卸载不能停；实验期间采集已暂停并记 EXCLUDED，未污染基线 T
+W190	IR-KIT	2026-11-01	按伙伴指示转向 Linux/信创：在 VM3 落地并验收 auditd 规则集；在麒麟 V10 SP3 上实测 kysec 的拒绝/告警落点与 root 下 exec/kmod 行为	V-866	V-867	done	结论：kysec 拦截记录在 audit 的 type=KYSEC_MODIFY（本机 389 条全 res=warn，即只告警不拦），/var/log/kysec.log 只是 daemon 错误日志；auditd 规则集 38/38 生效，五个坑已固化进 apply.sh
+W191	IR-KIT	2026-11-01	伙伴指出「audit=0 已测过好几遍」后复盘：核实 9-13 实测，修正 v2.9.124 里两处过度概括（把已实测写成未测、把 kysec.log 说成只有 daemon 错误），并补编号 V-868	V-868	V-868	done	结论：audit=0 盲区 9-13 已测（fpro/ppro/kmod 零留痕、脚本类仍进 kysec.log、运行期不可补开）；根因是引用 A9 指针却没读它指向的正文，且只 grep 了两个文件没扫整个 references/
+W192	IR-KIT	2026-11-01	补完 permissive/enforcing 两态对照：找到正确开关命令、sysfs 直写与配置分叉、切换留痕事件 KYSEC_STATUS	V-869	V-869	done	结论：切换留痕可归因，但只在 audit（audit=0 时同样无痕）；两态"拦不拦"因本机无 deny 基线测不出
+W193	IR-KIT	2026-11-01	推进国产数据库：在麒麟上装 OceanBase CE 5.0.1 单机，实测 SQL 审计/GV$OB_SQL_AUDIT/落盘审计/登录日志四面	V-870	V-870	done	结论：SQL 审计默认开但只是内存环形缓冲（4509→457）；.aud 0 字节=未落盘；失败登录带 client_ip；日志噪声 110MB/数分钟
+W194	IR-KIT	2026-11-01	国产数据库第二块：在麒麟 V10 上装通 openGauss 6.0.6 单机，实测默认审计面、二进制落盘读法、DML 开关与防篡改列	V-871	V-871	done	结论：登录/失败登录/登出/用户级 DDL 默认记（失败登录带账号与来源），DML 与 SELECT 默认不记；审计落盘 0_adt 是二进制，grep/strings 恒 0 而 pg_query_audit() 同时刻 60+ 条；开 DML 必须 alter system set + reload，六种建策略写法全部无效；verify_result 的 null 不等于失败
+W195	IR-KIT	2026-11-01	追查「同软件换构建目标就装不上」的根因：量 ABI 版本矩阵，核实麒麟 V10 与 openEuler 的发行版关系	V-872	V-872	done	结论：24.03 构建需 GLIBC 2.29~2.38 六个版本、20.03 构建（2.28）装通；麒麟 glibc Vendor=KylinSoft、包后缀 .ky10、无 openEuler-release、有 kysec 自研件 ⇒ 同基线非同发行版；选包只能看 objdump -T 的符号版本，ldd 第一句报错常不是死因
+W196	IR-KIT	2026-11-02	补做「造一次真实 kysec 拒绝」：用 fpro readonly 与 ppro deny 分别触发文件保护与防杀死，逐条抓审计原文	V-873	V-873	done	结论：fpro 拒绝落 KYSEC_PROTECT（denied { write|unlink|setattr }），ppro 拒绝落 KYSEC_PPRO（kpid/kcomm + pid/comm + kill_sig + result=denied）；两者 res 均为 warn ⇒ res 不能判没拦（订正 V-866）；name 相对所在挂载点（/tmp、/boot 前缀被剥，/root 保留）
+W197	IR-KIT	2026-11-02	量审计留存窗口：统计五个 audit.log 的行数与时间跨度，实测记录速率，追查昨天 389 条 KYSEC 记录为何消失	V-874	V-874	done	结论：8MB×5≈161,479 行/40MB，空闲 1.8 条/秒≈25 小时，开机 3 分钟 1 万行；昨天的 389 条至今只剩 4 条，零报错 ⇒ 取证动作本身在挤掉证据，必须先整目录拷走；规则集需分档
+W198	IR-KIT	2026-11-02	补测 kysec 第四型：netctl 应用联网控制的拒绝面，用本地 HTTP 服务做严格阴阳对照	V-875	V-875	done	结论：拒绝落 type=KYSEC_NETCTL（{ denied } + path 完整 + reason=unauthorized + result=denied）；同一二进制只差策略 http 200/rc0 → 000/rc55 → 删除后恢复；netctl 删除用 -d（-c 不支持）；四种拒绝 res 全是 warn，fpro 的 name 相对挂载点而 netctl 的 path 完整
+W199	IR-KIT	2026-11-02	造 kysec 第五型拒绝：kmod 模块防卸载，dummy 模块阴阳对照，查持久化表结构与工具单查行为	V-876	V-876	done	结论：kmod 是「防卸载」不是防加载（modprobe 从不拦，上一版「未造出」是动作选错）；拒绝落 type=KYSEC_KMODULE { rmmod } + module_name + reason=protect list，rc 0→1→0；auditd 侧另有 syscall=176 success=no key=ir_module 独立记录；持久化在 whlist.db 的 kmod_list_kdk（kmod_whlist 是 INSTEAD OF INSERT 视图），解除后 status 置 0 但记录保留
+W200	IR-KIT	2026-11-02	核实 rmmod 失败的三种原因与预置保护的可验证性，复核 kysec_get kmod -n 的单查行为	V-877	V-877	done	结论：三种失败 rc 全是 1（Operation not permitted / is in use / not currently loaded），退出码无区分力；预置 6 条保护全被引用计数占住，rmmod 恒得 is in use，到不了 kysec ⇒ 拿它们验证是假阳性；kysec_get kmod -n x_tables 报「模块名称错误」但列表与库都有 ⇒ 单查报错不是无保护
+W201	IR-KIT	2026-11-02	做等保 2.0 三级控制项到取证判据的映射文档：核对条款编号口径、盘清包内落点、标出纸面与现场的落差	A313	A313	done	结论：GB/T 22239-2019 条款号存在 8.1.4 与 8.4 两套编法且互相矛盾 ⇒ 锚点改用控制项语义不写死编号；三档 A/B/C 口径，铁律是 A 档只答事实不答达标；真正能打的是安全计算环境与事件处置；三处硬落差（审计留存 25h 且取证自污染、数据库 DML 默认不记、audit=0 零留痕）是本文件唯一不可替代的部分
+W202	IR-KIT	2026-11-02	核实 kysec netctl 的真实拦截面：把 connect / send / UDP sendto / 回环拆开做阴阳对照，并排除「记录数与拒绝次数」的自我污染	V-878	V-878	done	结论：connect 从不被拒、拦点在 send（EPERM 13）；udp_sendto 与纯端口扫描零拦截零记录、回环放行且零记录；策略按路径匹配，改名即绕；不联网进程零记录，「每次 +1」实为我自己的 grep 写进审计
+W203	IR-KIT	2026-11-02	核实 kysec_set kmod 的 -f 与 -n 语义、未加载时的行为、以及保护状态的可验证性	V-879	V-879	done	结论：-f 只是把 ko 路径解析成模块名，与 -n 等价且都要求模块已加载；未加载时 set 返回 0 却空转；kysec_get 读库不代表内核生效；写库 status=1 + 重启 kysec-sync-early 即生效且无 kysec_set 日志
+W204	IR-KIT	2026-11-02	核实 openEuler 24.03 默认 auditd 是否真的在记录命令执行（三件套对照）	V-880	V-880	done	结论：服务 active/enabled、enabled=1，但 rules.d 为空、auditctl -l 只有 No rules ⇒ 命令执行零留痕（0/+18/0）；auditctl -l | wc -l 恒>=1 不可作判据；标记串 grep 会把自己数进去（1 条数成 8 条）
+W205	IR-KIT	2026-11-02	排查 ausearch/aureport 在 SSH 非交互执行下 20 秒零输出的原因	V-881	V-881	done	结论：不给 -if 且 stdin 是管道时改为读 stdin 死等；-if 或 < /dev/null 均秒回且字节数一致；「活动日志被追加导致卡死」的初版归因被 -if 活动文件这条对照推翻
+W206	IR-KIT	2026-11-02	核实 SELinux Enforcing 与 Permissive 对同一越权读取的差别	V-882	V-882	done	结论：Enforcing 只出 1 条 entrypoint（rc=126，进程没起来）；Permissive 下 rc=0 读出 shadow 哈希 609 字节、4 条 AVC 全 permissive=1；runcon -t 不带 -u/-r 时 rc=125 是假阳性拦截（零 AVC）
+W207	IR-KIT	2026-11-02	核实 auditctl -e 0 关审计是否留痕、以及恢复是否留痕	V-883	V-883	done	结论：-e 0 必写 CONFIG_CHANGE audit_enabled=0 old=1；关闭期间零记录、行数差 0；-e 1 恢复不写记录；systemctl stop auditd 被 RefuseManualStop 拒掉；默认 8MB x 5 = 40MB 留存窗口
+W208	IR-KIT	2026-11-02	核实 auditctl -e 2 到底锁什么、三种动作各自报什么错、怎么解锁	V-884	V-884	done	结论：置位留痕（audit_enabled=2 old=1）；加规则 rc=1、删规则/改档位 rc=255、restart rc=4；审计照常记（touch /etc/shadow 命中 +1）；只能重启解锁，重启后 enabled 回落 1；用 cat 测 wa 规则得到 1->1 是动作选错造成的假零
+W209	IR-KIT	2026-11-02	核实运行期加的规则重启是否还在、规则来源能否分辨	V-885	V-885	done	结论：rules.d 落盘不等于生效；augenrules --load 才加载；运行期规则重启即消失；开机加载的 add_rule 是 AUID=unset，人工加的是 AUID=root
+W210	IR-KIT	2026-11-02	核实 audit.log 被改名/截断/删除时 auditd 写哪里、证据能否抢救	V-886	V-886	done	结论：mv 后 fd 跟 inode 不新建文件；rm 后写 deleted inode、目录空但仍在记、kill -HUP 不重建；cp /proc/<pid>/fd/5 救回 159199 B / 711 行（含删除之后的记录）；重启即永久丢失
+W211	IR-KIT	2026-11-02	排查 grep 统计 audit.log 与 awk/ausearch 不一致（110 vs 118）	V-887	V-887	done	结论：format=enriched 的 0x1D 让文件被判 binary，grep 不带 -a 少算 7.3%；活文件同一口径 1 秒内 104->108；必须先 cp 快照再数
+W212	IR-KIT	2026-11-02	核实 openEuler 默认 IMA 是否真在度量、violations=0 能否当清白	V-888	V-888	done	结论：policy 为空、度量仅 1 条 boot_aggregate 且哈希全零、无 TPM；执行新二进制不产生度量；violations=0 是「没有策略所以没有违例」的假绿
+W213	IR-KIT	2026-11-02	核实给 audit.log 自己加 watch 能否抓到截断/改名/删除，以及记录写到哪里	V-889	V-889	done	结论：三种破坏各留 1 条但落三处（截断→新文件开头、改名→改名后路径、删除→已删除 inode）；文件 watch 对 rm 恒 +0，必须 watch 父目录；-W 后不能带 -w；enriched 下 nametype 要按 msg id 关联；加 watch 不自指风暴
+W214	IR-KIT	2026-11-02	核实 audit.log 被删后有没有第二份副本（syslog 插件/journald/messages）	V-890	V-890	done	结论：plugins.d 只有 af_unix(active=no)、无 syslog.conf；journal _TRANSPORT=audit 0 条；messages/secure 0 条；space_left_action=SYSLOG 只是告警不是转发 ⇒ 唯一副本在已删除 inode，判据看 readlink fd 与 pos
+W215	IR-KIT	2026-11-02	核实 -e 2 写进 rules.d 是否开机即锁、锁后失败的篡改会不会留痕	V-891	V-891	done	结论：uptime 20s 时 enabled 已是 2；加规则 rc=1、-D 与 -e 改档位 rc=255、restart rc=4；审计照常记；失败的 -D 留 op=remove_rule res=0；开机锁 AUID=unset 与人工锁 AUID=root 可判
+W216	IR-KIT	2026-11-02	排查 -e 2 写在 rules.d 第一行为何后面规则仍加载成功	V-892	V-892	done	结论：augenrules 第 90 行把 -e 抽出来挪到最后一行；auditctl -R 逐行立即生效、rc=1 零输出、后续规则静默丢弃；msg id 顺序 add_rule:5 -> -e 2:7 为证
+W217	IR-KIT	2026-11-02	核实 IMA 策略能否运行期注入、能否追加、重启是否保留、变更有无痕迹	V-893	V-893	done	结论：写 policy 文件 rc=0 不用重启（度量 1->12 立即补测）；二次写 Device or resource busy；重启后 0 行但INTEGRITY_POLICY_RULE 记录还在；写入 func=FILE_MMAP 回读成 MMAP_CHECK
+W218	IR-KIT	2026-11-02	核实 IMA appraise 是否真拦、violations=0 能否证明没拦、binary 文件 0 字节是否等于没度量	V-894	V-894	done	结论：fowner 限定后读该文件 EACCES、其它不受影响，证据是 INTEGRITY_DATA op=appraise_data cause=IMA-signature-required；violations 不统计 appraise 拒绝仍是 0；binary_runtime_measurements stat 为 0 B 而 ascii 有数百条
+W219	IR-KIT	2026-11-02	核实"空转基线"里采集器自身有没有在动被测对象，以及为什么计数看不出来	V-895	V-895	done	结论：Ensure 每 10 分钟跑 run_start.cmd，start_containers.ps1 第 4 段无条件预热 4 个 URL；boot.log HTTP200 累计 216 = 54 轮 > 42 个窗口 ⇒ 无一窗口零活动；但判据锚在 ParentImage，预热的父进程是 powershell ⇒ container_children 不加，故口径 A 成立、口径 B 不成立；阴阳对照 -NoWarm +0 / run_start +4；修法加 -NoWarm 开关，Boot 保留预热
+W220	IR-KIT	2026-11-02	核实 LastRunTime 与 LastTaskResult 能否直接判"任务跑失败"	V-896	V-896	done	结论：LastRun=11:18:18 + 0x800710E0 实为开机后调度器处理 09:05 那一拍被拒；LastRunTime 是调度器处理时刻，可在任务未启动时更新；判跑失败看 id=201/102，错过计划看 id=153；StartWhenAvailable 日任务 True、分钟级 False
+W221	IR-KIT	2026-11-02	核实「auditctl -e 0 之后 kysec 拒绝还留不留痕」，以及它与引导参数 audit=0 是不是一回事	V-897	V-897	done	结论：两轮实测记录时刻均晚于 -e 0 生效时刻（1793592177.292 vs 1793592177.264；1793592361.203），audit.log 23→33 / 24→26，journal 同步；V-866 的零留痕属引导参数路径（子系统不初始化）⇒ 两条路径不等价，判有无记录只认行数不认 enabled
+W222	IR-KIT	2026-11-02	核实「把 auditd 停掉是不是就查不到拒绝」，以及停掉期间的事件会不会事后回填	V-898	V-898	done	结论：systemd-journald-audit.socket 自持 audit netlink（Listen: audit 1）+ rsyslog imjournal ⇒ 停 auditd 后 audit.log 0 行、dmesg 0 行（假零），但 journal 10 行 / messages 9 行含完整 name=；重启后 audit.log 仍 0 条，永不回填；DAEMON_END op=terminate + systemd Stopped Security Auditing Service 两个来源可反查「被停过」；与 openEuler（V-890 无旁路）结论相反
+W223	IR-KIT	2026-11-02	核实 kmod 拒绝记录除了 audit.log 还落在哪，以及 -n 报模块名错误的真因	V-899	V-899	done	结论：同一次 rmmod 拒绝，audit.log 有 KYSEC_KMODULE、dmesg 有 printk「rmmod not allowed」⇒ 双通道；同机 fpro 拒绝只进 audit.log（dmesg 0）⇒ dmesg 有无 kysec 记录不能当统一判据；-n 报「模块名称错误」真因是设置时模块未加载（先 modprobe 再 -n 即 rc=0 生效），-f 只是替代路径，两条都 rc=0；首轮曾误判为「必须用 -f」，靠回归已存在的 V-876 才发现
+W224	IR-KIT	2026-11-02	把 kysec 事件类型清单与数字号查全，确认哪些真能触发	V-900	V-900	done	结论：audit.h 给 1168 + 1450~1458 共 9 个；包内已有 PROTECT/PPRO/NETCTL/KMODULE/MODIFY/STATUS 六个名字，缺的是数字号这一层（全包此前无 1450~1458 记载，而 printk 打数字）；VERIFY/PBLK/AVC 三型包内从未出现且本机 0 条；pblk 有号无入口（kysec_set 只 5 子命令）；exectl 标记后 root 执行仍零事件；首轮误写成「包内只记 4 个、漏了 KMODULE」，已订正
+W225	IR-KIT	2026-11-02	核实 kysec_set 的返回值能不能用来判成败	V-901	V-901	done	结论：两例 rc=0 但值没变（kmod -n 报模块名错误、exectl -v none 报无效参数仍 trusted）；清零须 -c；判据改为「必须读回 kysec_get」，rc 只用来判参数形态
+W226	IR-KIT	2026-11-02	核实 auditd 被强杀与正常停止在 audit.log 上能不能分开	V-902	V-902	done	结论：systemctl stop 必写 DAEMON_END op=terminate；kill -9 不写（SIGKILL 无收尾）⇒ DAEMON_END 的缺失是「被强杀」的签名而非「没停过」；三种停止都会补 DAEMON_START，START−END 差额=非正常退出次数（实测 END=5/START=6，与一次强杀对应）；code=killed 只在 journal，永不在 audit.log
+W227	IR-KIT	2026-11-02	量 kill -9 造成的审计真空有多长，以及 stop 之后内核还开不开审计	V-903	V-903	done	结论：Restart=on-failure + RestartUSec=100ms + RestartPreventExitStatus=2 4 6 ⇒ kill -9 后新 pid 0.153s 出现、NRestarts=1；systemctl stop 后 8 秒仍无 pid（正常退出不触发 on-failure）；stop 后 auditctl -s = enabled 1 + pid 0 ⇒ 判审计是否被中断看 pid 不看 enabled
+W228	IR-KIT	2026-11-02	查清「数 DAEMON_* 条数」时自己那条 grep 会不会被数进去	V-904	V-904	done	结论：execve 审计记录 a2="type=DAEMON_END" 这个 argv 字面 ⇒ 宽匹配 DAEMON_END 5→8(+60%)、DAEMON_START 6→11(+83%)；规避=行首锚 ^type= + DAEMON[_]END 双保险；本轮首测因此误得「kill -9 也写 DAEMON_END」，那 +1 全是自己的命令行；同族第二次命中（第一次 KYSEC_PROTECT）
+W229	IR-KIT	2026-11-02	算清审计日志的真实留存窗口，确认为什么不能用一个恒定速率	V-905	V-905	done	结论：同机静置三次测出 116/348/181 B/s（测量自己在写被测介质）；180s 窗口 32668B/28 事件/19 个 EXECVE ⇒ 每事件 1166B·5 行、自造占 68%；40MB≈35971 事件；口径改为「每事件字节 × 现场事件率」两步；判丢记录读 auditctl -s 的 lost/backlog（内核计数器不被污染）
+W230	IR-KIT	2026-11-02	核实「静置窗口」里除我之外还有谁在写审计	V-906	V-906	done	结论：180s 内 9 个非自造事件＝sysstat-collect（周期）+ kylin-kms-activation res=failed（厂商服务反复失败）+ user@0 / user-runtime-dir@0 成对 START/STOP（★取证者自己的 SSH 会话边界）⇒ 不区分会把「我来过」读成「有人登录过」；auid=4294967295 是非登录会话
+W231	IR-KIT	2026-11-02	查清 DAEMON_END 的 pid 字段到底指谁（此前按常量 1 记）	V-907	V-907	done	结论：pid=发起 terminate 的进程（systemctl=1 / kill -TERM=发信号的 shell 24123）；该 pid 可在同一 audit.log 里 ausearch -p 反查到 sh /tmp/_kx70_term.sh；★但 kill 是 shell 内建不产生 EXECVE（a0="kill" 零命中），只能查到哪个 shell、查不到哪条命令；对照 auditctl -D 有 EXECVE 直接可读
+W232	IR-KIT	2026-11-02	比较 SIGTERM 与 SIGKILL 谁把审计停得更久	V-908	V-908	done	结论：kill -TERM 后 5s 仍 inactive/MainPID=0 且不自愈（exit 0=Succeeded ⇒ Restart=on-failure 不触发）；kill -9 反而 0.325s 被拉起；restart 真空 0.048~0.059s；★反直觉：想长期关审计 kill -9 是错的选择，而 SIGTERM 会留可归因的 DAEMON_END
+W233	IR-KIT	2026-11-02	核实「改完 rules.d 重启 auditd 让规则生效」这条现场常规动作	V-909	V-909	done	结论：不成立。audit.rules(43行)不含 -D ⇒ 逐条 add 撞第一条重复即 Rule exists 并在第6行中止，其后37条全跳过；两向实测：运行期 -w 加的规则 restart 后仍在(38→38)、-W 删的 /etc/passwd 不回(37→37)；ExecStartPost 的 - 前缀吞掉失败、systemd 照显 Started；唯一有效路径 auditctl -D && -R
+W234	IR-KIT	2026-11-02	测清 auditctl -D 本身留不留痕、以及停服后再清规则的结果	V-910	V-910	done	结论：auditd 活着时 -D 留 37 条 CONFIG_CHANGE op=remove_rule（同秒、带 key/auid/ses，判据是批量性）；stop 后 -D 则 audit.log 的 remove_rule=0、dmesg 的 CONFIG_CHANGE 全量=0（type=1305 不进 printk 旁路）；start 后新增 41 条全是 add_rule，remove_rule 零回填 ⇒ 停服+清规则=完整抹除
+W235	IR-KIT	2026-11-02	查清这台麒麟的 journal 到底存在哪、能活多久	V-911	V-911	done	结论：journald.conf 只有空 [Journal] 段、Storage 未配(默认auto)、/var/log/journal 不存在 ⇒ volatile，114M 全在 tmpfs /run，重启即灭；mkdir + 重启 ⇒ 翻到磁盘 flush 130965条/2.07s/120M 且 journald 自留痕于 messages；反向 rm 后 120M→8M 永久消失；★journal 灭≠灭迹，messages 仍留同期 12/14 条 ⇒ 寿命 messages(归档50天)>audit.log>journal
+W236	IR-KIT	2026-11-02	复核「规则数」这个数本身是怎么数出来的	V-912	V-912	done	结论：auditctl -l 在零规则时输出字面 No rules ⇒ wc -l 得 1，判有无规则恒为真，须改 grep -c "^-"；同族第二处：auditctl -l 与 rules.d 直接 diff 会因顺序不同误报 2 行；★kauditd_printk_skb: N callbacks suppressed（实测22）是停服期丢事件量的内核自数刻度，可与「每事件字节×事件率」互校
+W237	IR-KIT	2026-11-02	查清「一次 SSH 登录到底留几条记录」	V-913	V-913	done	结论：交互登录 10 条（AUTH/ACCT/CRED_ACQx2/START-PAM/LOGIN/START-login/END-login/LOGOUT/END-PAM/CRED_DISP）；USER_START 是 PAM:session_open(47) 与 op=login(25) 两条链相加=70，直接数会翻倍；唯一可信计数是 USER_LOGIN（与 LOGOUT/START-login/END-login 严格 25/25/25/25）；但 USER_LOGIN 分不出交互与非交互，唯一区分是 terminal=/dev/pts/N vs ssh；CRED_ACQ 每条登录 2 条而 CRED_DISP 1 条，差值不是未正常结束
+W238	IR-KIT	2026-11-02	确认 su/sudo 会不会新开 ses、以及 USER_CMD 怎么读	V-914	V-914	done	结论：su 与 sudo 全程沿用父会话 ses=236 不变 => ses 是登录会话不是身份切换，区分身份看 acct（当前）/auid（原始，仍为 0）；USER_CMD 的 cmd= 是 hex（6964202D756E=id -un）=> grep 命令文本恒零必须解码；sudo 用 CRED_REFR 不用 CRED_ACQ => 靠 CRED_ACQ 数提权会整条漏掉 sudo；两者都不产生 op=login 链
+W239	IR-KIT	2026-11-02	复核「journalctl --vacuum 清 journal」与 Storage 的真实语义	V-915	V-915	done	结论：--vacuum-size/files/time 三法在 active journal 上全部 freed 0B（只删 archived）=> 必须先 --rotate（/run 文件数 1->2，之后真删 8.0M）；Storage=volatile 显式值压过 /var/log/journal 目录存在；反向 auto + 目录存在 => restart systemd-journald 即迁盘不必重启系统；--disk-usage 是文件大小(40.0M)不是文本量(8.0M)，差 5 倍；audit.log 留存上限 num_logs5 x max_log_file8 = 40MB/5 段（实测真轮转过）
+W240	IR-KIT	2026-11-02	验 imjournal 停掉后 messages 能否接上、会不会断层	V-916	V-916	done	结论：完整回填。停 rsyslog 期间 messages 0 / journal 1，启后 messages 1；全量对账 journal 18 = messages 18 差额 0；--rotate 不造成断层；四档 priority 全进；关键量化：messages 的 90,507/101,067 = 89.6% 就是 audit 事件（journald-audit.socket->journal->imjournal）=> 去 messages 找 audit 等于去 journal 找；另有两次自污染：logger 标记进 EXECVE a2=（第四次）、正则写成 IRMK: 而实际是 IRMK[pid]:（第五次假零），宽窄口径差 220%
+W241	IR-KIT	2026-11-02	补 V-884 的缺口：immutable 下失败动作留不留痕	V-917	V-917	done	结论：留痕但形态会骗人。失败记录是 CONFIG_CHANGE + 目标值 + old= + res=0 且不带任何 op=；-e 2 成功=audit_enabled=2 old=1 res=1；-D 失败(rc=255)=pid=.. audit_enabled=2 res=0；-e 1 解锁失败=audit_enabled=1 old=2 res=0；全程 op=remove_rule/add_rule/set 均 +0 => 按 op= 数会得假零，须按 res=0 数（19/405）；-W 在麒麟 rc=0 但什么都没做（openEuler 是 rc=1）=> 退出码不可跨发行版引用；-e 2 无运行期解药只能重启
+W242	IR-KIT	2026-11-02	测 format=RAW 的每事件字节，并查清改配置失败为何静默	V-918	V-918	done	结论：键名是 log_format 不是 format，写错 => status=6/NOTCONFIGURED 起不来，而 enabled=1 + auditctl -l 37 条 + pgrep kauditd 三者全绿（kauditd 是内核线程）=> 判死活只看 audit.log 是否增长；RestartPreventExitStatus=2 4 6 含 6 => 配置错误不自动重启；碰 start limit 后须 reset-failed；DAEMON_START 自带 format=enriched|raw => 同一份 log 可两格式、有分界点；msg 序号重启后重置（8659->426）判时序只能用时间戳；RAW 也含 0x1D（订正 V-887）；ENRICHED 1111 B/事件 vs RAW 920 B/事件省 18%，40MB 分别 37752/45590 事件
+W243	IR-KIT	2026-11-02	核 IMA measure 策略会不会自激灌满审计日志	V-919	V-919	done	结论：不会。type=1800~1806 全量零，measure 输出只进内存 ascii_runtime_measurements；measurement 是每文件首次一次（50 次 /bin/true 只 +2 条，后续命中缓存）不线性增长；policy 文件的存亡=策略是否已固化（写入成功后文件本身消失 stat ENOENT，policy_digest 也无）=> 只能写一次精确化为写完就没了；重启后 policy 重现 0 字节、measurement 从 426 降到 1 行；violations 内容就是一行 0 不能当没拦的证据
+W244	IR-KIT	2026-11-02	查清 0x1D 到底属于哪种日志格式	V-920	V-920	done	结论：0x1D 是 ENRICHED 的解释段分隔符，RAW 零命中。成对对照（/etc/profile.d 建临时文件再删）：PATH 记录 RAW cap_fver=0 结束、含 0x1D 0/2；ENRICHED 末尾是 0x1D + OUID=root OGID=root、2/2。全量 EXECVE 2500 条与 PROCTITLE 2731 条无一含 0x1D。每条 PATH ENRICHED 多 28 B。原假设「RAW 下 grep 因 0x1D 少算」不成立（按空格写的 grep 两种格式都命中）=> 上版「RAW 也含 0x1D」是混格式文件上做全文件统计的假象，判格式只认 DAEMON_START format=
+W245	IR-KIT	2026-11-02	测 imjournal 限速非 0 时突发会不会丢	V-921	V-921	done	结论：会，而且是整批全丢。systemd-cat 一次灌 300 条：Interval 0 时 journal +300 / messages +300；Interval 600 + Burst 50 时 journal +300 / messages +0，rsyslog 日志有 begin to drop messages due to rate-limiting。Burst=50 并没有放过前 50 条，一条都没过 => 不能按丢超出部分估算；现场配了限速时 messages 会一条不留而 journal 是全的，journal 有 messages 没有不等于有人清日志。回滚后 60/60 恢复
+W246	IR-KIT	2026-11-02	测 imuxsock 与 imjournal 并行会不会双写	V-922	V-922	done	结论：不双写。systemd-cat 发 20 条 => journal 20 / messages 20（相等即单写，2 倍才是双写）。判重复必须用同一 tag 的两个分母同时数，只数 messages 分不出单写与丢了一半。边界：只测 systemd-cat，logger 走 /dev/log 与 systemd-cat 混用未测
+W247	IR-KIT	2026-11-02	测同一 TCP 连接多会话时 USER_LOGOUT 怎么配对	V-923	V-923	done	结论：一个 Transport 开 3 个 session => USER_LOGIN 4 次但 ses 只有 35、USER_ACCT/CRED_ACQ 各 0；3 个独立连接 => ses 35/37/38/39 递增、USER_ACCT 3、CRED_ACQ 6，每连接一条完整 PAM:accounting->CRED_ACQ->PAM:session_open->CRED_ACQ->USER_LOGIN->USER_START(op=login)->USER_END->USER_LOGOUT->USER_END(session_close) 链。三套分母用错差 3~4 倍：几个人登进来用 USER_ACCT、开了几个会话用 USER_LOGIN、几次连接用 distinct ses（本例 0/4/1）；ses=4294967295 是未分配占位须排除
+W248	IR-KIT	2026-11-02	测 -e 2 下 auditctl -R 的真实文案	V-924	V-924	done	结论：三方全静默。rc=0、stdout/stderr 皆空、CONFIG_CHANGE 一条都没有，规则数 37 到 37 没变 => 加载规则文件这件事在 immutable 下无法从命令或日志反查，只能靠 auditctl -l 前后对比。失败可见性排序：-D/-e 1（rc=255 + 文案 + res=0 留痕）> -w（rc=0 但有 immutable mode 提示）> -R（三者皆无）。解药只有重启，-e 1 rc=255 被拒；重启后 enabled 1、规则 37 自动恢复
+W249	IR-KIT	2026-11-02	测 omm 到 root 方向的 su 与 sudo -i 是否等同 login 链	V-925	V-925	done	结论：su - 拿到 root shell 后执行的 id 记录为 auid=1000 uid=0 euid=0 ses=15 comm=id => 一条记录同时给出谁、以什么身份、哪个会话、做了什么；auid 非 0 且 euid=0 才是提权后执行。su - 产生完整 PAM 链但不产生 op=login 链，USER_LOGIN 只有 SSH 两条。ses 全程不变（与 V-914 一致，这次是非 root 起点）。sudo -n 报需要密码不能证明有 sudo 权限（sudo 验证密码前先要密码），本例 omm 不在 wheel、sudoers.d 空、实际无权限
+W250	IR-KIT	2026-11-02	测 appraise 的写入成本及其与 auditctl -D / 停服的叠加	V-926	V-926	done	结论：拦截面与留痕面分离。fowner 限定单文件后同一 cat 在四种状态都被拒（rc=1），但留痕不同：37 规则在 +4531B 有记录；auditctl -D（0 规则 auditd 在跑）+729B 照样写 INTEGRITY_DATA => 清规则挡不住 IMA 反取证无效；systemctl stop auditd（pid=0）+0 断（拦住照旧但没人写证据）；恢复后 +3750B。拦截记录 res 值跨发行版相反（麒麟 res=0 vs openEuler res=1，见 V-894）=> 按 res 判拦截会错，要按 op=appraise_data + cause=IMA-signature-required。写策略仅 1 条 INTEGRITY_STATUS op=policy_update，policy 写完即 ENOENT、重启重现 0B 且拦截解除；停服期 kauditd suppressed 62/55
+W251	IR-KIT	2026-11-02	把「零结果必须配覆盖率」从个案升成通用判据	V-927	V-927	done	结论：四道门。①观测对象（动作真产生可观测对象吗：touch /tmp/x 不触发 -w，没 PATH 记录）②判据自身（匹配式能命中已知样本吗：grep _kx94[_]raw 匹配 _kx94raw 差一个下划线、journalctl -t TAG 输出是 TAG[pid]:）③仪器覆盖（在这个位置睁眼吗：Sysmon FileCreate 是 include 白名单只含 Temp 与 Users/Public，webroot 一条不记，同刻同动作 Temp 2 条 vs webroot 0 条而目录 mtime 确实变过）④留痕面（看见了有人写下来吗：停 auditd 后 IMA 照样拒绝但 audit.log +0）。任一门未过只能写未监控不能写未发现。覆盖门最难自查（白名单藏在配置里不在日志里，只能读配置）；对象门最易被读成一致（两组都 0 时可能是两边都没产生，做对照前先证至少一组不为 0）。配套三层对照：阳性 15/15、特异性 3 条未误计、空转 14 窗口全 0，三者缺一不可
+W252	IR-KIT	2026-11-02	给「找东西没找到」这类零结果也立一套门	V-928	V-928	done	结论：四道门。位置（/var/log/journal 不存在而 journal 40.0M 在 /run/log/journal，volatile 模式）；名字（comm 有 15 字符上限，27 字符程序名 => ps -o comm 与 /proc/pid/comm 只留 _kx120_verylong，pgrep -x 完整名零命中而进程在跑，args/cmdline 才完整）；视角（nobody 读 600 文件得权限不够、读不存在文件得没有那个文件或目录，两种错误）；形态（ima/runtime_measurements_count stat 0 B 而 wc -l 1 行；policy 写完 ENOENT 是已固化的正常态）。最硬一条：2>/dev/null 把没权限洗成干净的空，find /root 的 stderr 是 find: /root: 权限不够，吞掉后与可读目录真没有输出完全一致且退出码同为 rc=1，stdout 与 rc 双双无法区分；grep -r 权限错误是 rc=2 而 find 是 rc=1（与没找到同码）=> 工具间退出码语义不同，用 find 必须保留 stderr 或先 test -r。另：glob 无匹配时不展开，ls *.txt 报没有那个文件或目录说的是带星号那个文件不是目标
+W253	IR-KIT	2026-11-02	把 V-928 的查找型门补到 Windows 侧并对照两侧错法	V-929	V-929	done	结论：Get-ChildItem -ErrorAction SilentlyContinue 就是 PowerShell 的 2>/dev/null —— 无权限目录 C:\System Volume Information 与可读目录真没有，输出同为 0 条（断言 A1 与 A3 同形=True），要 -ErrorAction Continue 才出 Access to the path is denied。退出码可区分性因工具而异：dir 两种空同码 rc=1（同 Linux find），where.exe 找到 rc=0 没找到 rc=1 可区分（同 Linux grep -r 的 0/1/2）。ProcessName 去掉 .exe 后缀：Get-Process -Name notepad 命中 1、-Name notepad.exe 命中 0；而 Linux 是 comm 截到 15 字符 => 同一个用全名查的习惯两侧错在相反方向（一边丢尾巴一边去后缀）。PowerShell 通配符无匹配返回空不报错，cmd dir 打印 File Not Found rc=1
+W254	IR-KIT	2026-11-02	查清「文件已删除」是否等于「数据不可得」	V-930	V-930	done	结论：不相等，两者可同时为真。进程持有句柄时删文件：ls 报 ENOENT；/proc/<pid>/fd/3 显示 -> /tmp/target (deleted)；cat /proc/<pid>/fd/3 读回完整内容 SECRET_PAYLOAD_KX132；cp 出来成功 21 B；lsof +L1 可见 tail 9390 root 3r REG ... (deleted)；df 持有期 +4KB 而进程退出后才释放 => 报数据已丢失之前先 lsof +L1，ls 的 ENOENT 只说明目录项没了；可直接从 fd 只读恢复不改动现场；删了文件但空间没降是正常现象不是删除失败
+W255	IR-KIT	2026-11-02	补 V-930 的 Windows 半区：删文件时句柄怎么表现	V-931	V-931	done	结论：与 Linux 相反。句柄 FileShare.Read（默认写法）时 Remove-Item FAIL，报 The process cannot access the file because it is being used by another process，文件原地不动、句柄仍可读 16 字节；只有句柄显式带 FileShare.Read|Delete 时删除成功、目录视角消失，而句柄仍可读（内容完整 Length 仍 16）。=> 「文件删了没有」两平台必须用不同判据：Linux 看 lsof +L1，Windows 看删除动作有没有报 sharing violation；Windows 上「文件不见了」反而是删除成功的信号
+W256	IR-KIT	2026-11-02	查 openfiles 能不能证明「没有进程持有文件」	V-932	V-932	done	结论：不能。未开 maintain objects list 全局标志时 openfiles /query /fo csv 报 rc=0 并打一行 INFO，却看不到任何本地打开的文件 => 结构性假零，要用必须 openfiles /local on 并重启。同一个实验还抓到：Get-ChildItem -Recurse -Filter ... -ErrorAction SilentlyContinue -ErrorVariable errs 得 errs.Count=0 => -ErrorVariable 被 SilentlyContinue 一起吞掉，想收错误必须 -ErrorAction Continue -ErrorVariable；这是 SilentlyContinue = 2>/dev/null 的加强版，连备份通道也一起关了
+W257	IR-KIT	2026-11-02	核算器自证为什么显示全 PASS 却有一道门没被验证	V-933	V-933	done	结论：顺带满足是假绿。真实数据里 15:36 窗口 container_children=15 本该被判据门剔除，实际被「窗口起点早于起算点」的对象门先剔了，自证打印 PASS 但原因栏写的是对象门 => 判据门在真实数据上从没执行过一次，等于恒真 return True。修法：逐门对因 + 合成用例（children=3 / eid1=0 / 47分钟非标 / 正常窗口作阳性对照）
+W258	IR-KIT	2026-11-02	Sysmon 补盲后重新起算，配置变更时刻怎么锚	V-934	V-934	done	结论：必须锚实际加载的那份。C:\IR\sysmon_lab.xml 1708 B mtime 10-30 是旧原件从未被覆盖，真正生效的是 C:\IR\sysmon_lab2.xml 2322 B mtime 2026-11-02 15:42:44 hash 4FDBCEB2。按前者起算会得出「今天没改配置」=> 起算点整体错位。判据=三锚对齐：运行态读 ConfigFile 路径 / 该文件 mtime / ConfigHash。附带：观测能力一变必须重新起算不能累加；指标变好先查分母（0.284/h 掺水 vs 2.996/h 只算变更后）
+W259	IR-KIT	2026-11-02	逐门对因的成本控制：规则链长了怎么不全量做	V-935	V-935	done	结论：分层。新增或被本版改动的规则必须逐门对因（构造样本+原因精确匹配），存量保持总判定但每 5 版抽一轮全量重校准；任一「总判定 PASS 但原因栏不符合预期」立即降级为全量对因。改动过的口径写死：断言/阈值/分支条件变了才算，注释与文案不算。分层不是省事：存量规则会被上游输入变化悄悄废掉，定期重校准对应「规则没坏但世界变了」
+W260	IR-KIT	2026-11-02	用户拿到包后能不能按文档里的命令找到判据	V-936	V-936	done	结论：不能，而且三重失效。判据总索引头部教跑 python <维护侧>/test_gate.py search，但该目录不在发布包内、该脚本没有 search 子命令、路径也不可达 => 使用者照做只得 argparse 报错，而文档读起来正常。判据：可执行指引发布前必须在干净环境实跑（脚本在包内/子命令存在/路径相对包根可达）。附带：表格产物要按语义校验不能数竖线——37 条结论后半被塞进环境列但竖线数恰好正确，数竖线 0 命中
+W261	IR-KIT	2026-11-02	用户只说现象（变卡/磁盘满）时能不能找到判据	V-937	V-937	done	结论：不能。5 个纯现象提问里 4 个首位命中无关（磁盘满了 -> AD CS 证书日志，服务器变卡 -> 建子域 SOP），原因是词汇零重叠而非排序差。修法：建现象词典 15 个现象 x 3~6 条判据 + 别名，命中别名先给现象直答。三条纪律：别名按真实口吻写并做单字虚词归一化（去掉「好几」会把上下文吃断）；同名别名让给更具体的；对不上就留空不硬凑。验收 30/30。附带修掉 178 条空结论（标题被【…】整块包裹，清洗时连正文一起删了）
+W262	IR-KIT	2026-11-02	E2E：造现场后查删除事件，前几条没看到就得判「没记录」吗	V-938	V-938	done	结论：不能，那是淹没型假零。EID23 近 1 小时 124 条，前 6 条全是 __PSScriptPolicyTest_* 系统噪声，目标文件被排到后面；逐条解析 TargetFilename 精确匹配后命中 1 条（19:49:56）。判据：事件量>50 时禁止用取最近 N 条下有没有的结论，必须按目标标识全量过滤；报告写未发现要同时给分母与过滤方式
+W263	IR-KIT	2026-11-02	E2E：脚本写 HKCU Run 键，Sysmon 却记成 HKU\.DEFAULT	V-939	V-939	done	结论：远程通道下 HKCU 指向不定。runProgramInGuest->cmd->powershell 写 HKCU Run，Sysmon EID13 记 HKU\.DEFAULT\...\Updater，而 Get-ItemProperty HKCU: 也读得到、whoami=child\administrator。判据：取证与清理都要同时查 HKCU 与 HKU\.DEFAULT/HKU\<SID>，以 Sysmon TargetObject 实际路径为准
+W264	IR-KIT	2026-11-02	E2E：加管理员组后 4732 = 0，是没审计还是没做成功	V-940	V-940	done	结论：操作没发生。用了 -ErrorAction SilentlyContinue，0 条 4732 被误读成审计没开；去掉静默后报 Add-LocalGroupMember FAILED: Group Administrators was not found（域成员机找不到本地组）。判据：看到 0 条先证明动作发生了再谈有没有被记录；执行后要查事件验证的动作一律 -ErrorAction Stop；不能用读得到推断写得进
+W265	IR-KIT	2026-11-03	openGauss 建了审计策略还是审不到 DML，是策略没用还是我语法写错了	V-941	V-941	done	结论：先错在语法，再确认策略确实不是闸门。\h create audit policy 有 4 处与解析器不符（ACCESS DML / PRIVILEGES DDL / CREATE..ENABLED / DML 组写 DELETE_P），十种写法里 4 种建不成；建成的 polenabled 默认就是 t，ALTER ENABLE 是空操作。参数 audit_dml_state=0 下，access all（10 类）+ 资源标签绑定 + 普通用户三种兜底全 0 条；参数置 1 后，有策略与无策略逐字相同（3 vs 3）。判据：先查参数；报策略无效前必须过三层排除（建成 / 已启用 / 有记录）
+W266	IR-KIT	2026-11-03	openGauss 审计里的口令脱敏到底覆盖到哪	V-942	V-942	done	结论：只覆盖 DDL 的 identified by 子句，且是定长 8 星（12 字符与 20 字符口令都是 8 个星，不泄漏长度）。DML 明细完全不脱敏：insert 里的 pwd=Secr3t!2026、update 里的 token=... 原文入审计 => 审计库本身是敏感数据，导出前要二次脱敏。附带：口令短于 password_min_length=8 的 create user 失败，审计侧不落 ddl_user，所以「没记录」可能等于「语句没成功」
+W267	IR-KIT	2026-11-03	按 login_failed 条数算爆破频率可靠吗	V-943	V-943	done	结论：不可靠，2 倍以上高估。一次 gsql 失败登录落 2 条（同秒，remote_port 34792/34808 说明是两次真实连接），交互式挂起等口令时观察到 6 条。正确口径＝同秒+同用户+同源 IP 聚成一组，或按 remote_port 去重。另：失败原因分两档（no password / authentication failed），但不区分用户是否存在，不能据此反推账号字典
+W268	IR-KIT	2026-11-03	审计记录被改了能不能发现，改回去还算不算没改过	V-944	V-944	done	结论：能发现，但只在有人看 verify_result 那一列时。等长改一个字符 => 该行 f；改回 => 回 t，没有篡改计数器，所以全 t 不等于没被改过。只影响被改那一行（非链式）。853 条里仅 476 条有校验，377 条该列为空（logout/internal_event/system_start），改它们连 f 都不会出现
+W269	IR-KIT	2026-11-03	删掉一条审计记录会不会留下痕迹	V-945	V-945	done	结论：完全静默。删中间一条完整记录（284B）后无报错、无缺号、其余 853 条全 t；索引表不存正文，产品自身没有恢复路径。发现删改只能靠离线核对文件条数与时间连续性。另：留存到期清理会正常删记录，与「被删」在查询侧不可区分
+W270	IR-KIT	2026-11-03	把审计文件移走再移回，能不能抹掉历史且不被发现	V-946	V-946	done	结论：能抹掉，且自动重建。mv 后查询立刻 0 条、无报错、服务不中断，系统自动新建 0_adt，首条 internal_event create a new audit file。唯一痕迹＝这条记录附近没有 system_start（正常启动两者同秒成对）。移回去也不恢复写入（写端绑 inode，新记录进孤儿 inode），必须重启
+W271	IR-KIT	2026-11-03	按案发时间窗查 openGauss 审计为什么全是空的	V-947	V-947	done	结论：假零。同一批记录 endTime 填案发时刻 => 0 条，填 now() 或当天末 => 905 条，两边都不报错；二分边界落在文件最后一次写入时刻。口径＝先 now() 拉全量再在结果里 between 过滤；重启后索引重建期同一窗口会 497/0 跳变，须连采 3 次取并集
+W272	IR-KIT	2026-11-03	审计文件什么时候换新的，换下来的文件去哪了	V-948	V-948	done	结论：两条闸门。时间轮转按整分钟切（interval=1 分钟时 10:14:00/10:15:00 这样切），改小参数对已有活动文件立即生效；大小轮转是写完超限才切，实测 1024kB 阈值切在 1,048,697 B（超 121 B）。新文件就在 pg_audit 根目录按 n_adt 递增，重启后延续编号（10→11）；done/ 全程为空，封口文件不归档；旧文件末尾没有任何封口记录
+W273	IR-KIT	2026-11-03	用 create a new audit file 判审计文件被动过为什么全是误报	V-949	V-949	done	结论：因为正常轮转也写这一条。本轮 24 次新文件创建全部以它开头，时间轮转和大小轮转同样没有配对的 system_start，默认配置每天误报一次。改判：看旧文件是否还在目录、编号是否连续；「最新记录时间停住」是轮转与移走共有，只有冻结且无后继文件才指向被动过。旧判据作废
+W274	IR-KIT	2026-11-03	删掉一份已封口的审计文件，查询侧能不能看出来	V-950	V-950	done	结论：SQL 侧看不出来（7389→3515 无报错），但 pg_log 有痕：一次查询留一行 could not open audit file 带绝对路径。没人查就没有这行，且是普通 LOG 可被清。移回即恢复，不需要重启、索引 mtime 未变，说明查询是扫文件不是查索引。封口文件可逆，活动文件不可逆（写端绑 inode）
+W275	IR-KIT	2026-11-03	轮转出来的历史文件改了还能不能发现	V-951	V-951	done	结论：能，规则和活动文件一样。在 1MB 封口文件里等长改 1 字节，该行 verify_result 翻 f，还原回 t。但同样只有带校验值的行才翻，且改回去就回 t，没有篡改计数器
+W276	IR-KIT	2026-11-03	把归档的审计文件放回原目录会发生什么	V-952	V-952	done	结论：追加不是覆盖。编号等于计数器下一个值时，轮转直接在它尾部续写，5 条变 14 条、首条时间不变、不告警不换名。后果是同一文件里出现两段不相邻的时间（10:17 与 10:26 中间空 9 分钟）。离线判据：单文件首末跨度明显大于轮转间隔且中间有洞即可疑
+W277	IR-KIT	2026-11-03	审计记录的校验值到底覆盖哪些记录	V-953	V-953	done	结论：按类型分档，不是全都覆盖。15 个文件 7628 条按记录头 fields 统计：fields=13 的 610 条（user_logout、session timeout、system startup/stop）一个校验值都没有，fields=15 的 7018 条（登录成功、登录失败、DDL、DML）全有。是 0% 和 100% 的干净切分。所以「改一行必翻 f」只对 fields=15 成立。失败登录带校验值，之前爆破计数那批记录行级完整性可自证；user_logout 不可自证，而它恰好是会话何时结束的唯一入库证据
+W278	IR-KIT	2026-11-03	用 sha_code is null 统计没有校验值的记录为什么是 0 行	V-954	V-954	done	结论：因为无值存的是字符串 null 而不是 SQL NULL。全库 7612 条时刻，sha_code is null 命中 0（假零，会得出全部有校验值），sha_code='null' 命中 602，verify_result is null 命中 602（布尔列才是真 NULL）。错在判据侧不在数据侧，查询不报错、返回 0 行看着很正常
+W279	IR-KIT	2026-11-03	改一条登出记录能不能被发现	V-955	V-955	done	结论：不能。user_logout 的 remote_port 45984 改成 45999，等长 5 字节、文件总长不变，结果 SQL 照常返回改后值、verify_result 仍为空（不是 f，是没有判据）、pg_log 零行。后果是按 thread_id+remote_port 配对时这次会话只剩登入没有登出。反取证成本就是改 5 个字节
+W280	IR-KIT	2026-11-03	改审计记录的时间戳会不会被校验出来	V-956	V-956	done	结论：不会，校验值不覆盖记录头 8 字节时间戳。只改 ts 加 1 秒，正文一字不动，verify_result 仍是 true，而且登出早于登入 1 秒系统不报异常。再把 ts 减 3601 秒移出所属文件的时间段，原窗口查 0 条、新窗口也查 0 条（新窗口不限条件有 4 条，说明不是没覆盖）。机制是先按索引选文件再按记录内 ts 过滤，所以移出文件时间段的记录对 SQL 彻底不可见，但字节仍在文件里、校验值也对得上
+W281	IR-KIT	2026-11-03	verify_result 是 f 的行还会不会被返回	V-957	V-957	done	结论：会。改 login_success 正文 omm→adm，该行 verify_result 变 f，但 SQL 照样把它返回，只是贴了标签不是拦截。所以只看 detail_info 不看 verify_result 的人读到的就是伪造值。f 改回 t 无残留、没有篡改计数器，所以 f 本身不能证明篡改发生过，只能说明此刻不一致
+W282	IR-KIT	2026-11-03	改记录头的字段数会不会被发现	V-958	V-958	done	结论：不会。把 login_success 的 fields 15 改成 13，SQL 里 type 列仍然显示 login_success（事件名来自正文），其余列不变，唯一变化是 verify_result 从 true 变空、sha_code 变字符串 null，pg_log 零行。改回 15 立刻恢复 true。两个字节就能让任意一条带校验值的记录退出校验，不需要伪造校验值
+W283	IR-KIT	2026-11-03	把无校验值的记录 fields 改成 15 会不会补算校验值	V-959	V-959	done	结论：不会。user_logout 的 fields 从 13 改成 15 后，同窗仍 20 条、10 条 true / 10 条空，一个都没变。校验值的有无由记录内数据决定，fields 只决定解析器读几个字段。两个方向都静默，不会触发任何完整性告警
+W284	IR-KIT	2026-11-03	改 flag 字段会发生什么	V-960	V-960	done	结论：该条记录直接查不到。一条带校验值的 login_success，flag 从 1 改成 0，同窗返回从 2 条变 1 条，消失的正是它，后续记录不受影响，pg_log 零行，verify_result 也不会变 f，文件总长不变。这是让一条记录不存在的最短路径：2 个字节、无告警、无计数
+W285	IR-KIT	2026-11-03	把 fields 改成未定义值会发生什么	V-961	V-961	done	结论：从这条起后续记录全部查不到。fields 15 改成 14 后同窗返回从 20 条变 2 条，文件大小和字节都不变，客户端无任何提示，pg_log 只有一行 invalid data in audit file。与删文件不同，这种情况不产生 could not open audit file，靠每查一次留一行的判据抓不到
+W286	IR-KIT	2026-11-03	改记录长度字段会怎样，封存文件和活动文件一样吗	V-962	V-962	done	结论：不一样，而且活动文件更严重。封存文件 12_adt 改小长度后同窗 20 条变 2 条、pg_log 一行、文件本身不变、改回就恢复；活动文件 14_adt 改小后客户端收到 WARNING audit file num 14 is corrupted，随后文件被就地重建，10 条 2339 字节变成 2 条 447 字节，首条时间戳等于发起查询那一刻，前 10 条永久消失。日志里没有任何重建或截断的记录
+W287	IR-KIT	2026-11-03	审计文件保留时间参数调小会不会删文件	V-963	V-963	done	结论：不会。remain_time 设成 1 分钟、空间上限保持默认 1GB，95 秒内文件从 15 个增到 17 个，一个都没删，done 目录始终为空。留存时间不是定时清理的定时器，它只回答哪些文件允许被删，什么时候删由空间是否超限决定
+W288	IR-KIT	2026-11-03	空间上限调小之后会发生什么	V-964	V-964	done	结论：逐条删，连正在写的活动文件一起删。设成 1024KB 后 pg_log 每 10 秒出现一对 WARNING，内容是 total space 10MB exceed guc parameter 1024KB 和 pg_audit/16_adt。先删活动文件 16_adt，再删 0_adt 和 1_adt，目录清空。done 目录全程为空，说明没有归档；审计库内没有任何删除事件；恢复后编号从 0 重来
+W289	IR-KIT	2026-11-03	文件被删之后审计还在写吗	V-965	V-965	done	结论：还在写，但写进了一个已经没有名字的文件。目录清空后 lsof +L1 看到 gaussdb 持有 0_adt deleted 句柄，pg_query_audit 查最近 5 分钟返回 0 行且不报错，期间所有事件都写进已删除的 inode，任何工具读不回来。重启后恢复，新的 0_adt 出现，count 从 0 变 9，丢失的时段永久是空的
+W290	IR-KIT	2026-11-03	把审计数据格式改成 csv 会不会改变落盘	V-966	V-966	done	结论：不会。audit_data_format 是 postmaster 级参数，改成 csv 并重启后 SHOW 返回 csv，但新建文件头仍然是 AU 帧、字段仍是 4 字节长度前缀、64 位校验值仍在，pg_query_audit 正常。所以 csv 格式没有校验值这个假设不成立，根本没有 csv 落盘
+W291	IR-KIT	2026-11-03	审计时间和 pg_log 时间能不能互相印证	V-967	V-967	done	结论：部分可以，且默认配置下大部分不行。同一次连接审计记 11:30:19，pg_log 记 11:30:19.965 和 .967，审计是截断到秒丢了 965 毫秒。11:30:35 的两次连接在 pg_log 是 .150 和 .324，在审计里是两条完全相同的记录，本地连接 remote_port 为空，只能靠文件物理顺序区分。时间戳平移 3600 秒后 verify_result 仍是 true，唯一对不上的是 pg_log。而默认 log_statement=none，DDL 和 DML 在 pg_log 里没有对应行
+W292	IR-KIT	2026-11-03	记录头 +4 的两字节到底是什么（上一版记作类型号）	V-968	V-968	done	结论：是 fields（字段数），不是事件类型。三条独立证据：① 官方 AuditMsgHdr{signature[2],version,fields,flags,pg_time_t time,uint32 size} 共 20 字节，第三字段就是 fields；② 改成 13 后 SQL 的 type 列一字不变（事件名取自正文）；③ 末段结构不同——fields=13 的记录以 06 00 00 00 "15400\0" + 00 00 00 00（空字段）结束、没有任何 64 位十六进制串，fields=15 的记录在同一位置是 07 00 00 00 "(null)\0" + 41 00 00 00（小端 65）+ 64 位 hex + \0，多出的正是一个长度前缀 4 B + 内容 65 B 的校验值字段。⇒ 上一版「2 字节免校验」的效果成立、成因作废：机制是解析器按 fields 决定读几个字段，读不到第 14 个字段就不发生校验
+W293	IR-KIT	2026-11-03	同一实例里为什么有的记录有校验值有的没有	V-969	V-969	done	结论：两种记录格式并存，(0,13,1) 与 (0,15,1) 各半且成对出现（连接 15 字段、登出 13 字段）。fields 13→15 是单向的：sha_code 由字符串 null 变空串、verify_result 仍空。
+W294	IR-KIT	2026-11-03	能不能离线复算审计校验值来自证文件未被改	V-970	V-970	done	结论：不能。正向证明比对是真的（换全 0 立刻 false）；负向穷举字节区间/4 种算法/6 种输出形态/2 种编码/4 种字段拼接/13 列文本×8 时间格式×6 分隔符/6 种 HMAC 密钥，全部不命中 ⇒ 现场只能依赖原实例自报，验证者与被验证对象同源。
+W295	IR-KIT	2026-11-03	把记录头的字段数改大会发生什么	V-971	V-971	done	结论：整个活动审计文件被清空。三次独立实验（15→17 / 13→17 / 15→16），改前 76 / 60 / 40 条的 0_adt 在一次普通查询后都变成 0 字节 0 条，pg_log 固定 4 行 corrupted 与 invalid data，客户端另收 2 条 WARNING，之后从 0 重建。分界线是实际字段数：小于就跳读、该条隐身但文件字节不变（上一版），大于就清空。两个字节、不需重启
+W296	IR-KIT	2026-11-03	校验值字段自己的长度前缀改了会怎样	V-972	V-972	done	结论：1 个字节就能让这条退出校验。前缀 65 改成 64 无害（尾部 \0 不参与），改成 0 或 66 则 sha_code 变字符串 null、verify_result 变空，行还在、条数不变、文件大小不变、零日志；写回 41 立刻恢复 true。而且 SQL 层分不出来，和本来就没有校验值的 13 字段记录长得一样，必须回文件看 fields 与前缀
+W297	IR-KIT	2026-11-03	同一个查询窗口连查三次条数为什么不一样	V-973	V-973	done	结论：因为清空发生在读完之后。窗口固定不变，改前 35 条、第 1 次 24 条同时文件变 0 字节、第 2 次 3 条、第 3 次 5 条。第 1 次仍返回坏记录之前的记录，说明返回与销毁是同一次查询完成的；pg_log 不带条数，事后无法证明曾经有过 35 条。所以取证的第一个动作是 cp 文件，不是查询
+W298	IR-KIT	2026-11-03	封存件改记录头字段数会不会把文件也清掉	V-974	V-974	done	结论：不清空，只是从该条起读不出来。封存件 0_adt 106 条 25307 B，改第 50 条 15→17 后同一窗口只剩 50 条、最后可见停在前一条 12:23:12，而文件大小和条数一个字节都没变，pg_log 每查一次加一行 invalid data，写回 0f00 立刻回到 106 条、md5 与改前逐位相同。同样两字节在活动件上是 0 字节。造封存件不用写满 10MB，把 audit_rotation_interval 设 1 分钟等 70 秒就轮转出来了，pg_proc 里根本没有 pg_rotate_audit_file 这个函数
+W299	IR-KIT	2026-11-03	把字段数改成 12 会怎样	V-975	V-975	done	结论：条数不变、文件不变、零日志，但整条记录的内容左移一格。封存件第 50 条改成 12 后 username 从 omm 变成 10（客户端版本串）、object_name 从 postgres 变成 gs_clean@::1、detail_info 变成 postgres、sha 变 null、verify 变空，窗口 4 条和文件 25307 B 都没变；活动件第 2 条改成 12 表现完全一样。这是比截断更隐蔽的一档，条数对得上、时间对得上、文件大小也对得上，只有内容全是假的，所以报告里写条数一致不足以证明完整，必须抽查 username、object_name、detail_info 三列
+W300	IR-KIT	2026-11-03	字段数到底是改大危险还是改小危险	V-976	V-976	done	结论：分界不是改大改小，是解析成功还是失败。15 正常；13 少读两个字段、校验值消失但其余列对；12 少读三个字段、内容左移一格；14、11、1、0 全是改小却全部解析失败，封存件截断、活动件清空重建（7_adt 12 条变 0 条、1381 B 新文件）。上一版写的 13/14 小于就跳读、改小安全不成立，14 就是改小但解析失败，而 13 也不是跳读，记录还在，只是校验值被抹掉了，叫它跳读会让人漏掉证据
+W301	IR-KIT	2026-11-03	能不能不碰现场就把审计查出来	V-977	V-977	done	结论：能，用三参的 pg_query_audit，第三个参数是目录。把封存件复制到 /tmp/audbak 后三参查询返回 106 条；副本第 50 条改成 17 后连查三次只返回 50 条，而副本文件仍是 25307 B 106 条，写回即恢复。只认绝对路径，相对名和不存在的路径都报 Failed to canonicalization path of audit_directory。索引仍是全局的，副本缺号会刷 could not open audit file 副本路径 N_adt，那是正常现象不是拷贝不全。现场顺序改成先 cp -a 整个目录再用三参查副本，原始目录一次都不碰
+W302	IR-KIT	2026-11-03	登出记录（13 字段）改字段数会怎样	V-978	V-978	done	结论：只有 13 安全。封存件里的 user_logout 改 12 该条还在但 10 列错位，改 11 10 9 14 0 该条直接从结果里消失，改 15 会凭空长出校验值。中部记录消失后后面的记录照读，12:31:14 之后 199 条一条不少，这跟 15 字段记录改 17 的就此打住不是一回事。封存件里消失不花一个字节，文件始终 25307 字节 106 条，写回即恢复，所以条数和文件大小都不能当证据。改小更安全这个说法第三次不成立
+W303	IR-KIT	2026-11-03	错位到底把哪些列换了	V-979	V-979	done	结论：值向右错一格、最左列空出。15 字段记录改 12 后 userid 变空，username 拿到原 userid 的 10，database 拿到原 username 的 omm，一路挤到 remote_port 拿到 15400，末尾 sha 和 verify 被挤掉，共 12 列变。前 3 列时间类型结果不动，所以按类型按时间的报表完全对得上，只有谁从哪干了什么全错，越像报表的复核越查不出来。方向说反了，不是左移是往后挤，上一版写的字段整体左移一格要订正
+W304	IR-KIT	2026-11-03	会不会凭空造出一个校验失败	V-980	V-980	done	结论：会。把 13 字段的登出记录改成 15，其余 13 列时间线程端口一字不变、条数不变、文件不变、日志零行，只有 sha 从字符串 null 变成 0 或 2519436 或 251943636 或 hread_id，verify 从空变成 false。那个值是缓冲区残渣不是摘要，hread_id 就是列名 thread_id 的尾段，同一记录不同时刻读到不同值。而且取几列决定看到什么：只取 time sha verify 时 sha 是空串 verify 仍是空，取全 15 列才是 hread_id 加 false，所以现场必须 select 星号全列读
+W305	IR-KIT	2026-11-03	校验值的位置能不能按 len 算	V-981	V-981	done	结论：只在 len 没被动过且记录是 15 字段时成立。15 字段记录 len-69 处是 41 00 00 00 长度前缀 65，13 字段记录同一位置是 73 75 63 63 也就是 detail_info 里的 succ，按这个偏移写四个 0 只是把 logout db success 改成 logout db，校验值一字节没动、零告警。len 本身就是第二个开关，284 改成 244 就让 sha 变 null 其余 13 列纹丝不动。漂移陷阱：按被改过的 len 反推得 25015 是 thread_id 正文，写 0 后 thread_id 变 139842，校验值还是 null
+W306	IR-KIT	2026-11-03	伪造出来的校验值到底是什么	V-982	V-982	done	结论：是上一条查询留在内存里的输出，不是摘要。固定形状取样连做三轮逐字节相同，伪造值 75 个字符，内容是一段带 node_name 和 thread_id 的 JSON 片段，结尾还带一个 0x7f。换个前序查大窗口，内容就变成另一段。另外一次取样里 convert_to 直接报 invalid byte sequence 0x99，说明这个值根本不是合法字符串而是内存原始字节。健康数据 281 条只有两种形态，64 位十六进制 142 条加字符串 null 139 条，所以合法形态只有三种，第四种就是越界读
+W307	IR-KIT	2026-11-03	记录长度改小一字节会怎样	V-983	V-983	done	结论：校验值立刻失效。15 字段记录 len 284，减 1 就变成字符串 null 加空结论，减 2 减 69 减 70 都一样，只有减 68 会造出空串 length 等于 0。反过来加 1 完全无害，校验值还是 64 位还是 true。所以 len 和 fields 的危险方向相反，改大就危险这个说法是错的。六档全程文件 25307 字节 106 条不变，日志零行，只能靠比 length 发现
+W308	IR-KIT	2026-11-03	查副本能不能拿到干净结果	V-984	V-984	done	结论：不能。把 0_adt 拷到 /tmp/audbak 在副本上把第 51 条改成 15，三参查询先跑一次 15 列 JSON 当前序再连查三轮，三轮都出现伪造值而且内容跟前序一致；不做前序直查三次都是 null。副本始终 25307 字节 106 条没变。所以三参只解决不碰原件，不解决结果干净，离线取证也要记录查询顺序和列清单。上一版说查副本不动副本成立，但推不出结果可信
+W309	IR-KIT	2026-11-03	改坏了还能改回来吗	V-985	V-985	done	结论：能，只要写回的是整文件。同一条记录三次往返，15 改 13 再改回、15 改 17 再改回（17 时该条直接 0 行）、15 改 12 再改回，三次改回后校验值都是 64 位十六进制加 true，与基线逐格一致。末态 25307 字节 106 条，md5 与基线逐位相同。所以消失和篡改都可逆，但前提是整文件写回，只写回改过的那几个字节在文件被重建时会写进别处
+W310	IR-KIT	2026-11-03	改动几个字段才够造出伪造	V-986	V-986	done	结论：只有 15 一个档能造。同一条 13 字段登出记录保持 len=189 逐档写 fields，15 出伪造（窗口 4 条、校验值是 75 字节 JSON 片段）；16/17/18/20/22/25/30/40 全部让窗口只剩 1 条，且剩下的是前一条（#50 login）而不是被改的 #51。13→15 是点不是区间。
+W311	IR-KIT	2026-11-03	把记录长度改大能不能把读指针推到别处	V-987	V-987	done	结论：不能，反方向直接失效。fields=15 固定，len 由 189 改到 200 起，每一档都回落成 null、条数 4→2，伪造不再出现。两个头字段都只能往更短方向走，想影响落点只能改前序输出内容。
+W312	IR-KIT	2026-11-03	伪造的校验值能不能长成合法的 64 位十六进制	V-988	V-988	done	结论：不能，够不到。前序窗口每次扩 1 分钟共 20 个（JSON 4180→36175 B），伪造 18/20、合法 64hex 0/20，verify_result 恒 false；伪造起点钉在第 9~11 字段，距第一条 sha_code 键 105~106 字节而伪值只有 74~76，还差 29~32 字节，且途中被 0x7f 截断。合法形态三种判据未被绕过。
+W313	IR-KIT	2026-11-03	同一条记录连查几次结果会不会一样	V-989	V-989	done	结论：会变。固定前序 10 轮伪造 8/正常 2，20 个递增窗口 18/2，加 pg_backend_pid 30 轮 30/0（pid 恒定），不查 pid 30 轮 30/0。回落时 sha=null、vr=NULL，与未改动的登出记录一字不差 ⇒ 单次查询区分不了，必须连查 ≥3 次。线程局部是推断。
+W314	IR-KIT	2026-11-03	把校验值改小能不能把记录改成“本来就没有校验值”	V-990	V-990	done	结论：能，而且只需减 1 字节。15 字段登录记录 len 从 284 逐档减到 219，65 档结果完全一样：sha 变成字符串 null、verify 变空，其余 13 列一字未变、文件 25307 字节 106 条不变。降级后的样子与真正的登出记录一模一样，所以“长度不在 0/4/64”这条判据完全放行。改法上，伪造会留 JSON 片段，降级什么都不留。检测要按类型核对：健康库里 login_success 52 条全是 64 位十六进制加 true，user_logout 52 条全是 null 加空。
+W315	IR-KIT	2026-11-03	空串到底有几档能造出来	V-991	V-991	done	结论：三档，不是一档。逐档扫 len 从减 1 到减 70：减 1 到减 65 都回落成 null；减 66 到减 68 造出空串；减 69、减 70 又回到 null。机制量出来了：记录尾部 69 字节就是校验值字段（4 字节长度前缀 65、64 字节十六进制、1 字节 00），值落在 len-65 到 len-2，减到只剩 0~2 字节时长度前缀被记录边界切断就成空串。订正上一版“减 68 是唯一档”，那是只测 6 档。
+W316	IR-KIT	2026-11-03	预热放在同一个连接里还是分两次连接，读数一样吗	V-992	V-992	done	结论：不一样。同一档 len 减 68、同一窗口、5 种列清单：分两次连接全部读到空串，10 轮 10 次；写在一条脚本里先 select * 预热再取样，读到 2 字节 2f 7f 加 verify false，3 轮全一致。所以取证记录要写清预热和取样是否同一个连接，只写 SQL 和窗口不够；同会话 3 轮一致只说明这个会话稳定。
+W317	IR-KIT	2026-11-03	换个列清单到底能不能看见伪造	V-993	V-993	done	结论：能看见，但形态全变。同一条 fields 改 15 的记录、5 种列清单各 10 轮：select * 读到 2 字节 65，10 轮 10 次；3 列读到 75 字节 JSON 片段 9 次、回落 1 次；4 列 10 次 75 字节；9 列 6 次 75 字节、3 次 80 字节、回落 1 次；只读 sha 一列 2 字节 9 次。select * 给的 65 最像天生垃圾，反而最没证据价值。原来说“加一列就不出现”是被短采样骗了。
+W318	IR-KIT	2026-11-03	select * 读到的脏值到底是什么	V-994	V-994	done	结论：是一段与记录无关的常量，2 字节 36 55（字符 6U）。同一条篡改在 #51 上 5 轮都是它，换另一条 13 字段记录 #53 也是它，每轮换新连接也一样；而在整份 25307 字节的审计文件里搜不到这 2 字节，所以它不是任何记录的内容也不是邻记录的字节。同一条篡改改用 3 或 4 列读就变成 75 字节 JSON 片段。顺带订正上一版：我把字节写成 65 和 36 35，实际是 36 55。
+W319	IR-KIT	2026-11-03	这 2 字节是不是上一条查询的残渣	V-995	V-995	done	结论：不是。把预热从大输出换成 select 1，select * 仍然 2 轮 3 现 36 55；而 3 列那条路径只剩 1 轮 3 出 75 字节。所以上上版「伪造值等于上一条查询的残留」只对字符串残渣那条路径成立，select * 的 2 字节是读取路径自带的，两条要分开写。
+W320	IR-KIT	2026-11-03	同一个 len 减 68 在两种记录上是不是一样	V-996	V-996	done	结论：不一样。15 字段登录记录减 68 后该条还在、校验值变空串；13 字段登出记录减 68 后该条起直接读不出来，4 行的窗口只剩 2 行。差别在于 13 字段记录尾部是端口字段而不是那 69 字节的校验值字段，边界一切断就无法解析。
+W321	IR-KIT	2026-11-03	fields 改大在 select * 下看不看得见	V-997	V-997	done	结论：改大一档看得见，改大两档就整条没了。13 字段记录改 15 仍是 4 行但每轮都有 1 个异常值，10 轮加 5 轮全中；15 字段记录改 17 直接 0 行，那条和它后面的记录一起消失。所以条数核对必须写进判据，不能只看值。
+W322	IR-KIT	2026-11-03	现场的活动件被改一档头部字段会怎样	V-998	V-998	done	结论：清空重建，记录直接丢。在正在写入的 0_adt 上改 len 减 1（15 字段登录，3699 字节 16 条）和改 fields 从 13 到 16（13 字段登出，5124 字节 22 条），写入后文件大小都没变，第一次查询之后都变成 0 字节，随后重建到 914 和 1381 字节，记录数从 17 掉到 3、从 25 掉到 3。封存件上同一个改动只是静默降级，两种文件后果相反，按类型核对的判据只对封存件成立。
+W323	IR-KIT	2026-11-03	是改文件触发的还是查询触发的	V-999	V-999	done	结论：是查询触发的。两例在写入篡改之后立即看文件大小，都和基线一样（3699 与 5124 字节），第一次查询之后才归零。和上一版 fields 改大的结论一致，这次是独立复现，而且证明 len 与 fields 同效。所以现场必须先把整个 pg_audit 目录复制出来再查。
+W324	IR-KIT	2026-11-03	会不会是任何外部写文件都会导致重建	V-1000	V-1000	done	结论：不会。做了对照组，把读到的字节原样写回、内容一字未改，三次查询后文件 6525 涨到 6992、7459、7926 字节，一路正常增长，没有归零。所以清空是头部字段真的变了造成的，不是外部写过这个文件造成的。这条同时也说明活动件忽然变 0 字节是被改过的强信号。
+W325	IR-KIT	2026-11-03	现场判据怎么按文件状态分开	V-1001	V-1001	done	结论：先看大小和条数，再谈值。活动件归零或骤降、条数骤降，说明头部被改过而且已经有人查过一次；封存件大小不变但某条读不出来或值变了，说明该条头部被改但文件不自毁；封存件里登录记录的校验值变成 null 则是降级。活动件和封存件必须两套判据，并且永远先复制再查询。
+W326	IR-KIT	2026-11-03	活动件上哪些改动会把文件毁掉	V-1002	V-1002	done	结论：取决于记录还能不能被解析，不取决于改大还是改小。fields 从 13 改 12、从 15 改 13，文件都继续正常增长（34.7K 到 36.1K、36.6K 到 38.0K），corrupted 增量为 0；而 len 减 68 与 len 减 1 之后，文件都变成 1381 字节 6 条记录，corrupted 增量都是 1。所以 fields 改小只是少读几个字段，结构是完整的；len 改小让边界和下一条错位，解析失败才清空重建。
+W327	IR-KIT	2026-11-03	文件被清空之后还能不能证明被动过	V-1003	V-1003	done	结论：能，看 pg_log。audit file num 0 is corrupted 这行一共四行，时间 16:38:32、16:38:53、17:06:04、17:06:05，和四次重建一一对应；每次重建还有 invalid data in audit file 加绝对路径那行。而 mtime 对照、fields 改小两档增量都是 0，说明这行只报结构坏了。现场必须把 pg_log 一起保全。
+W328	IR-KIT	2026-11-03	只改时间戳会不会也被当成被改	V-1004	V-1004	done	结论：不会触发任何东西。os.utime 之后文件大小和 md5 完全不变，三次查询正常增长到 34259 字节 144 条，corrupted 增量 0。所以 mtime 变化不能当判据，备份、复制、touch 都会改它；它和原样写回那条对照合起来，才把触发条件收紧到头部字段真的变了。
+W329	IR-KIT	2026-11-03	活动件上把长度改大会不会也毁文件	V-1006	V-1006	done	结论：会，加 1 字节就够。活动件上 len 加 1，写入后文件还在 135477 字节 565 条，第一次查询之后变成 914 字节 4 条，corrupted 增量 1；加 10 和加 100 同样每次增量 1。而封存件上 len 加 1 是完全无害的，校验值仍然是 64 位十六进制加 true。所以在活动件上讨论改大还是改小没有意义，只要声明长度和实际长度不符就解析失败。
+W330	IR-KIT	2026-11-03	文件被清空之后日志能告诉到什么粒度	V-1007	V-1007	done	结论：只到文件号。每次重建同毫秒出现三行：invalid data 带绝对路径那行、audit file num 0 is corrupted、还有一行 invalid data in audit file fnum 0，最后这行是 unknown 用户没有 pid，说明是后台线程干的。三行里没有任何记录号或偏移，所以只能数坏了几次，不能定位哪一条被改；按 is corrupted 计数不重复，按 invalid data 计会翻倍。
+W331	IR-KIT	2026-11-03	哪些封存件结论能直接用到现场	V-1008	V-1008	done	结论：七种改法里只有一种一致。len 减 1、减 68、加 1、fields 改成 15、改成 16，这五种在封存件和活动件上后果都不一样；只有 fields 改小（15 到 13、13 到 12）在两边都是文件不动，另外只改 mtime 不触发。共同点只有一条：解析成功就不毁文件，解析失败就毁。所以现场判据必须分封存件和活动件两套，不能直接搬。
+W332	IR-KIT	2026-11-03	活动件上把字段数改小，列会变成什么样	V-1009	V-1009	done	结论：值右错一格、最左列空出。把 45 条 13 字段记录全改成 12 后看同一登出行：username 从 omm 变成 10（原来的 userid）、object_name 从 postgres 变成 gs_clean@::1、detail_info 变成 postgres、thread_id 变成 sgnode、local_port 变成原来的 thread_id、remote_port 变成 15400；type 和校验值两列不变。和封存件上那版的结论一致。
+W333	IR-KIT	2026-11-03	这种改法会不会被文件大小和条数看出来	V-1010	V-1010	done	结论：看不出来。文件从 20792 涨到 21259 字节是正常增长，窗口还是 4 行，corrupted 增量 0，记录类型也没变。所以文件健康、条数对得上、类型没变这三样全过，唯一线索是列的内容对不上。现场只能抽查 username、object_name、detail_info 这三列，看是不是错位特征。
+W334	IR-KIT	2026-11-03	活动件上字段数从 15 改小到 13 或 12，会怎样	V-1011	V-1011	done	结论：不重建，但校验值被降级。把全部 15 字段记录一次改成 13（108 条）或 12（116 条）：文件大小不变、窗口行数不变、corrupted 增量 0、pg_log 没有任何行；但 sha 从 64 位十六进制变成长度 4 的 null，verify 从 true 变 NULL，其余七列一字未变。这和 len 减 1 字节到达的是同一个终点，也就是降级。它比文件被清空那几种更隐蔽，因为连日志都没有。
+W335	IR-KIT	2026-11-03	改小一格和改小两格，哪个更危险	V-1012	V-1012	done	结论：没有规律，中间档不是单调的。15 字段记录改到 14 就整份重建（447 字节、窗口 0 行、corrupted +1），改到 13 反而只是降级；12 字段不出问题。13 字段记录改到 12 只是值右错一格，改到 11 就 0 字节重建。两种格式的坏档位不重合（15 格式坏在 14，13 格式坏在 11），所以不能按改了几格来预测后果。
+W336	IR-KIT	2026-11-03	审计文件被清空的痕迹，过了日志轮转和重启还在不在	V-1013	V-1013	done	结论：都在。重启触发日志轮转后，旧日志 290681 字节原样保留、is corrupted 还是 7 条，新日志从 0 开始；invalid data in audit file 恒为 corrupted 的 2 倍（14 对 7），所以数重建次数只认 is corrupted。寿命上，log_truncate_on_rotation=off 意味着旧日志永不自动覆盖，而 audit_file_remain_time=90 小时意味着审计记录三天多就自己删掉。所以审计记录先消失，痕迹留得更久。
+W337	IR-KIT	2026-11-03	主备之间审计记录会不会同步过去	V-1014	V-1014	done	结论：不会，一个字节都不同步。178 做主库、134 用 gs_basebackup 建备库，复制状态是 Streaming Sync，数据确实过去了（建的表在备库查得到两行）。只在主库跑三次查询，用 stat 对比：主库 57491 涨到 58892（加 1401 字节），备库 55600 一直没变。审计日志不是 WAL 管理的对象；而且备库查询照常返回、不报错，只看命令成功发现不了。
+W338	IR-KIT	2026-11-03	在备库上查审计，能查到主库的记录吗	V-1015	V-1015	done	结论：能查到备份那一刻之前的部分，之后就冻结了。建备库两小时后对比全天窗口：主库最早 19:25:57 最晚 20:10:07 共 256 条；备库最早也是 19:25:57，最晚 20:10:04，共 238 条。起点相同是因为 gs_basebackup 把 pg_audit 整个目录拷过去了（0_adt 52954 字节、index_table_new 16.7MB）。所以备库上有历史、能查、看起来完整，但最近 18 条永远不会有，而且不告警。
+W339	IR-KIT	2026-11-03	15 字段记录改小到第几档会毁文件	V-1016	V-1016	done	结论：不是按格数递增，只有 13 和 12 两档安全。逐档试：改到 14 就重建（447 字节、窗口 0 行），13 和 12 不重建只是校验值降级，改到 11 又是 0 字节重建，10 也是 0 字节，9 是 447 字节。如果是每三格一个坏档，11 该是好的，但它是坏的，所以不是周期。能解析的只有恰好把尾部那个 69 字节校验值字段整体剔除的两档。现场不能拿生产文件试，试错那一次就清零了。
+W340	IR-KIT	2026-11-03	主备切换这个动作本身在审计里有没有记录	V-1017	V-1017	done	结论：有，叫 system_switch，但只写在被提升的那台上。failover 后新主库有一条 system_switch，内容是 the standby do failover success,now it is primary，时间 20:20:17；原主库一条都没有，而且它还在继续写审计，总条数 314 比新主库 274 还多。两份审计互不相交，只查一台必漏。另外切换前的历史一条不少，最早还是 19:25:57，说明 promote 不会清空审计文件。
+W341	IR-KIT	2026-11-03	切换之后新主库能不能正常写入	V-1018	V-1018	done	结论：读能、写不能，而状态显示一切正常。gs_ctl query 说 local_role 是 Primary、db_state 是 Normal，select 1 正常返回，但 insert 和 create table 直接挂住，十五秒没有任何响应。原因是 synchronous_standby_names 设成星号，要等所有备库确认，而切换后一个备库都没连着，提交永远等不到。gs_guc reload 改不动它，必须 alter system set 成空再 restart 才生效，重启后 insert 立刻成功，count 从 2 变 5。
+W342	IR-KIT	2026-11-03	计划内切换（switchover）该在哪台执行	V-1019	V-1019	done	结论：必须在备库侧执行，主库侧执行只报完成、什么都不做。同一对健康主备，在主库执行 switchover，输出 switchover completed，但角色一点没变，系统切换记录也是零条；改在备库执行，才真的把本机变成主库、对端降为备库，并记一条 system_switch。两台对比还能看出：系统切换记录只写在变成主库的那台，被降级的那台不记录自己被降级，所以在原主库上查不到我被切换过的证据。另外切换类型能从明细里看出来，failover 和 switchover 是两个不同的说法。
+W343	IR-KIT	2026-11-03	主库挂了备库会不会自己变成主库	V-1020	V-1020	done	结论：不会。把主库正常停掉，等三十秒，备库的角色还是 Standby，状态从 Normal 变成 Need repair，写操作直接报错说不能在只读事务里执行插入。也就是说单主备没有自动故障转移，业务的表现是写全部失败，而且报错还是只读事务，很容易被当成权限或配置问题，实际是根本没切。必须人工执行 failover。整条链路是：宕机后不切、人工 failover、然后写又挂住、清同步配置再重启才真正可用。
+W344	IR-KIT	2026-11-03	只开 most_available_sync 能不能让切换后的写恢复	V-1021	V-1021	done	结论：不能。failover 后没有备库可等，写会挂住。试着只改一个参数：配置文件里 most_available_sync 其实已经是 on，但运行时显示 off；用 alter system 改成 on 再 reload，show 确认已经是 on，可 insert 还是超时被杀。所以还是要清空同步备库名单或者重启才行。另外这个参数在 failover 之后运行时会变回 off，配置文件和运行时不一致，改完必须 show 一遍。
+W345	IR-KIT	2026-11-03	备库显示 Need repair 是不是就得重建	V-1022	V-1022	done	结论：不用。主库停掉三十秒后，备库状态从 Normal 变成 Need repair，角色还是 Standby。把主库重新启动，大约八秒之后备库自己就回到 Normal，主库那边也看到它重新连上并在流复制，完全没有执行 build。所以 Need repair 只是表示现在接不上主库，不等于数据不一致；现场看到这个状态先确认主库起来没有、网络通不通，别急着重建。
+W346	IR-KIT	2026-11-03	非正常关闭会不会把审计文件弄坏	V-1023	V-1023	done	结论：不会。用 immediate 方式停库（相当于强杀）再启动：审计文件从 96837 字节涨到 98823 字节，损坏计数还是零，记录总数从 409 到 418 是连续的，审计目录也没有重建，只多了一条 system_stop 和一条 system_start。所以文件被清零重建这件事跟宕机没关系，只对应有人改过字节。现场如果说断电导致审计文件空了，是站不住的。
+W347	IR-KIT	2026-11-03	主备两台各有一份审计，怎么合起来看	V-1024	V-1024	done	结论：要先分清两种重叠。两台各导出全量，按分钟分段，对重叠段比对时间、类型、用户三项的重合度。实测 19:25 到 20:32 这一段两侧都是 339 条而且完全一致，那是备库由 basebackup 建出来时带过去的历史，属于同源重叠，不是脑裂；20:33 起变成两侧各写各的（28 对 33），之后 20:47 到 21:01 也是（93 对 63），这才是脑裂。判据就是重合度九成以上算同源，明显偏低算并行，只有并行才是硬证据。空档也要单独解释，可能是真没操作，也可能是写被同步复制卡住。
+W348	IR-KIT	2026-11-03	直接 kill 进程和正常停库，对审计文件的影响一样吗	V-1025	V-1025	done	结论：一样，都不毁文件。直接对 gaussdb 主进程执行 kill 减九，再启动：审计文件从 111229 字节涨到 113105 字节，损坏计数还是零，记录从 470 到 478 连续，审计目录没有重建。这和之前用 immediate 方式停库的结果一致，说明不是某种停库方式的特例。两种杀法合起来看，无论怎么把进程弄死审计文件都不会清零重建，所以看到重建只可能是有人改过字节。
+W349	IR-KIT	2026-11-03	能不能只在一台机器上装 CM 来管主备	V-1026	V-1026	done	结论：装不了。看了官方包里的集群模板和校验代码：模板要求每个节点都写 cmServerRelation，把集群所有节点列全；代码里校验 cmServerRelation 的节点数必须等于 DEVICELIST 里的节点数，不相等就直接抛异常。另外每个节点的 cmServerListenIp 要列出所有 cm_server 的地址，非首节点只配 cmServerPortStandby，说明这是一主多备的仲裁结构。更关键的是 OM 的集群模型是一节点一实例，同一台机器上的主备两个实例在配置文件里表达不出来。所以要测 CM 至少得两台，而且只能随集群重装，不能在现有实例上加装。这条是看代码和模板得出的，没有真装一套验证。
+W350	IR-KIT	2026-11-03	两台的时间差一点，合并两份审计会出错吗	V-1027	V-1027	done	结论：会，而且错得很彻底。把一侧导出的时间整体减三十秒，其余不变再合并，原本十九点二十五到二十点三十二这一段判定是同源重叠、两侧各三百三十九条完全一致，一下子就变成了并行重叠、两百二十对两百二十四，后面每一段都跟着翻。也就是说同一批数据只差三十秒，结论从正常翻成全部脑裂。修法是合并前先做时钟配准，在正负六百秒内按五秒步长扫，取类型和用户配准命中数最大的偏移，实测能认出慢三十秒并自动校正，主体段落恢复成同源。校正后分钟边界还会有碎片，所以判读要看连续的主体段，不要盯单独一分钟。
+W351	IR-KIT	2026-11-04	装上 CM 之后人为切换一次，谁会留痕	V-1028	V-1028	done	结论：只有变成主库那台记一条。两节点 CM 集群 ogcm1/ogcm2 各一次 switchover（各 12 秒）：A1 切到 ogcm2 则 ogcm2 记 system_switch、ogcm1 无；A2 切回则 ogcm1 记、ogcm2 无；恢复第三次同样。与单机主备结论一致，数条数就能重建切换史。
+W352	IR-KIT	2026-11-04	主库被强杀之后备库会不会自己接管	V-1029	V-1029	done	结论：会，16 秒。10:09:08 kill -9 主库 pid 114103，10:09:24 ogcm2 记 failover success now it is primary，ogcm1 以新 pid 132797 拉起并变成 Standby，cluster_state 仍 Normal。这是备库接管、原主降备，不是原地重启成主库。V-1020「不自动切」只在没有 CM 时成立。
+W353	IR-KIT	2026-11-04	怎么从审计分辨是人为切换还是宕机切换	V-1030	V-1030	done	结论：看 detail_info 措辞。两种 type 都是 system_switch：switchover success 是人为，failover success 是宕机。failover 一定写在接管方，看到它该去查对方为什么掉。措辞从备库视角写，出现在谁的审计里谁就是刚被提升那台。
+W354	IR-KIT	2026-11-04	杀掉 cm_server 会不会导致数据库切换	V-1031	V-1031	done	结论：不会。kill -9 cm_server 后进程被重新拉起（新 pid 136887），角色仍是 Primary，dn 主备关系与 kill 前完全一致。两个宕机必须分开问：kill gaussdb 会切，kill cm_server 不切。cm_ctl query 的 CMServer 段与 Datanode 段要分别读。
+W355	IR-KIT	2026-11-04	强杀之后被杀那台会不会留下停止记录	V-1032	V-1032	done	结论：什么都不留。kill -9 后 ogcm1 侧系统事件完全为空：system_stop 0 条、任何 system_ 0 条、create a new audit file 0 条。审计文件没被截断，40787 B 涨到 88030 B 同文件续写，171 条可解析。所以「没有 system_stop」是强杀的旁证，不是没停过；也不能靠文件新建时间判断重启。解析器须按 203 B 附加块跳，否则 171 读成 1。
+W356	IR-KIT	2026-11-04	两节点各自的审计会不会有重叠	V-1033	V-1033	done	结论：零重叠。用时间+type+client_conninfo 做 key：ogcm1 247 条、ogcm2 235 条、交集 4 条全是自己同时跑两侧导出的 gsql@[local]，剔除后真实交集 0。定向验证：新主上 set application_name=PROBE_P4_NEWPRI，旧主侧 0 条、新主侧 1 条。所以现场必须两台都收，少收一台永久缺且零报错；两份对不上是常态不是脑裂。
+W357	IR-KIT	2026-11-04	用 detail_info 做合并指纹会不会出错	V-1034	V-1034	done	结论：会，造出 142 条假交集。按时间+type+detail_info 得交集 142 条占 64.8/69.3%，像部分同源，实际全假：detail_info 恒为 login db(postgres) success the current user is omm SSL=off，两侧 cm_agent 各连本机、每 10 秒一次心跳、文本一字不差，秒相同就撞。cm_agent 心跳占审计 60~65%。假交集方向是高估同源，会把真脑裂判成正常，比假并行更危险。
+W358	IR-KIT	2026-11-04	备库到底写不写审计	V-1035	V-1035	done	结论：写，但只写心跳。ogcm2 在 09:56:30~10:01:55 是备库却有 64 条，全是 cm_agent 32 登入 32 登出；同期主库 ogcm1 有 cm_agent 64 + gs_clean 24 + gsql 12 共 100 条。备库不是不写，是没有业务可写。心跳是常数项、做差时等量抵消，这解释了看起来备库没长。备库里出现非 cm_agent 的 client_conninfo 就是有人连过的线索（本版见到 gs_rewind@.180 6 条、gs_ctl@.180 1 条）。
+W359	IR-KIT	2026-11-04	核对审计记录物理结构：len 是否含 20 B 头	V-1036	V-1036	done	结论：off += len 连续无断点（383577→383800→384107→384330→384637→384860，末条 end==size）；原「203 B 附加块」说法错误，203 只是体长且不是常数（201/203/287）
+W360	IR-KIT	2026-11-04	断电（sysrq-b 不 sync）与 kill -9 对审计文件尾部的差别	V-1037	V-1037	done	结论：断电前后一字节不差（均 319,677 B、mtime 停在 11:22:52），kill -9 后亦为完整尾（386,900 B 不变）⇒ 尾部完整不能证明没断过电
+W361	IR-KIT	2026-11-04	messages 里关机序列的有无能否区分断电与正常 reboot	V-1038	V-1038	done	结论：正常 reboot 有 The system will reboot now!+System is rebooting.+Stopped 序列；两次断电各 0 条。Crash recovery kernel arming 三次都有，不是判据
+W362	IR-KIT	2026-11-04	journalctl --list-boots 与 pg_log 文件数各自证明什么	V-1039	V-1039	done	结论：/var/log/journal 不存在⇒journal 重启即清空，只有 1 条是假零；pg_log 文件数 ogcm1 9 个（机器未重启）/ogcm2 4 个（重启 3 次）⇒ 只证数据库启动次数
+W363	IR-KIT	2026-11-04	last 的 still running 是否等于断电（用正常 reboot 做对照）	V-1040	V-1040	done	结论：正常 reboot 后之前所有 still running 全部被回填结束时间（11:23-11:26/11:18-11:26/09:12-11:26）⇒ 只表示当前这次 boot，不能判断电
+W364	IR-KIT	2026-11-04	四种停库方式在审计上是否留下可区分的事件	V-1041	V-1041	done	结论：cm_ctl stop 整集群 / gs_ctl stop -m fast / -m immediate / kill -9 四者 system_stop 与 system_start 全 0 条 ⇒ CM 环境下「正常停机 vs 攻击者停库」审计上无法区分，只能到「停过」
+W365	IR-KIT	2026-11-04	两机之间双向 iptables DROP 后，两边各自是什么角色、还服不服务	V-1042	V-1042	done	结论：20 秒内两侧同时 Pending + Need repair、连接一律 pending mode 拒、cluster_state=Unavailable ⇒ 2 节点无仲裁时不是双主而是双方都不服务；最终按 LSN 选主
+W366	IR-KIT	2026-11-04	分区期间备侧反复自封，审计里会记几条 failover，是否等于切换过	V-1043	V-1043	done	结论：ogcm1 侧 11 条 the standby do failover success,now it is primary!（间隔 13~18 秒），同窗口 insert 全失败 ⇒ 有 failover 记录不能推切换成功，detail_info 也区分不了宕机与分区
+W367	IR-KIT	2026-11-04	同一个分区故障做两轮，审计条数是否稳定	V-1044	V-1044	done	结论：第一轮 153 秒得 11 条、第二轮 79 秒得 6 条；ogcm2 侧从 1 条切换变成 0 条切换+1 条停机 ⇒ 条数=分区时长÷14 秒抖动，不是次数
+W368	IR-KIT	2026-11-04	分区期间两侧都写入，恢复后哪边的数据丢了、审计能不能看出来	V-1045	V-1045	done	结论：原主写 id 1~15、自封侧写 34~224，恢复+build 后两台一致只余 1~12 ⇒ id 13/14/15 永久丢失；两侧审计无任何与丢数据相关的记录；16~33 共 18 个空号是序列推进，按跳号判会误判 7 倍
+W369	IR-KIT	2026-11-04	分区期间停服那一侧的审计文件是否还在写	V-1046	V-1046	done	结论：ogcm2 的 0_adt 在 12:07:03 与 12:08:37 两次读数完全相同（481,686 B / mtime 12:06:16），跨整个分区窗口 ⇒ 审计静止≠没人操作，反向「还在写=那台是活的」更可靠
+W370	IR-KIT	2026-11-04	在主库上建表/加注释，审计会不会记一条 ddl_schema	V-1047	V-1047	done	结论：audit_enabled=on、audit_system_object=67121159，两侧 0 条；而同环境 gs_rewind 的 CREATE SCHEMA 留 4 条 ddl_schema+1 copy_from ⇒ 位图按对象类型选择性记，「审计开着」≠「DDL 有记录」
+W371	IR-KIT	2026-11-04	build 重建会不会把重建前的审计记录抹掉	V-1048	V-1048	done	结论：重建（create a new audit file + Double write initializing after build）后回查重建前 12:09~12:12 窗口，41 条 login 全在 ⇒ 只是重开文件不是清空；但 index_table_new 的 mtime 停在重建时刻，索引重建与数据保留是两件事
+W372	IR-KIT	2026-11-04	CM 自己发起的停库会不会留 system_stop（补 V-1041 的边界）	V-1049	V-1049	done	结论：分区恢复后 CM 停 ogcm2 以便重建，留下 system stop fast success 1 条；人工四种停法全 0 条 ⇒ 有 system_stop 反而是 CM 停的，方向与直觉相反；没有仍什么都不能推
+W373	IR-KIT	2026-11-04	两台 CM 集群里只 kill 掉一台 cm_server，算不算「CM 挂了」	V-1050	V-1050	done	结论：不算 —— cm_agent 每 200ms 探一次，1.0 秒内 system() 拉起（45.08 杀→46.10 START→47.6 连上）；秒级探测只抓到一行 cms=0；cm_server 的 PPID 是 1，父进程关系看不出这层监护
+W374	IR-KIT	2026-11-04	CM 三层全灭期间，主库还能不能写、审计还在不在写	V-1051	V-1051	done	结论：45 行探测全 cms=0、每行都是 INSERT 0 1，adt 每秒 +479B 全程 +20140B；备库 45 行全 readonly、adt 同样 +479B ⇒ 能不能写由「本机是不是 Primary」决定、跟 CM 在不在无关，CM 是决策者不是放行者
+W375	IR-KIT	2026-11-04	CM 全灭窗口内，审计与 pg_log 记了什么、cm_ctl 报什么	V-1052	V-1052	done	结论：46s 窗口 111/107 条全是 login/logout、非登录 0 条；58s 窗口只 10/8 条（集群自己一条没写）；pg_log 34 行过滤 0 行；只有当场 cm_ctl 的 CMServer State 两行 Down 说得出，且退出码是 0、0.2 秒快速失败
+W376	IR-KIT	2026-11-04	同一个 CM 全灭故障做三次，空窗时长是否稳定	V-1053	V-1053	done	结论：46s / 11s / 58s，完全由「离下一个整分钟的秒数」决定（omm crontab */1 拉 om_monitor）；第 2 次动手是 :50，11 秒后 cron 到点，杀完再查拿到的是正常 Normal ⇒ 要抓空窗必须在 :03 秒动手
+W377	IR-KIT	2026-11-04	/var/log/cron 里的 om_monitor 启动记录，能不能证明 CM 重启过	V-1054	V-1054	done	结论：不能 —— 每分钟一条、没人动也有，其中三次执行了但没产生新 PID；真痕迹是 om_monitor 日志的 cm_agent start, pid is N：113235→214999→304683→313751→316022 ⇒ cron 记录是周期性事实不是事件
+W378	IR-KIT	2026-11-04	CM 不在的时候，备库会不会自己上位	V-1055	V-1055	done	结论：不会 —— 58s 全灭期间 45 行探测全 readonly，恢复后仍是 P Primary / S Standby，无提升无 build 无 switchover；边界：只测了「CM 全灭且主库正常」，未测「主库同时不可用」，该组合不能推
+W379	IR-KIT	2026-11-04	同步提交开着的时候分区，主库的写会不会卡住、卡多久	V-1056	V-1056	done	结论：CM 全灭时分两种情况——mas=off 挂住 10 秒后被服务端断开（connection to server was lost，事务回滚）；mas=on 挂 6 秒后 pg_log 打出 synchronous master is now standalone + canceling wait for synchronous replication due to syncmaster standalone，事务已本地提交、继续往下走
+W380	IR-KIT	2026-11-04	CM 活着和 CM 全灭，分区后应用看到的现象一样吗	V-1057	V-1057	done	结论：完全不一样——CM 在时 11~14 秒内变成 pending mode / read-only transaction（写在 SQL 层被拒、轮不到 WAL）；CM 全灭时是挂住然后连接断开。所以「写挂住」本身就是 CM 不在的旁证，而「只读/连不上」是 CM 在正确拒绝服务
+W381	IR-KIT	2026-11-04	CM 恢复之后，正在写的主库会怎样	V-1058	V-1058	done	结论：立刻被打回 Pending / Need repair——13:39:11~13:39:56 每秒写成功，13:40:01 cron 拉起 CM，13:40:0x 写全停；cluster_state 仍是 Degraded（CM 在但不够数）。这是正确行为，现场误判成「CM 恢复失败再重启」只会把主库再停一次
+W382	IR-KIT	2026-11-04	most_available_sync 打开后降级提交，到底丢多少数据、有没有告警	V-1059	V-1059	done	结论：原主 13:38:21~13:39:56 共 80 次 INSERT 0 1 零报错，对端只有 38 行（最后一条 ts=13:39:03.504，分区始于 13:39:04）⇒ 丢 42 行，build 后两台都 38 行；应用一次错都没报。丢行数只能按「提交数 − 对端行数」算，id 跳号会放大数倍
+W383	IR-KIT	2026-11-04	丢数据那段时间审计里为什么一条 DML 都没有	V-1060	V-1060	done	结论：audit_dml_state=0（默认关闭）——丢数据窗口只有 user_logout 47 + login_success 46；实测 =0 时 insert 一个字不记、=1 时 type=dml_action 且 username/database/client_conninfo/object_name/detail_info 齐全、detail_info 是完整 SQL。所以「审计里没有 DML」是参数没开，不是日志被清；这条收窄 V-1045 的措辞
+W384	IR-KIT	2026-11-04	gs_ctl query 说 Primary/Normal，为什么写还是报只读	V-1061	V-1061	done	结论：db_state 描述的是实例进程自己的状态，不是集群允不允许它服务——分区中 local_role=Primary / db_state=Normal，同一刻写回执是 cannot execute INSERT in a read-only transaction；quorum 丢失导致的只读在 gs_ctl 里完全看不出，验证能写只有 SQL 层真写一次
+W385	IR-KIT	2026-11-04	开机后 obd cluster list 仍显示 running，但无 observer 进程 —— 判「库活没活」看进程与端口	V-1062	V-1062	done	Status (Cached) 是上次状态的副本，关机重启后不刷新
+W386	IR-KIT	2026-11-04	六次启动在 audit/ 建了六个 .aud 且全部 0 字节 —— 文件数等于启动次数	V-1063	V-1063	done	期间做过建库建表增删改查drop与失败登录，仍 0 字节
+W387	IR-KIT	2026-11-04	落盘审计三层排除：enable=true 能设但 0 字节、audit_trail 五取值全 4147、-o 启动参数被忽略	V-1064	V-1064	done	同批 -o audit_sys_operations=true 生效，证明不是通道问题
+W388	IR-KIT	2026-11-04	改 obd config.yaml 加 audit_trail 后重启，observer.config.bin 里只有 audit_log_enable	V-1065	V-1065	done	部署意图/启动参数/运行值三者可能三样
+W389	IR-KIT	2026-11-04	CE 5.0.1 建不了 Oracle 租户、MySQL 租户无 AUDIT 语句、__all_tenant_security_audit_record 0 行	V-1066	V-1066	done	表结构极全但无接口写入；企业版不适用
+W390	IR-KIT	2026-11-04	DECAYMARK 10 条标记 SQL：T+60s 还在、T+120s 归零，总量 6493→1892	V-1067	V-1067	done	内部 SQL 约 43 条/秒、client_ip=0.0.0.0 占 85%
+W391	IR-KIT	2026-11-04	重启前后 count 3385→60，min(request_time) 晚于 start_service_time	V-1068	V-1068	done	视图不跨实例且无断档标记
+W392	IR-KIT	2026-11-04	直连 2881 与经 obproxy 2883 的 client_ip/user_client_ip 对照	V-1069	V-1069	done	经代理时 client_ip=127.0.0.1、user_client_ip=真实地址
+W393	IR-KIT	2026-11-04	失败登录在 SQL_AUDIT 为 0 条、observer.log 记真实 client_ip_；enable_sql_audit=false 期间零记录	V-1070	V-1070	done	失败查询反而在视图里 ret_code=-5019
+W394	IR-KIT	2026-11-04	停 zone1 observer，从 zone2 验证可用性	V-1071	V-1071	done	select/insert/系统表全部 ERROR 4012 超时
+W395	IR-KIT	2026-11-04	停服前后对比 GV$ 的 svr_ip 分布	V-1072	V-1072	done	3689+7222 → 只剩 10394，对端整台消失
+W396	IR-KIT	2026-11-04	查 t1 副本角色后从 follower 写入	V-1073	V-1073	done	svr_ip 是 follower，leader 在 zone2
+W397	IR-KIT	2026-11-04	连两台分别插入带标记记录，交叉查 V$/GV$	V-1074	V-1074	done	只在本机 V$、两台 GV$ 都有，不重复
+W398	IR-KIT	2026-11-04	重启 zone1 后立刻查 V$ 与 min(request_time)	V-1075	V-1075	done	14370 条全是恢复期内部 SQL，1 分钟后 135 条
+W399	IR-KIT	2026-11-04	对未重启的 zone2 对比前后 V$ 与老标记	V-1076	V-1076	done	10394→4415，老标记 0，窗口 119 秒
+W400	IR-KIT	2026-11-04	带唯一标记的 select 后 grep 两台 observer.log	V-1077	V-1077	done	0/0，日志不记 SQL 正文
+W401	IR-KIT	2026-11-04	连两台各做一次错口令登录，查 GV$ 与两台日志	V-1078	V-1078	done	日志各 1 条、GV$ 的 -1045 为 0
+W402	IR-KIT	2026-11-04	对比客户端报错码与日志里的错误码	V-1079	V-1079	done	客户端 1045、日志 -4043，INFO 级
+W403	IR-KIT	2026-11-04	查两台 audit 目录的 .aud 文件数与大小	V-1080	V-1080	done	3 个文件全 0 B，等于各机启动次数
+W404	IR-KIT	2026-11-05	主库写 DML、比对两节点 pg_query_audit 的 dml_action 与 select 记录	V-1087	V-1087	done	主库 3 条 / 备库 0 条；备库自接会话 787 条 select
+W405	IR-KIT	2026-11-05	备库上试 insert/update/create table 并对照审计与 pg_log	V-1088	V-1088	done	审计 0 条、pg_log 三行 25006
+W406	IR-KIT	2026-11-05	会话级 set audit_dml_state 失败后改 gs_guc reload 并复核	V-1089	V-1089	done	55P02；reload 后 show=1、DML 立刻可见
+W407	IR-KIT	2026-11-05	在 .162 上做 4663 三档对照（策略关/策略开无SACL/策略开加SACL）	V-1090	V-1090	done	0/0/1
+W408	IR-KIT	2026-11-05	拆 4656 子类别与 Add-Content 先读（R5/R6/R7）	V-1091	V-1092	done	4656 需 HandleManipulation；写入留 ReadData
+W409	IR-KIT	2026-11-05	在 .154 上验证 journal/syslog 拓扑与停摆不回补	V-1093	V-1093	done	journal1/syslog0，回补 0
+W410	IR-KIT	2026-11-05	验证 stop rsyslog 是否真停住	V-1094	V-1094	done	只停 service 仍 active
+W411	IR-KIT	2026-11-05	验证业务自写日志与 cron 按 unit 查	V-1095	V-1096	done	50 行 vs journal 0；正文 grep 0
+W412	IR-KIT	2026-11-05	验证 rsyslog 磁盘队列落盘与补投	V-1097	V-1097	done	6207->8277B，补投 5/5
+W413	IR-KIT	2026-11-05	尝试复现 journald 限流（20000/30000 条突发）	V-1097	V-1097	done	未复现，零丢零告警，作边界
+W414	IR-KIT	2026-11-05	验证宿主层离线改 guest 磁盘后客机侧零记录（qemu-nbd+debugfs 离线写）	V-1106	V-1106	done	v4 三断言全 PASS：仪器在动/客机读到 TAMPERED/客机日志无相关记录；只读连接不改 mtime；base mtime 全程不动
+W415	IR-KIT	2026-11-05	做「收集端 0 条」四组对照（外送开关/级别过滤/设施落地/设施无 destination）	V-1107	V-1107	done	A1/B0/C0/D0 全成立；A 阳性不成立时 B/C/D 的 0 条一律不采信；默认渲染文件 0 字节；user/local0 无落盘路径
+W416	IR-KIT	2026-11-05	做「时区 vs 真时钟偏移」六组对照（A/B/C/G/R/D）	V-1108	V-1108	done	A−0.4 / B+3597.4 / C−1803.8 / G+86394.8 / R−1.3 / D−0.7(换算UTC后) 秒；只改时区换算后归零，真偏移不归零
+W417	IR-KIT	2026-11-05	验证「改时钟是否零留痕」（行数差法，非关键词 grep）	V-1109	V-1109	done	`date set from 1793877566 to 1793881166 by root` 被写下；差值 3600s 可复原；行首时间戳是改后时间
+W418	IR-KIT	2026-11-05	验证「ntpd 在跑是否等于已同步」	V-1110	V-1110	done	进程在跑但 stratum=16 / refid=INIT / reftime=(no time) / 所有 peer reach=0；日志反复 TIME_ERROR 0x41
+W419	IR-KIT	2026-11-05	测时钟跳变的连带影响（服务自重启 / 跨日文件 / latest.log）	V-1111	V-1111	done	lighttpd 记 clock jump→graceful shutdown→started；audit_20261106.log 已建而 latest.log 仍指 05
+W420	IR-KIT	2026-11-05	做「查过 / 改运行态 / 改配置 / 改配置+apply」四态对照	V-1112	V-1112	done	②态：pf 表有 1 条、config.xml 0 条、备份 4→4、日志配置类 0 行 ⇒ 运行态注入零配置痕迹
+W421	IR-KIT	2026-11-05	验证「配置里有 ≠ 在生效」与「总数判生效会误判」	V-1113	V-1113	done	apply 前 94→94 无新行；reload 后 95 且新增 pass in quick on vtnet0 …；另一轮 protocol any 被合并成 94→94
+W422	IR-KIT	2026-11-05	验证「审计无记录 ≠ 没被改」并测噪声地板	V-1114	V-1114	done	①查过 0 行 / ②改运行态 0 行 / ③改配置 4 行；起机前 60s 噪声 288 行/10s，稳定后 5 行/10s
+W423	IR-KIT	2026-11-05	读「changed configuration」记录的来源路径与备份策略	V-1115	V-1115	done	`user (root) changed configuration to /conf/backup/config-1793877888.5255.xml in /tmp/p9c_j4b`；备份 4→5；backupcount 无显式配置
+W424	IR-KIT	2026-11-05	测出向 NAT 的源端口是否保持（5 组固定源端口）	V-1116	V-1116	done	41001~41005 出网后 54225/45699/17682/9803/4098，保持 0/5，偏移集合 5 个值互不相同
+W425	IR-KIT	2026-11-05	测两台内网主机出网后源地址能不能区分	V-1117	V-1117	done	同源端口 41011 两主机 ⇒ 外发侧源地址相同、端口 9096/18034
+W426	IR-KIT	2026-11-05	核对设备 filterlog 记的是 NAT 前还是 NAT 后	V-1118	V-1118	done	内网源出现 0 次、WAN 地址 14 次，字段尾部为 src,dst,srcport,dstport
+W427	IR-KIT	2026-11-05	测会话表时效与清理语义	V-1119	V-1119	done	整表清空后目标 7→0（连带 146 条）；按内网地址杀状态目标一条没少
+W428	IR-KIT	2026-11-05	测入向 DNAT 的五元组改写与括号语义	V-1120	V-1120	done	两侧抓包同源端口同 seq（相隔 74 微秒），只有目的被改写；括号内是原始目的；源未 SNAT
+W429	IR-KIT	2026-11-05	核对入向场景日志记原始目的还是改写后目的	V-1121	V-1121	done	入接口原始目的 0 次 / 改写后端口 2 次 ⇒ rdr 先于 filter，日志只有转换后
+W430	IR-KIT	2026-11-05	测内网访问自己外网地址是否反射	V-1122	V-1122	done	默认超时且状态行无括号（包打到设备自己）；加 rdr on 内网口后出现反射映射
+W431	IR-KIT	2026-11-05	测端口转发叠加源地址伪装后内网看到谁	V-1123	V-1123	done	内网侧抓包三行源全是网关，外网客户端地址未出现 ⇒ 溯源归零
+W432	IR-KIT	2026-11-05	测 UDP 端口转发的改写与 state 形态	V-1124	V-1124	done	5353→9999 改写成立，state 为 SINGLE/NO_TRAFFIC 单边，应用层未验证
+W433	IR-KIT	2026-11-05	核对本机四个『像 CG』现象与 CG 实际状态	V-1125	V-1125	done	LsaIso PID 1544 在 + {2}=HVCI + RunAsPPL=2 + VBS=2，三源交叉均显示 CG 未运行
+W434	IR-KIT	2026-11-05	核对 Pro 版是否可能有 CG	V-1126	V-1126	done	许可表 Pro=No 仍成立，但官方另有降级机条款；IsolatedCredentialsRootSecret 本机不存在
+W435	IR-KIT	2026-11-05	测无人登录时 Get-AppxPackage 的行为与根因	V-1127	V-1127	done	无人登录 0x80070002/0 条、HKU 4 键；登录后同位置 112 条、HKU 6 键
+W436	IR-KIT	2026-11-05	核对四个包数量口径	V-1128	V-1128	done	Get-AppxPackage 112 / 用户 Packages 99 / WindowsApps 175 / 预置 41
+W437	IR-KIT	2026-11-05	测 loose 注册的包落点与签名类型	V-1129	V-1129	done	InstallLocation=C:\IR\msix\probe、SignatureKind=None、WindowsApps 175→175
+W438	IR-KIT	2026-11-05	测默认策略下能否装 MSIX	V-1130	V-1130	done	0x80073CFF 被拒；四项策略全 ABSENT；仅 AppModelUnlock 那项能放开
+W439	IR-KIT	2026-11-05	同 exe 裸跑与 MSIX 激活的进程链对照	V-1131	V-1131	done	裸跑父 cmd.exe 命令行可见；MSIX 父 explorer.exe 无应用名、参数 0、CWD=system32
+W440	IR-KIT	2026-11-05	测 MSIX 应用进程的完整性级别	V-1132	V-1132	done	提升任务拉起裸跑 High(0x3000)，MSIX 激活 Medium(0x2000)
+W441	IR-KIT	2026-11-05	核对容器日志与进程 token 是否一致	V-1133	V-1133	done	日志说桌面 AppX 容器，token 里 S-1-15-2-* 计数 0、LOCALAPPDATA 未重定向
+W442	IR-KIT	2026-11-05	测卸载后的残留与能否用残留文件复活	V-1134	V-1134	done	注册全清但文件/Prefetch 2 个/日志 24 条在；重新注册 0.5 秒成功
+W443	IR-KIT	2026-11-05	核对 4688 记录与审计策略是否一致	V-1135	V-1135	done	Process Creation=No Auditing，日志仍有 22 条开机阶段 4688，probe 裸跑与 MSIX 均 0 条
+W444	IR-KIT	2026-11-05	双机对照打印缓解注册表八项	V-1136	V-1136	done	1909 与 Win11 26H2 均八项 ABSENT、PointAndPrint 键均不存在
+W445	IR-KIT	2026-11-05	核对防火墙规则层与 profile 层是否一致	V-1137	V-1137	done	3 条 Private/Allow 规则，但 Private.Enabled=False；外部连 445/135/139/49670 全 OPEN
+W446	IR-KIT	2026-11-05	盘点 spool 四个落地目录与 DLL 基线	V-1138	V-1138	done	x64\3 42 文件 23 DLL 全为 2020-01-10；PCC 6 个 cab；W32X86\3 4 文件；color 10 个 gmmp
+W447	IR-KIT	2026-11-05	核对内置驱动是否配置加载点文件	V-1139	V-1139	done	3 个内置驱动 ConfigurationFile/DataFile 全空，Driver 字段文件均在盘上
+W448	IR-KIT	2026-11-06	测签名 .msix 在无开发者模式时能否安装	V-1140	V-1140	done	ALLOW_DEV=ABSENT 下安装成功；门槛是证书在 LocalMachine\TrustedPeople
+W449	IR-KIT	2026-11-06	核对自签证书安装后的 SignatureKind	V-1141	V-1141	done	自签 CN=P9Lab 装出 SignatureKind=Enterprise、IsDevelopmentMode=False
+W450	IR-KIT	2026-11-06	测打包安装卸载后 WindowsApps 与残留	V-1142	V-1142	done	WindowsApps 176→175 目录删除；证书/Prefetch 2/日志 4 条/.msix 全留
+W451	IR-KIT	2026-11-06	核对安装失败的两个错误码含义	V-1143	V-1143	done	未信任证书 0x800B0109；已信任未登录 0x80073D19；已登录 OK
+W452	IR-KIT	2026-11-06	测 publish 调用成功但路由不到时消息去向	V-1144	V-1144	done	A阳性 ready=1、B关键 rk.typo 调用无异常/日志0/ready=0；mandatory=True 拿到 312 NO_ROUTE
+W453	IR-KIT	2026-11-06	测 publisher confirm 回 ack 时消息是否进队列	V-1145	V-1145	done	confirm 回 Basic.Ack 但队列 ready=0 ⇒ 只证明 exchange 收到
+W454	IR-KIT	2026-11-06	测 broker 日志与 ready=0 两种误判	V-1146	V-1146	done	连发5条日志命中0但API publish=5；未ack ready=0/unacked=1，断连 requeue 回1
+W455	IR-KIT	2026-11-06	四面交叉验证队列深度的权威来源	V-1147	V-1147	done	AMQP passive 与 rabbitmqctl 四点 0/3/0/0 全一致；API 停旧值2，13采样点9处双向错位
+W456	IR-KIT	2026-11-06	测 /run 回执与任务实际执行完的时序	V-1148	V-1148	done	回执 200/10ms 时 marker 不存在，任务 sleep 6000ms 后才落盘 ⇒ 异步 JobThread
+W457	IR-KIT	2026-11-06	测回调链路断开时调度中心与执行器两面	V-1149	V-1149	done	桩500与断连接两种断链：任务跑完、本地日志写好、callbacklog 落盘、0条上报；恢复后补报非重跑
+W458	IR-KIT	2026-11-06	测失败任务的执行器日志形态	V-1150	V-1150	done	失败任务回执仍200、1003.log 完整、marker落盘，回调 handleCode=500
+W459	IR-KIT	2026-11-06	测 GLUE_SHELL 脚本是否在执行器落盘	V-1151	V-1151	done	gluesource/1_<glueUpdatetime>.sh 源码与 glueSource 逐字一致，可作取证副本
+W460	IR-KIT	2026-11-06	测 trigger_code=500 是否等于执行器挂了	V-1152	V-1152	done	registry 已有但 group.address_list=NULL；trigger_msg 明写执行器地址为空；直连 /run 200 排除假零
+W461	IR-KIT	2026-11-06	测 admin 停机期间 handle_code 与执行器本地	V-1153	V-1153	done	handle_code 停 0、任务已跑完、callbacklog 落盘；重启后同一 logId 补报改 200 且条数不变
+W462	IR-KIT	2026-11-06	测真 admin 重启后调度记录是否留存	V-1154	V-1154	done	MySQL 落库 rows=1 仍在；与最小 HTTP 桩内存清零相反，桩结论不可外推
+W463	IR-KIT	2026-11-06	测失败重试会不会产生多条调度日志	V-1155	V-1155	done	executorFailRetryCount=2 单次人工触发产生 2 条 500；alarm_status 2/0 与 handle_code 不同字段
+W464	IR-KIT	2026-11-06	测官方日志清理接口后两面留存	V-1156	V-1156	done	/joblog/clearLog type=9 后 admin 0 条，执行器 logId.log 与 marker 仍在
+W465	IR-KIT	2026-11-06	测 admin 不存在的 logId 能否靠补报出现	V-1157	V-1157	done	幽灵 logId 999001：执行器本地有日志、admin 0 条、等 34s 补报后仍 0 条
+W466	IR-KIT	2026-11-06	测六种真实 GlueType 的源码落盘与执行成败	V-1158	V-1158	done	脚本型 5 种全落盘、后缀逐字等于枚举；PYTHON/NODEJS/POWERSHELL 回调 500 而源码仍在
+W467	IR-KIT	2026-11-06	测 GLUE_GROOVY 非脚本型是否落盘	V-1159	V-1159	done	/run 500 loadNewInstance error、不新增 gluesource、无回调 ⇒ 收窄 V-1151/K4
+W468	IR-KIT	2026-11-06	测 BEAN 模式无 gluesource 时任务是否执行	V-1160	V-1160	done	BEAN 不新增 gluesource，但 marker + logId.log + 回调 200 齐全
+W469	IR-KIT	2026-11-06	测 iptables 网络分区下的回调与补报	V-1161	V-1161	done	DROP 生效、桩侧 0 条、callbacklog 落盘、删规则后补报同一 logId 200、规则无残留
+W470	IR-KIT	2026-11-06	测调度中心重启后的注册与历史记录	V-1162	V-1162	done	桩重启后执行器重新注册 1 次，但内存回调记录 0 条不会自己回来
+W471	IR-KIT	2026-11-06	测回调慢响应是否造成两面记录错位	V-1163	V-1163	done	桩延迟 9s 回 200：执行器本地记失败落 callbacklog，桩最终仍收到并记 200
+W472	IR-KIT	2026-11-06	测双 admin 共享库下的触发归因	V-1164	V-1164	done	B 触发的任务 A 看得到，但日志表无来源字段
+W473	IR-KIT	2026-11-06	测空收件人时的告警状态与投递	V-1165	V-1165	done	状态 2 但 SMTP 一封未收
+W474	IR-KIT	2026-11-06	测双节点下告警是否重复投递	V-1166	V-1166	done	两个 admin 只投一封，CAS 0→-1
+W475	IR-KIT	2026-11-06	测 SMTP 断链后是否补发	V-1167	V-1167	done	状态 3，恢复 sink 也不补发
+W476	IR-KIT	2026-11-06	测持锁节点被杀后的告警归宿	V-1168	V-1168	done	强杀后 -1 永久保留，另一节点不接手
+W477	IR-KIT	2026-11-06	核告警邮件正文的信息量	V-1169	V-1169	done	正文只带 logId，参数与结果要回 DB
+W478	IR-KIT	2026-11-06	测 Quartz 重启后的调度状态与物证	V-1170	V-1170	done	调度状态清零但 marker 仍在
+W479	IR-KIT	2026-11-06	测 Quartz 默认是否写调度历史	V-1171	V-1171	done	默认零监听器零历史，但任务真跑了
+W480	IR-KIT	2026-11-06	测 standby 恢复后的 misfire 补发形态	V-1172	V-1172	done	补发 4 次成阶梯，两字段分离
+W481	IR-KIT	2026-11-06	核调度器元数据能否还原事件	V-1173	V-1173	done	元数据只给总数，不解释来源
+W482	IR-KIT	2026-11-06	测真跨主机分区下两面记录	V-1174	V-1174	done	中心 0 条结果但另一主机已执行
+W483	IR-KIT	2026-11-06	测分区恢复后是否补报或重跑	V-1175	V-1175	done	同一 logId 补报 200，日志不增
+W484	IR-KIT	2026-11-06	测手动录入地址与注册表的关系	V-1176	V-1176	done	注册表 0 条但执行器可用
+W485	IR-KIT	2026-11-06	测跨主机时间线的时区错位	V-1177	V-1177	done	同一 epoch 两面本地时间差 8 小时
+W486	IR-KIT	2026-11-06	测 Kafka acks=0 的三种断链结局	V-1178	V-1178	done	报成功≠到达；丢包迟到补达、连接被 RST 才真丢
+W487	IR-KIT	2026-11-06	测 Kafka 消费后消息是否被删除	V-1179	V-1179	done	消费 8 条后 LED 仍 8，段文件可回捞
+W488	IR-KIT	2026-11-06	测提交位点与处理成功的关系	V-1180	V-1180	done	一次提交提交整批，未处理消息不再重投
+W489	IR-KIT	2026-11-06	核 broker 日志是否记录消息内容	V-1181	V-1181	done	两边日志 0 处含消息体
+W490	IR-KIT	2026-11-06	测打错 topic 名时的返回与副作用	V-1182	V-1182	done	打错名也 SEND_OK 并自动建 topic
+W491	IR-KIT	2026-11-06	测保留期到达后的段文件形态	V-1183	V-1183	done	60 s 后不可消费，文件仍在但为 0 字节
+W492	IR-KIT	2026-11-06	测 Kafka 重启后历史消息是否留存	V-1184	V-1184	done	两次 kill -9 后仍全量可捞
+W493	IR-KIT	2026-11-06	核 RocketMQ SEND_OK 是否含 broker 侧凭证	V-1185	V-1185	done	SEND_OK 带 msgId 与 queue
+W494	IR-KIT	2026-11-06	测 RocketMQ 消费后消息留存	V-1186	V-1186	done	换新 group 仍拿全量，commitlog 可回捞
+W495	IR-KIT	2026-11-06	测消费失败后的重投形态	V-1187	V-1187	done	reconsume=1、body 原文保留、%RETRY% 可见
+W496	IR-KIT	2026-11-06	核 consumerProgress 的口径	V-1188	V-1188	done	Diff=0 但 commitlog 仍在
+W497	IR-KIT	2026-11-06	测 commitlog 预分配的容量口径	V-1189	V-1189	done	1 GiB 文件实际只占 8 KiB
+W498	IR-KIT	2026-11-06	测合并模式下杀 2 broker 后的 ISR 行为	V-1190	V-1190	done	ISR 冻结 103.8 s，根因是 controller quorum 只剩 1/3
+W499	IR-KIT	2026-11-06	测 min.insync 不足时生产端的真实答复	V-1191	V-1191	done	不拒绝只挂起，45 s 后 Expiring，无 NotEnoughReplicas
+W500	IR-KIT	2026-11-06	测 acks=all 在 min.insync=1 下的真实副本数	V-1192	V-1192	done	acks=all 只保证 min.insync 份，isrN=1 也算成功
+W501	IR-KIT	2026-11-06	测 ISR 收缩的时间窗口	V-1193	V-1193	done	12.2 s / 10.0 s 收缩；窗口由 replica.lag.time.max.ms 决定
+W502	IR-KIT	2026-11-06	测 unclean 在 KRaft 下是否生效	V-1194	V-1194	done	不生效：leader=-1 不变、LED 5→5、日志 0 命中、无 LeaderElectionCommand
+W503	IR-KIT	2026-11-06	测 leader=-1 时的数据完整性	V-1195	V-1195	done	leader=-1 数据仍在，恢复后 LED=5
+W504	IR-KIT	2026-11-06	测多副本下消费是否删除	V-1196	V-1196	done	三份副本都在，与单副本一致
+W505	IR-KIT	2026-11-06	核三副本 du 差异的性质	V-1197	V-1197	done	差 56 B 是索引文件，不是数据不一致
+W506	IR-KIT	2026-11-06	测重启后 ISR 恢复与字节追平的时序	V-1198	V-1198	done	ISR 4.7 s 回 3，字节追平更晚
+W507	IR-KIT	2026-11-06	核手动选举工具类是否存在	V-1199	V-1199	done	130 jar 内无该类，手动路径不通
+W508	IR-KIT	2026-11-06	测 SYNC_MASTER 下 SEND_OK 是否等于副本已确认	V-1200	V-1200	done	不等于：3~5 ms SEND_OK 而 diff 涨 896 B
+W509	IR-KIT	2026-11-06	测副本冻结后 HA 连接的存活窗口	V-1201	V-1201	done	21.7 s 掉线；SIGCONT 后 34.4 s 重连并补齐
+W510	IR-KIT	2026-11-06	核缺副本时是否出现 FLUSH_SLAVE_TIMEOUT	V-1202	V-1202	done	三种形态日志 0 命中，未拿到触发条件
+W511	IR-KIT	2026-11-06	测 master 被杀后路由剔除的耗时	V-1203	V-1203	done	≤3 s 剔除，channel close 驱动
+W512	IR-KIT	2026-11-06	测 master 假死后路由保留的时长	V-1204	V-1204	done	无 FIN 时保留到 130 s，空闲扫描剔除
+W513	IR-KIT	2026-11-06	对照两种死法的写失败报文	V-1205	V-1205	done	No route=已剔除；call timeout=在路由里但不应答
+W514	IR-KIT	2026-11-06	测 master 死后读与 admin 是否降级	V-1206	V-1206	done	读到 22 条、progress 正常，只有写失败
+W515	IR-KIT	2026-11-06	测 master 假死时消费与 progress 的表现	V-1207	V-1207	done	got=0 且 progress 超时 14996 ms
+W516	IR-KIT	2026-11-06	测消费失败后的重投时间间隔	V-1208	V-1208	done	10.1/30.0/60.1/120.1 s，delayLevel=reconsume+3
+W517	IR-KIT	2026-11-06	定位 %DLQ% 的触发闸门在客户端还是 broker	V-1209	V-1209	done	闸门在客户端 maxReconsumeTimes；broker retryMaxTimes 无效
+W518	IR-KIT	2026-11-06	测 controller mode 下 master 被 SIGKILL 后的选主耗时	V-1210	A555	done	controller mode 选主 ≤1.2 s，新客户端即刻可写
+W519	IR-KIT	2026-11-06	测自动切换后客户端侧真实恢复时间与路由周期的关系	V-1211	A555	done	切换秒级但停机 25.9 s，由 pollNameServerInterval=30s 决定
+W520	IR-KIT	2026-11-06	测两种死法在客户端侧的报错差异	V-1212	A555	done	SIGKILL 快失败 2ms / SIGSTOP 每条卡 3000ms，报错文字即故障形态指纹
+W521	IR-KIT	2026-11-06	测假死（SIGSTOP）下 controller 的判死耗时	V-1213	A555	done	SIGSTOP 选主 11.1 s（心跳超时），namesrv 16.2 s 才换
+W522	IR-KIT	2026-11-06	测旧 master 回归后的角色归属	V-1214	A555	done	旧 master 回归与 SIGCONT 均自动降 SLAVE，无双主
+W523	IR-KIT	2026-11-06	测 DLedger 三节点 kill leader 后的选举	V-1215	A555	done	DLedger kill leader 后 7.1 s 选新主，term+1
+W524	IR-KIT	2026-11-06	测 DLedger 切换期间的数据连续性	V-1216	A555	done	DLedger 切换零丢失：377 = 10 + 362 + 5，diff=0
+W525	IR-KIT	2026-11-06	区分 DLedger 与 controller 的客户端报错指纹	V-1217	A555	done	DLedger 失败指纹 No route info，与 controller 的 connect failed 可区分
+W526	IR-KIT	2026-11-06	测 quorum 失去多数派时发布侧的真实表现	V-1218	A556	done	少数派不报错只挂起 49142 ms，零失败不等于可用
+W527	IR-KIT	2026-11-06	测 quorum 挂起时长与多数派恢复时刻的关系	V-1219	A556	done	挂起时长≈多数派恢复时刻（+49.15 s vs leader 变更 +49.1 s），非固定超时
+W528	IR-KIT	2026-11-06	用空载对照组证明少数派期间读数不可用	V-1220	A556	done	少数派期间 mgmt 与 list_queues 都不出数，空载对照 10/10 None
+W529	IR-KIT	2026-11-06	对照两族在少数派下的可用性差异	V-1221	A556	done	classic 少数派照常服务 2522 条 0 失败，quorum 挂起 49s——分界是有无多数派概念
+W530	IR-KIT	2026-11-06	对比两类队列的「同步了没有」判据	V-1222	A556	done	quorum 看 Raft state/index/term，classic 看 pid/slave_pids/synchronised_slave_pids
+W531	IR-KIT	2026-11-06	测客户端连接位置对故障感知的影响	V-1223	A556	done	连非 leader 完全无感（2456/0），连 leader 418 次重连失败但单条仅 6ms
+W532	IR-KIT	2026-11-06	测 AMQP 连接异常的可读性	V-1224	A556	done	AMQPConnectionError.str() 为空串，真因在 args[0]
+W533	IR-KIT	2026-11-06	测两种 dump 采集方式的产物形态与可检索性差异	V-1225	A557	done	comsvcs MiniDump 出 triage dump（176KB/11 流/Flags 0x00200000）搜不到证据；MiniDumpWriteDump 0x2 才是 148MB 全内存
+W534	IR-KIT	2026-11-06	测登录方式对 LSASS 中可提取凭据的影响（0 处 vs 3 处）	V-1226	A557	done	仅 WinRM 登录 dump 里 NTLM 命中 0 处；控制台交互登录后同机同工具命中 3 处（间距 16 字节）
+W535	IR-KIT	2026-11-06	测明文口令在 LSASS 中是否可检索（WDigest 默认态）	V-1227	A557	done	WDigest 默认关闭在含有效对照的两组里明文均 0 命中，不能当保护生效证据
+W536	IR-KIT	2026-11-06	测内存搜索器在大数组上的静默失败并加自检断言	V-1228	A557	done	PowerShell [Array]::IndexOf 对 148MB 数组静默返回 0，连 lsass.exe 都搜不到；须 C# 化并把已知串命中写成硬断言
+W537	IR-KIT	2026-11-06	测端口转发下「TCP 可连」与「服务可用」的分离	V-1229	A557	done	hostfwd 下 14 次 tcp_accept=OK 但 http 零字节；判据只能是应用层应答（WinRM 活时回 405）
+W538	IR-KIT	2026-11-06	测 VSM 引导项在缺 TPM 时的 bootmgr 行为	V-1230	A557	done	VSM 引导项缺 TPM 时 bootmgr 报 0xc0000189 且提示 blocked until reboot，重启无效；加 SMM 也不解决
+W539	IR-KIT	2026-11-06	测两种 hypervisor 下 Windows 暴露的虚拟化能力面	V-1231	A557	done	VMware 下 VMMonitorModeExtensions/SLAT 均 False，QEMU-KVM 下均 True；AvailableSecurityProperties 4,5,6 → 1,5
+W540	IR-KIT	2026-11-06	测空 NVRAM 下 UEFI 的回退自举路径	V-1232	A557	done	空 NVRAM 仍能 starting Boot0002；ESP 的 BOOTX64.EFI 与 bootmgfw.efi 字节相同（c637ff8e），回退路径可自举
+W541	IR-KIT	2026-11-06	测未同步 mirror 被提升后的消息可见量变化（300 条全丢）	V-1233	A558	done	未同步 mirror 被提升后 300 条全丢且 confirm 全成功（静默消失），只能靠 synchronised_slave_pids 判
+W542	IR-KIT	2026-11-06	测拒绝提升时队列的可用性表现（404 timeout）	V-1234	A558	done	拒绝提升时队列 30 秒仍不可用并报 404 NOT_FOUND，属受控关闭的保护而非丢数据
+W543	IR-KIT	2026-11-06	对照死法与两个 promote 参数的四种组合	V-1235	A558	done	提升与否由死法×ha-promote-on-shutdown/failure 决定：受控默认不提升、崩溃默认提升
+W544	IR-KIT	2026-11-06	测「未同步」状态的正确构造顺序（先有数据再加 policy）	V-1236	A558	done	空队列加 mirror 会瞬间同步（synced=2）造不出未同步；必须先灌数据再加 policy 才 synced=0
+W545	IR-KIT	2026-11-06	测已同步基线下的切换耗时与丢失量（2.5 s / 0）	V-1237	A558	done	已同步镜像杀 leader 后 2.5 秒切换、300 条零丢失，作对照基线
+W546	IR-KIT	2026-11-07	对照 basic_consume 与 basic_get 两种消费方式下的 prefetch 生效范围	V-1238	A559	done	prefetch 只约束 basic_consume，对 basic_get 完全无效：设 prefetch=1 仍拉走 50 条要先查消费方式
+W547	IR-KIT	2026-11-07	测未 ack 消息在连接关闭后的重投形态与计数变化	V-1239	A559	done	未 ack 消息在连接关闭后全量 requeue 且逐条 redelivered；messages 在 unacked 期间不下降
+W548	IR-KIT	2026-11-07	对照 reject 与 nack 在 quorum 队列上的死信链路轨迹	V-1240	A559	done	3.9.27 上 reject 与 nack 都递增 x-delivery-count 并在 delivery-limit 后死信，4.x 文档不可套用
+W549	IR-KIT	2026-11-07	测 DLX 四种触发下 x-death 的字段与 reason 分型	V-1241	A559	done	x-death 自带原队列/原因/次数/UTC/路由键，DLQ 突增必须先按 reason 分型再定方向
+W550	IR-KIT	2026-11-07	重标定 pika 1.4.4 的 publisher confirm 返回值语义	V-1242	A559	done	pika 1.4.4 confirm_delivery 后发布仍返回 None，判成功只能靠异常、旧纪律继续适用
+W551	IR-KIT	2026-11-07	量化 mirror rejoin 时本地过期副本的丢弃量与 leader 重传量	V-1243	A559	done	mirror rejoin 丢弃本地 300 条过期副本，leader 全量重传队列全长 500 条（batch 4096），零重复零丢失
+W552	IR-KIT	2026-11-07	验证 5 节点集群下 quorum 队列的默认副本数	V-1244	A559	done	5 节点集群不设 group-size 仍只有 3 副本，判冗余只认 quorum_status 成员列表
+W553	IR-KIT	2026-11-07	对照 3 副本与 5 副本在同一故障（杀 2 台）下的可用性	V-1245	A559	done	杀 2 台在 3 副本静默挂起 49 142 ms、在 5 副本 0.34 s 可用，少数派是比例不是台数
+W554	IR-KIT	2026-11-07	测 unclean=false 时落后副本能否被选为主（故障后写入与消费可用性）	V-1246	A559	done	unclean=false 拒绝从 SyncStateSet 外选主，故障后 0/3 写入并报 No route info，属无主不可用而非数据丢失
+W555	IR-KIT	2026-11-07	测 unclean=true 时落后副本升主后的写入可用性与消息可见量（含换组复验）	V-1247	A559	done	unclean=true 选落后副本为主后 3/3 可写，但 30 条独写消息三轮只见 14/2/19 条且复验不一致，定量丢失量标为未测
+W556	IR-KIT	2026-11-07	用服务端位点标定重测 unclean=true 后 master 独写消息的最终可见量	V-1248	A560	done	unclean=true 且 slave 已移出 SyncStateSet 时，位点收敛后 30/30 全量不可读，可写不等于完整
+W557	IR-KIT	2026-11-07	设计并复验「定量丢失量」的探针标定链	V-1249	A560	done	定量丢失量必须靠位点真值 + 空载对照 + 连续 3 次收敛 + 三组独立消费守恒，四者缺一即未测
+W558	IR-KIT	2026-11-07	对照恢复窗口单次采样与位点收敛后的读数	V-1250	A560	done	恢复窗口单次消费读数会从 2 漂到 19，位点收敛后归零，中间态机制未测不编造
+W559	IR-KIT	2026-11-07	用位点真值复核 false 臂的队列可读性	V-1251	A560	done	unclean=false 的无主只锁写入，位点与基线仍可读，got=0 是窗口内假零
+W560	IR-KIT	2026-11-07	用 javap 坐实 5.1.4 位点 API 并修正探针	V-1252	A560	done	5.1.4 位点取法是 examineTopicStats → TopicStatsTable，没有 fetchPublishMessageQueues
+W561	IR-KIT	2026-11-07	定位并修复端口断言的检查器自造假 FAIL	V-1253	A560	done	sh().strip() 吃尾空格让端口断言漏掉 9878，属检查器假 FAIL，改正则后 5 端口全 PASS
+W562	IR-KIT	2026-11-07	修正汇总口径并从原日志复算	V-1254	A560	done	汇总把 unclean=false 的 A 臂算成 loss 属自造假数据，排除后重算 loss=[30,30,30]
+W563	IR-KIT	2026-11-07	装配路线 B 三副本并做三臂多数派边界对照	V-1255	A560	done	路线 B 同机三 controller 实证：保 2/3 仍能选主，失多数派或全挂只丧失切换能力、路由仍在
+W564	IR-KIT	2026-11-07	独立复核发布包全形态凭据并订正检查器假阳性	V-1256	A561	done	发布包零明文要三条独立证据链；检查器报的 61 处 FAIL 先按上下文定性再收窄判据
+W565	IR-KIT	2026-11-07	量化凭据清理的检索口径边界	V-1257	A561	done	凭据复验必须区分 tracked 与全工作区，发布包 0 命中才是外发判据
+W566	IR-KIT	2026-11-07	调小重试上限制造毒消息并核验死信主题属性	V-1258	A561	done	死信生成要主题+配置回读+属性三证；10.1 s 是第 1 次重试间隔的实测值
+W567	IR-KIT	2026-11-07	从死信主题读回并逐条原样回灌，复验集合守恒	V-1259	A561	done	死信回灌是复制不是搬运；回执与集合守恒之外必须检查原主题总条数
+W568	IR-KIT	2026-11-07	定位并修复两轮 DLQ 工装假零	V-1260	A561	done	零结果先查工装与判据，禁止把工装缺陷写成被测系统能力边界
+W569	IR-KIT	2026-11-07	实证 classic 队列原地转 quorum 被拒	V-1261	A561	done	原地转换被 409 等价性冲突拒绝；判迁移看 declare 返回与 type 回读
+W570	IR-KIT	2026-11-07	按官方就地迁移路径实测 classic→quorum 全链	V-1262	A561	done	就地迁移＝临时队列+两次 shovel+删旧建新；守恒需消息数+类型回读+body 集合
+W571	IR-KIT	2026-11-07	用内核丢包制造真实分区并做三臂策略对照	V-1263	A561	done	ignore 模式分区后 split-brain 且需手工恢复；判分区用节点自视角+日志+Mnesia 事件
+W572	IR-KIT	2026-11-07	实测 Kafka producer 压缩的段文件收益与消费守恒	V-1264	A561	done	压缩生效看段文件字节数，安全看三数守恒；配置回读与 SEND_OK 都不够
+W573	IR-KIT	2026-11-07	归纳检查器假零形态并落实授权门禁的最小影响面	V-1265	A561	done	FAIL 先证「该通过时能通过」；高风险实验要独立端口+限定接口+四层回滚
+W574	IR-KIT	2026-11-07	在 Kafka 上做事务隔离级别双读与位点对照	V-1266	A562	done	同批记录两种隔离级别结论相反：判「有没有数据」先看隔离级别与位点
+W575	IR-KIT	2026-11-07	用段文件 dump 区分「事务中止」与「数据损坏」	V-1267	A562	done	事务中止是「盘上有、committed 读不到」，判据是 endTxnMarker 不是消费结果
+W576	IR-KIT	2026-11-07	制造悬挂事务并观察 LSO 队头阻塞与超时恢复	V-1268	A562	done	新消息消费不到先查悬挂事务：LSO 会连带挡住后续普通消息
+W577	IR-KIT	2026-11-07	验证跨 topic 事务的原子可见性	V-1269	A562	done	跨 topic 部分可见不是丢数据：先确认是否同一事务边界
+W578	IR-KIT	2026-11-07	用离线段文件 dump 判定事务提交/中止	V-1270	A562	done	事务状态可离线判：isControl + endTxnMarker，grep 别带 isTransactional
+W579	IR-KIT	2026-11-07	对照两种 Admin API 对刚创建事务的可见性	V-1271	A562	done	判事务状态用 describe 不用 list：list 会漏刚建的事务
+W580	IR-KIT	2026-11-07	用超时小于等待时长制造 fence 并对照修复	V-1272	A562	done	Fenced 不一定是双生产者：超时自动中止同样会 fence，数据已被丢弃
+W581	IR-KIT	2026-11-07	用假私服抓 Authorization 并解码验证上线形态	V-1273	A562	done	Basic 是 Base64 不是加密：拿到即按明文处置并追溯私服地址
+W582	IR-KIT	2026-11-07	按四类形态盘点私有源凭据落点	V-1274	A562	done	凭据落点按四类形态搜，只搜 password= 会漏掉一半
+W583	IR-KIT	2026-11-07	核对凭据文件权限并说明影响面	V-1275	A562	done	凭据文件默认 644：找到明文不等于控制住了访问
+W584	IR-KIT	2026-11-07	对照三臂讨论「配置里没有」的误判	V-1276	A562	done	配置里搜不到不等于没配过：history 与环境变量是另外两层
+W585	IR-KIT	2026-11-07	用假私服量化「无认证头」的多种成因	V-1277	A562	done	抓包无 Authorization 不等于没配凭据：只能写未观察到
+W586	IR-KIT	2026-11-07	用魔数识别被改名的附件	V-1278	A563	done	附件类型只看魔数，扩展名可完全对调
+W587	IR-KIT	2026-11-07	离线判宏文档	V-1279	A563	done	宏判定只看 zip 条目，不需要 Office
+W588	IR-KIT	2026-11-07	对照不同工具产出的 zip 形态	V-1280	A563	done	条目分隔符是版本行为，判真 OOXML 看 Content_Types
+W589	IR-KIT	2026-11-07	用 PowerShell 造 LNK 并全文件搜 Tracker	V-1281	A563	done	LNK 无 Tracker 是常态，不能当作清理证据
+W590	IR-KIT	2026-11-07	读 MountedDevices 判盘符历史角色	V-1282	A563	done	挂载痕迹在注册表里，卸载不清；值形态区分固定卷与光驱
+W591	IR-KIT	2026-11-07	用备用数据流判下载来源	V-1283	A563	done	下载来源看 ADS，不看属主和时间
+W592	IR-KIT	2026-11-07	用 OLE 专有流判存盘软件	V-1284	A563	done	WPS 存过会留 WpsCustomData / ETExtData
+W593	IR-KIT	2026-11-07	用 WPS COM 生成 docx 观察真实格式	V-1285	A563	done	.docx 也可能是 OLE：扩展名不等于容器
+W594	IR-KIT	2026-11-07	用 OLE 里嵌 OOXML 的文件验证误判	V-1286	A563	done	is_zipfile 有假阳性，判容器先看魔数
+W595	IR-KIT	2026-11-07	用 COM 与注册表判办公软件身份	V-1287	A563	done	ProgID 会被冒充，判办公软件看安装目录与 CLSID
+W596	IR-KIT	2026-11-07	用 WPS 保存 xlsm 观察是否含宏	V-1288	A563	done	.xlsm 不等于有宏，判宏看条目
+W597	IR-KIT	2026-11-07	用自建 MTA 观察 relaxed 对齐	V-1289	A563	done	dmarc=pass 只代表对齐，不代表域被授权
+W598	IR-KIT	2026-11-07	改 DMARC 记录做两轮对照	V-1290	A563	done	adkim/aspf 能把 dmarc 结论整体翻转，必须读出来
+W599	IR-KIT	2026-11-07	用解析器差异复现 none	V-1291	A563	done	dmarc=none 是没查到，不是通过
+W600	IR-KIT	2026-11-07	对照签名头、签名方日志与 AR 字段	V-1292	A563	done	AR 缺 dkim= 不代表没签名，签名要另找签名方日志
+W601	IR-KIT	2026-11-07	改 RejectFailures 对照投递与拒收	V-1293	A563	done	dmarc=fail 是评估，邮件被不被拒看接收方策略
+W602	IR-KIT	2026-11-07	开 LogWhy 取签名方日志 + 停 milter 做负对照	V-1294	A563	done	签没签看签名方日志；NO_SIG 先查 milter 活没活
+W603	IR-KIT	2026-11-07	复盘三种「没有 AR 头」的成因	V-1295	A563	done	milter 静默失效有多条痕迹，邮件 250 不代表链路健康
+W604	IR-KIT	2026-11-07	踩默认值后修正配置	V-1296	A563	done	opendmarc 默认忽略回环，IgnoreHosts 接文件路径
+W605	IR-KIT	2026-11-07	四臂重放隔离 DKIM 与 SPF	V-1297	A564	done	DMARC 结论可单独由 DKIM 严格对齐决定，aspf 无 SPF 时不起作用
+W606	IR-KIT	2026-11-07	停 milter 造连接失败跑三值	V-1298	A564	done	三值失败形态与拒绝阶段不同，tempfail 不入队
+W607	IR-KIT	2026-11-07	跑 Mode × InternalHosts 六臂	V-1299	A564	done	dkim= 有无由 InternalHosts 决定，Mode 只是开关
+W608	IR-KIT	2026-11-07	实体化 resolv.conf 后默认解析器回读	V-1300	A564	done	写穿 symlink 会造 dmarc=none 假象，显式 dig 会掩盖
+W609	IR-KIT	2026-11-07	关掉 SPFSelfValidate 做 SPF 隔离	V-1301	A564	done	SPFSelfValidate 对 loopback 无条件 pass，是假 PASS
+W610	IR-KIT	2026-11-07	只读扫系统 LNK + 自造三样本	V-1302	A564	done	Tracker 有无取决于生成器/OS/完整度，不可跨系统外推
+W611	IR-KIT	2026-11-07	十臂下载对照 + 正负 ADS 对照	V-1303	A564	done	8 条裸 API 下载不写 MOTW，无 ADS 不等于非下载
+W612	IR-KIT	2026-11-07	双机两臂对照（邮件与 MQ 各一套）	V-1304	A565	done	回环实验测不到按来源放行的拒绝分支，必须双机对照
+W613	IR-KIT	2026-11-07	同一签名件 local/cross 两臂跑 SPF 自校验	V-1305	A565	done	回环的 spf=pass 是假 PASS，跨机才真查 SPF
+W614	IR-KIT	2026-11-07	六场景 × 双机两臂逐阶段比对	V-1306	A565	done	策略与降级形态可跨机外推，来源相关控制不可
+W615	IR-KIT	2026-11-07	单独复现 250 后的队列与日志去向	V-1307	A565	done	250≠送达；立刻双 bounce 会让队列变空，队列空不能反推没发过
+W616	IR-KIT	2026-11-07	备份三件套后删库并逐项观测	V-1308	A565	done	dnf 没有 history clear 子命令，真实清理是删 sqlite 三件套
+W617	IR-KIT	2026-11-07	删库前后逐项比对日志/rpmdb/库文件	V-1309	A565	done	空 history 不等于没装过，重建空库本身就是清理痕迹
+W618	IR-KIT	2026-11-07	全库 vmx 与运行列表交叉核对 + 只读身份复核	V-1310	A566	done	台账目录不等于实体全集，判不存在要四路合一且回读历史真值
+W619	IR-KIT	2026-11-07	三机统一 cookie/hosts 后组集群并做真读写	V-1311	A566	done	跨发行版跨 patch 跨 OTP 可成集群且业务读写可用，版本差不是障碍
+W620	IR-KIT	2026-11-07	2v1 分区注入 + 多数派读写 + 少数派应答三臂	V-1312	A566	done	完全分区全停不能套到 2v1，2v1 下多数派继续服务
+W621	IR-KIT	2026-11-07	延长恢复窗口后逐节点三路判活 + 人工干预对照	V-1313	A566	done	running 只代表分布层连通，恢复必须逐节点判活，自动恢复不保证
+W622	IR-KIT	2026-11-07	最小事务预演后并行重装并三路判活	V-1314	A566	done	显式元包把 21 包撑成 170 包，元包未装不等于运行时没装
+W623	IR-KIT	2026-11-07	逐型修复装配脚本并在正样本复核	V-1315	A566	done	跨机集群的七处零结果全是工装自造，先查检查器再查被测系统
+W624	IR-KIT	2026-11-07	eBPF 正样本复现（改 d_reclen + write_user）	V-1316	A567	done	eBPF 隐藏进程在内核 5.15 可复现，判「隐藏」必须三态对照而非单次读数
+W625	IR-KIT	2026-11-07	隐藏态多读法对照（readdir vs 直接路径）	V-1317	A567	done	readdir 全漏不代表进程不存在，直接路径与 kill -0 才是判活基准
+W626	IR-KIT	2026-11-07	cgroup 交叉验证（不经 getdents64）	V-1318	A567	done	cgroup 是绕过 readdir 隐藏的独立视图，命中即强旁证
+W627	IR-KIT	2026-11-07	bpftool prog/link 基线对比 + dmesg 高危 helper 告警	V-1319	A567	done	eBPF 自身审计（基线增量 + link 数 + 内核告警）比按名字猜更可靠
+W628	IR-KIT	2026-11-07	d_reclen 自洽校验 + 三内核误报率取样	V-1320	A567	done	d_reclen 自洽校验字节级可复算且正常系统零误报，是隐藏检测的最小判据
+W629	IR-KIT	2026-11-07	verifier 日志定位 + link 条数断言 + 遍历上限指纹	V-1321	A567	done	eBPF「加载成功」不等于「全部 hook 生效」，必须断言 link 条数
+W630	IR-KIT	2026-11-07	core_pattern 管道 handler 权限与 namespace 实测	V-1322	A567	done	core_pattern 的 |/ handler 以 root 在宿主 init ns 执行，是提权与逃逸的关键一环
+W631	IR-KIT	2026-11-07	四格对照定位内核告警的触发时点与条件	V-1323	A567	done	内核在写入不安全 core_pattern 时即告警，但无告警不能反推未被改过
+W632	IR-KIT	2026-11-07	崩溃留痕分叉排查（dmesg/syslog/var-crash）	V-1324	A567	done	「日志没有 segfault」不能证明没有崩溃，痕迹随 core_pattern 指向而变
+W633	IR-KIT	2026-11-07	autoheal 分区期三台分别取 status/端口/HTTP	V-1325	A567	done	autoheal 下多数派 cluster_status 会挂住，与 pause_minority 现象反向
+W634	IR-KIT	2026-11-07	撤规则后三台 Running Nodes 与进程 uptime 对照	V-1326	A567	done	autoheal 恢复不重启进程，uptime 不能当愈合判据
+W635	IR-KIT	2026-11-08	pause_if_all_down 配置形态与两种失败写法	V-1327	A568	done	pause_if_all_down 的节点列表是映射不是列表，配置失败痕迹只在 stdout 日志
+W636	IR-KIT	2026-11-08	pause_if_all_down 两臂：部分可见服务、全部不可见停服	V-1328	A568	done	pause_if_all_down 只在列出的节点全部不可见时停服，部分可见照常服务
+W637	IR-KIT	2026-11-08	cluster_status 挂住不是分区通用症状（三成因）	V-1329	A568	done	cluster_status 挂住有三种成因，不能反推分区角色
+W638	IR-KIT	2026-11-08	iptables 按端口挑方向会造成假分区（双向断言纠正）	V-1330	A568	done	网络隔离必须双向断言 + 对照臂，否则分区可能没真注入
+W639	IR-KIT	2026-11-08	Kafka 事务 ISR 收缩到 min.isr 仍可写	V-1331	A568	done	ISR 等于 min.insync.replicas 时事务仍可提交
+W640	IR-KIT	2026-11-08	剩 1 broker 时事务卡 InitProducerId（报错指纹）	V-1332	A568	done	事务失败点在协调层不在数据层，报错文字可区分
+W641	IR-KIT	2026-11-08	悬挂事务使 read_committed 静默截断（90 vs 207）	V-1333	A568	done	悬挂事务不报错只截断，取证必须标明 isolation.level
+W642	IR-KIT	2026-11-08	ghostscan 实测：6 类假阳性（KASLR/ownerless/视图差异）	V-1334	A568	done	扫描器输出不可直接采信，6 类命中是环境常态
+W643	IR-KIT	2026-11-08	声明过期机检（不漏项 + 不漂回去，不做语义判断）	V-1335	A568	done	声明过期是系统性漂移，机检只保证不漏项与不回退
+W644	IR-KIT	2026-11-08	M8 同步调参：batch 是 policy key 且非瓶颈	V-1336	A569	done	ha-sync-batch-size 是 policy key，且对同步耗时无可测影响
+W645	IR-KIT	2026-11-08	mirroring_sync_max_throughput 在 3.9.27 已移除（订正归因）	V-1337	A569	done	「版本移除」不是「环境不具备」，两条独立证据才判得准
+W646	IR-KIT	2026-11-08	PSL 快照滞后 3560 条（量化）	V-1338	A569	done	离线 PSL 快照滞后可量化，34% 的后缀不在其中
+W647	IR-KIT	2026-11-08	PSL private 段导致假对齐（DMARC 对齐口径分歧）	V-1339	A569	done	private 段是否计入改变对齐结论，必须显式声明口径
+W648	IR-KIT	2026-11-08	投递类实验两个假数据（confirm 丢消息/回读过早）	V-1340	A569	done	「发送成功」不等于「数据落地」，投递实验必须回读断言
+W649	IR-KIT	2026-11-08	ghostscan 正样本召回 1/1（两路命中），但区分度 0	V-1341	A570	done	扫描器召回可测：三臂法 + 逐行 diff，命中看增量
+W650	IR-KIT	2026-11-08	ownerless 判词对真后门与常规程序同时成立	V-1342	A570	done	「解析不出持有者」不等于「无主」，更不等于「恶意」
+W651	IR-KIT	2026-11-08	配置键合法性三层取证（含假零 glob）	V-1343	A570	done	「被接受」只证明存进去了，「被拒」不证明版本删了
+W652	IR-KIT	2026-11-08	容器内子进程崩溃 ⇒ 宿主 root 执行（PID 1 不产生 core）	V-1344	A571	done	容器内崩溃能逃逸，但只有子进程会触发；PID 1 不产生 core
+W653	IR-KIT	2026-11-08	%P≠%p 即崩溃在别的 pid ns	V-1345	A571	done	两个 pid 字段不一致，就是「崩溃发生在容器里」的硬证据
+W654	IR-KIT	2026-11-08	容器内可写 /proc/sys 即等于能改宿主 sysctl	V-1346	A571	done	sysctl 是全局的，容器隔离不了它；ro 挂载是唯一拦阻
+W655	IR-KIT	2026-11-08	pause_if_all_down 三台同挂 ⇒ 全员停服	V-1347	A572	done	三台同挂时全部停服，指纹与少数派停服相同，只能靠拓扑区分
+W656	IR-KIT	2026-11-08	撤分区后不保证全员自愈（多数派视角掩盖停服）	V-1348	A572	done	「多数派显示都在跑」不等于「每台都在服务」
+W657	IR-KIT	2026-11-08	recover=ignore 下 start_app 假成功，需 restart	V-1349	A572	done	「Starting node ...」不等于节点在服务，恢复只认端口
+W658	IR-KIT	2026-11-08	autoheal 三台同挂与 ignore 同型（含半死中间态）	V-1350	A574	done	autoheal 不会让全员自动回来；「端口在听」不等于在服务
+W659	IR-KIT	2026-11-08	MySQL 切 syslog sink 成功但零输出	V-1351	A573	done	配置读回一致不等于有日志，必须三处交叉验证
+W660	IR-KIT	2026-11-08	MySQL 日志不截断（5000 字符完整）	V-1352	A573	done	「日志截断」是 MariaDB 语义，MySQL 上不能这样解释
+W661	IR-KIT	2026-11-08	pid ns 内跑差集扫描器 ⇒ 自报隐藏进程	V-1353	A574	done	扫描器要跑在宿主 ns；差集两视图的 pid 编号体系必须一致
+W662	IR-KIT	2026-11-08	dnf 删历史库自动重建空库，日志独立留痕	V-1354	A574	done	删库不等于删痕；判据要看 ID 起点与 dnf.log 时间线
+W663	IR-KIT	2026-11-08	Kafka 三类故障在集群层面同型	V-1355	A575	done	ISR 掉与生产中断不能区分故障性质
+W664	IR-KIT	2026-11-08	真死/假死靠故障机自身三件套区分	V-1356	A575	done	端口消失=真死；T 状态+端口在听+僵尸连接=假死
+W665	IR-KIT	2026-11-08	假死期元数据请求长时间挂住	V-1357	A575	done	命令卡住可以是对端假死的指纹，不是网络慢
+W666	IR-KIT	2026-11-08	npm Bearer / pip Basic，pip config 回显明文	V-1358	A576	done	两家认证头不同；pip 一条命令就能打出明文
+W667	IR-KIT	2026-11-08	token 权限与 environ 泄露面	V-1359	A576	done	600 挡住跨用户；环境变量对同机 root 仍可见
+W668	IR-KIT	2026-11-08	vhd 的 file 认成 data；cab 条目数两工具不一致	V-1360	A576	done	镜像类分诊别只靠 file；条目数要写清工具
+W669	IR-KIT	2026-11-08	QR 边距是杀手，低分辨率可解	V-1361	A576	done	扫不出先看边距；PDF 内嵌靠渲染解码
+W670	IR-KIT	2026-11-08	pkill -u 影子账户等价杀光 root	V-1362	A577	done	按用户杀进程在 UID 0 上等于杀光 root
+W671	IR-KIT	2026-11-08	userdel 删不掉是 UID 0 复用的第二面	V-1363	A577	done	userdel 说被 PID 1 用 ⇒ UID 0 复用
+W672	IR-KIT	2026-11-08	root 全灭后机内零通道，只能宿主复位	V-1364	A577	done	别指望控制台：getty 也是 root
+W673	IR-KIT	2026-11-08	端口在听不代表服务在跑，要读 banner	V-1365	A577	done	connect 成功可能是孤儿 fd
+W674	IR-KIT	2026-11-08	日志删行优先按偏移截回，别整体重写	V-1366	A577	done	按偏移截回，重写只作兜底
+W675	IR-KIT	2026-11-08	pid 文件无换行会粘成假 PID	V-1367	A577	done	读 PID 必须强制换行 + 校验 cmdline
+W676	IR-KIT	2026-11-08	端口十六进制，十进制 grep 是假零	V-1368	A577	done	查端口先转十六进制；单表不可否定
+W677	IR-KIT	2026-11-08	独立副本要么真在包里，要么写清楚来源	V-1369	A577	done	来源三分：pack/system/missing
+W678	IR-KIT	2026-11-08	preload 无效库只 ignored，但污染证据	V-1370	A577	done	preload 存在是 IOC，不等于已加载
+W679	IR-KIT	2026-11-08	kysec kmod：deny 连 -f 都拦，allow 真能卸	V-1371	A578	done	permissive 是真停拦，不是只记录
+W680	IR-KIT	2026-11-08	kysec 拦截只在 dmesg，audit 里没有	V-1372	A578	done	拦截痕迹在 dmesg，不在 audit
+W681	IR-KIT	2026-11-08	kysec_get 查不到模块也返 0	V-1373	A578	done	错误在 stderr、退出码是 0
+W682	IR-KIT	2026-11-08	kmod 只防卸载不防加载，状态不按名持久	V-1374	A578	done	能加载 ≠ 防线失效；残留看 whlist.db
+W683	IR-KIT	2026-11-08	沙箱内内核版本是 4.19.0-gvisor 假值	V-1375	A579	done	见 -gvisor 后缀就别套内核判据
+W684	IR-KIT	2026-11-08	沙箱在宿主只有 4 个进程，exe 才是 sentry	V-1376	A579	done	宿主看不到沙箱内进程，别当隐藏术
+W685	IR-KIT	2026-11-08	沙箱隔离内核不隔离文件，能读宿主 shadow	V-1377	A579	done	沙箱能读宿主文件，写不落盘
+W686	IR-KIT	2026-11-08	沙箱退出无残留，只靠 history/audit/二进制	V-1378	A579	done	运行期取证，退出即无痕
+W687	IR-KIT	2026-11-08	OCSP 签名证书只能显式申领，重启与重装都不行	V-1379	A580	done	重装被拒、重启不申领，只能 Get-Certificate
+W688	IR-KIT	2026-11-08	一个 OCSP 管理 cmdlet 都没有，吊销配置只能 GUI	V-1380	A580	done	OCSP 吊销配置无命令行入口
+W689	IR-KIT	2026-11-08	端点 200 不代表能应答，未配吊销恒 malformedRequest	V-1381	A580	done	200 只证 ISAPI 活着，要解响应体
+W690	IR-KIT	2026-11-08	CA 未配 AIA，verify 只走 CRL 不走 OCSP	V-1382	A580	done	verify 通过 ≠ OCSP 生效
+W691	IR-KIT	2026-11-08	OCSP 服务端零留痕，查不到不等于没人查	V-1383	A580	done	默认配置下 OCSP 请求服务端无痕
+W692	IR-KIT	2026-11-08	CR 写了不生效，felix 启动配置才是事实	V-1384	A581	done	felix 生效配置只在启动日志
+W693	IR-KIT	2026-11-08	felix 生效配置在 /var/log/calico/felix 的启动行	V-1385	A581	done	生效配置快照的落点
+W694	IR-KIT	2026-11-08	operator 秒级回滚手改 env，rollout 是空转	V-1386	A581	done	DS env 不是可写入口
+W695	IR-KIT	2026-11-08	本版无文件输出字段，枚举是 None/Continuous	V-1387	A581	done	CRD 枚举与缺失字段
+W696	IR-KIT	2026-11-08	pending 与 enforced 会分叉，是重新评估的签名	V-1388	A581	done	pending 分叉签名
+W697	IR-KIT	2026-11-08	flow API 无鉴权与 calico-apiserver 无关	V-1389	A581	done	无鉴权根因在 whisker-backend
+W698	IR-KIT	2026-11-08	iptables 数据面下 flow 记录恒空，是假零	V-1390	A582	done	iptables 下 flow 不产数据
+W699	IR-KIT	2026-11-08	CR 不生效与数据面无关，两种数据面同型	V-1391	A582	done	该字段不生效与数据面无关
+W700	IR-KIT	2026-11-08	数据面判据是 cali- 链与 bpf globals，不是驱动名	V-1392	A582	done	数据面切换怎么判
+W701	IR-KIT	2026-11-08	LKM 摘链让 proc/sysfs/kallsyms 一起失效	V-1393	A582	done	摘链使四源同时消失
+W702	IR-KIT	2026-11-08	ghostscan 对 LKM 摘链隐藏完全无感	V-1394	A582	done	ghostscan 对 LKM 隐藏召回 0
+W703	IR-KIT	2026-11-08	ghostscan 输出跨重启不稳定，基线必须同一次开机内取	V-1395	A582	done	扫描输出不能跨重启比
+W704	IR-KIT	2026-11-08	摘链模块只能靠重启清理	V-1396	A582	done	摘链样本的清理面
+W705	IR-KIT	2026-11-08	OCSP 吊销配置没有程序化通道，且本机无会话	V-1397	A582	done	吊销配置只能控制台 GUI
+W706	IR-KIT	2026-11-08	改 sys_call_table 在 5.15 上静默失效	V-1398	A584	done	改表无效：派发走 x64_sys_call
+W707	IR-KIT	2026-11-08	set_memory_rw 改表项直接 oops	V-1399	A584	done	改只读页：set_memory_rw 会 oops
+W708	IR-KIT	2026-11-08	detach_pid 隐藏成功但随即软锁并留名	V-1400	A584	done	pid 摘链的副作用与痕迹
+W709	IR-KIT	2026-11-08	kprobe 可用且命中原函数，改表无效	V-1401	A584	done	kprobe 对照：能挂上，改表无效
+W710	IR-KIT	2026-11-08	垃圾请求体回 malformedRequest 是应然	V-1402	A585	done	判「能应答」必须用真实请求解响应体
+W711	IR-KIT	2026-11-08	吊销配置落地后 Good 态闭环	V-1403	A585	done	Good 态：successful / Basic OCSP Response / good
+W712	IR-KIT	2026-11-08	吊销后 OCSP 仍报 good：Produced At 冻结 / 对应旧 CRL	V-1404	A585	done	good 推不出未吊销（缓存假阴性）
+W713	IR-KIT	2026-11-08	重启 OcspSvc 不刷缓存：ISAPI 内存缓存 / CRL 有效期	V-1405	A585	done	缓存位置：IIS ISAPI 扩展内存，非 OcspSvc 进程
+W714	IR-KIT	2026-11-08	带 nonce 默认被拒 unauthorized(6)：NONCE 默认关闭	V-1406	A585	done	nonce 语义：默认 unauthorized(6)，开启才忽略缓存
+W715	IR-KIT	2026-11-08	getconfig 多行输出致 certreq 挂死 180s（rc=124 / 0 字节）	V-1407	A585	done	CAConfig 写死 + Start-Job/Wait-Job -Timeout
+W716	IR-KIT	2026-11-08	User 模板重建 Subject：CN=ocsp-test-01 实际签成 CN=Administrator	V-1408	A585	done	造测试输入必须回读产物（Subject 被重建）
+W717	IR-KIT	2026-11-09	清 ISAPI 缓存后 revoked 闭环 + 两个刷新信号 + W3SVC 卡 StopPending 致 503	V-1409	A585	done	两态闭环：看 Produced At / This Update 两个刷新信号，W3SVC 卡 StopPending 须 Start-Service 恢复
+W718	IR-KIT	2026-11-09	query_log_limit 截到 1085 B：行数齐全推不出内容完整	V-1410	A586	done	判日志完整要数字节，不是数行
+W719	IR-KIT	2026-11-09	真 rootless 数据不在 /var/lib/containers：按 rootful 路径找必假零（订正 V-340）	V-1411	A586	done	rootless 改查 ~/.local/share/containers + uid_map
+W720	IR-KIT	2026-11-09	OCSP 缓存窗口由 CRL 有效期定：MaxAge / RefreshRate 都缩不了	V-1412	A586	done	缓存窗口看 CRL 有效期，不看 HTTP 头
+W721	IR-KIT	2026-11-09	SigningFlags 0x100 启用 NONCE 绕缓存；unauthorized 多因归一（补强 V-1406）	V-1413	A586	done	实时看 nonce 回带，unauthorized 不单一归因
+W722	IR-KIT	2026-11-09	CAB / MSI 有签名 ≠ 校验通过：签名链三门 + 落点口径	V-1414	A586	done	分三层写签名结论，CAB 查尾部 / MSI 查 OLE 内部流
+W723	IR-KIT	2026-11-09	BPF LSM 检测面可见 ≠ 行为面生效（NOTE / 检测面 PASS）	V-1415	A586	done	判生效看行为臂 + 活动 LSM 栈，不看 prog / pin
+W724	IR-KIT	2026-11-09	断言器假 PASS：audit_lines 增长全是检查命令自身（纪律 18）	V-1416	A586	done	断言前先剔命令自身事件，看目标事件类型与 deny 计数
+W725	IR-KIT	2026-11-09	kprobe 改参数造成行为分叉（open_fd=-1 / EBADF），补强 A584 / V-1401	V-1417	A586	done	判行为面看返回值 / errno，override() 有双限
+W726	IR-KIT	2026-11-09	pid 稳定隐藏成立：只改 d_reclen 输出面，任务3 PASS（补强 V-1316）	V-1418	A586	done	隐藏只改枚举输出面，用旁路枚举器做 ground truth
+W727	IR-KIT	2026-11-09	FlowLogsEnabled 生效证据在 attach 行；HTTP 200 ≠ 有数据	V-1419	A586	done	查 attach 行 + 阳性对照 >0 条，/whisker-backend/flows 才是数据路径
+W728	IR-KIT	2026-11-09	rawlog_dir 有逐条 IMAP 但 A1 LOGIN 明文口令不落 .in	V-1420	A587	done	有 rawlog 不等于凭据可见，写逐条命令须注明 LOGIN 截断
+W729	IR-KIT	2026-11-09	M7 rejoin 旧 0/30 全丢弃、新 10/10 保留、面板两次假象	V-1421	A587	done	判数据有没有丢必须 /get 真实读取，不取面板快照
+W730	IR-KIT	2026-11-09	operator 双假成功本轮部分重建，订正 v2.10.42 Pod 全未重建	V-1422	A587	done	判是否真重建读 creationTimestamp/AGE 逐 pod 比对，不照抄旧结论
+W731	IR-KIT	2026-11-09	MSP 与 MSI 魔数同为 d0cf11e0，判型靠 msiinfo 4 表与 PATCH_CAB；引用补丁号注明取自 file 还是 msiinfo	V-1423	A588	done	MSP/MSI 判型
+W732	IR-KIT	2026-11-09	AuditFilter 默认 0；置 0x4 后 OCSP 请求审计落 Security 5125，不是 OnlineResponder 通道	V-1424	A588	done	OCSP 事件留痕位掩码
+W733	IR-KIT	2026-11-09	MaxNumOfRequestEntries 生效要改值 + 重启 W3SVC；双条目被拒是 200 + 5B	V-1425	A588	done	OCSP 条目上限与重启顺序
+W734	IR-KIT	2026-11-09	供应链认证头四类形态，grep Bearer/Basic 会漏 gem/cargo 裸 token	V-1426	A588	done	供应链认证头形态
+W735	IR-KIT	2026-11-09	审计日志三态假零：写满静默 / 限长截断 / 轮转不归零	V-1427	A588	done	审计日志假零
+W736	IR-KIT	2026-11-09	lsm=...,bpf 激活后 BPF LSM 行为面成立；两处假零（动态 trigger / map 按名字取错）	V-1428	A589	done	BPF LSM 行为面
+W737	IR-KIT	2026-11-09	bpf_override_return 白名单在 error_injection/list；getpid 4135→4242 可逆	V-1429	A589	done	override 白名单路径
+W738	IR-KIT	2026-11-09	K8S 数据面切换入口在 Installation；kube-proxy 被禁用时切 Iptables 会 ClusterIP 黑洞	V-1430	A590	done	K8S 数据面切换
+W739	IR-KIT	2026-11-09	syslog 模式轮转：logrotate 因 /var/log 权限静默跳过；mv+HUP 后新文件按需创建	V-1431	A590	done	syslog 轮转
+W740	IR-KIT	2026-11-09	forget_cluster_node 要 stop_app 前置、恢复要 reset+join；join 的 node_not_running 是噪音	V-1432	A590	done	MQ forget_cluster_node
+W741	IR-KIT	2026-11-09	TongWeb 授权只校验 end_date 且仅启动时校验一次，启动后改回真实时间仍继续服务	V-1433	A591	done	信创中间件授权
+W742	IR-KIT	2026-11-09	TongWeb 默认 HTTP 8088（无 Server 头）、管理台 9060 强制 HTTPS，命令行四参数可判型	V-1434	A591	done	TongWeb 落地形态
+W743	IR-KIT	2026-11-09	TongWeb 应用层三层假零（server.log 不记请求 / access log 默认关 / audit.log 密文），只有内核 execve 兜底	V-1435	A591	done	TongWeb 取证
+W744	IR-KIT	2026-11-09	TongWeb server.log 是日期文件硬链接别名，删主名不影响写入与留存	V-1436	A591	done	TongWeb 日志链
+W745	IR-KIT	2026-11-09	时间回拨五痕迹 + audit 轮转把证据挤进 .1（只读当前 audit.log 会假零）+ ir_time 不覆盖 adjtimex	V-1437	A591	done	时间回拨取证
+W746	IR-KIT	2026-11-09	行尾双 CR 造出假 TABLE_GAP，seam_check 三态实测无盲区	V-1438	A592	done	取证工具链与元判据
+W747	IR-KIT	2026-11-09	su 指令让 logrotate 在 775 父目录真轮转，skipping 两种同词不同义	V-1439	A593	done	取证工具链与元判据
+W748	IR-KIT	2026-11-09	先启用 kube-proxy 再切 Iptables 则 ClusterIP 可用，黑洞根因是没人建规则	V-1440	A593	done	取证工具链与元判据
+W749	IR-KIT	2026-11-09	TongWeb 配置落点与密文凭据，三层假零的配置根因	V-1441	A593	done	取证工具链与元判据
+W750	IR-KIT	2026-11-09	rsyslog FileCreateMode 只改 mode，imfile 跟随改名+新建同名轮转	V-1442	A594	done	取证工具链与元判据
+W751	IR-KIT	2026-11-09	TongWeb 改回真实时间后应用上下文再撞 license 报错，主进程仍在服务	V-1443	A594	done	Web / 应用
+W752	IR-KIT	2026-11-09	时间回拨 syscall 分流、小幅回拨不轮转、麒麟无 VMware Tools 致 soft 关机超时	V-1444	A594	done	取证工具链与元判据
+W753	IR-KIT	2026-11-09	seam_check 编号/重复块三态一致，孤立反引号致列数误报	V-1445	A594	done	取证工具链与元判据
+W754	IR-KIT	2026-11-09	复盘清单会产生反向假零：已做项被列为待办，查重须四级回查	V-1446	A595	done	取证工具链与元判据
+W755	IR-KIT	2026-11-09	TongWeb 管理台审计：运行期 0 增长、停服才落 1 行密文	V-1447	A596	done	Web / 应用
+W756	IR-KIT	2026-11-09	Calico 切换 4.7~5.8 s、conntrack 残留方向与组件重建面	V-1448	A596	done	容器与 K8s
+W757	IR-KIT	2026-11-09	仲裁队列 leader 11 s 重选、forget --offline 的适用边界与回群补副本	V-1449	A596	done	消息队列 / MQ
+W758	IR-KIT	2026-11-09	审计增量必须做不操作对照臂；管理台登录前端 RSA 不可明文重放	V-1450	A597	done	取证工具链与元判据
+W759	IR-KIT	2026-11-10	审计粒度与探针到达层	V-1451	A598	done	取证工具链与元判据
+W760	IR-KIT	2026-11-10	致远 V5 日志布局与停服改配置	V-1452	A598	done	取证工具链与元判据
+W761	IR-KIT	2026-11-10	审计增量归因与启停剥离	V-1453	A599	done	取证工具链与元判据
+W762	IR-KIT	2026-11-10	TongWeb 审计明文读取与离线解密	V-1454	A600	done	取证工具链与元判据
+W763	IR-KIT	2026-11-10	取证动作自污染与快照纪律	V-1455	A601	done	取证工具链与元判据
+W764	IR-KIT	2026-11-10	验证码状态污染与假零识别	V-1456	A602	done	取证工具链与元判据
+W765	IR-KIT	2026-11-10	TongWeb 四账户权限矩阵	V-1457	A603	done	取证工具链与元判据
+W766	IR-KIT	2026-11-10	审计增量判据与文件重建订正	V-1458	A604	done	取证工具链与元判据
+W767	IR-KIT	2026-11-10	A7 全集群停机 --offline 抢救路径	V-1459	A605	done	中间件与集群恢复
+W768	IR-KIT	2026-11-10	A7 抢救后仲裁队列数据面读数	V-1460	A606	done	中间件与集群恢复
+W769	IR-KIT	2026-11-10	靶机重开后的连接地址适配	V-1461	A607	done	取证工具链与元判据
+W770	IR-KIT	2026-11-10	官方 Linux 二进制包工具集分层与 V-548 适用范围订正	V-1462	A608	done	数据库
+W771	IR-KIT	2026-11-10	MySQL 5.7.44 默认取证面与认证失败留痕	V-1463	A609	done	数据库
+W772	IR-KIT	2026-11-10	口令在 general_log 与 binlog 的相反形态	V-1464	A610	done	数据库
+W773	IR-KIT	2026-11-10	general_log 自写不对称与载体选择	V-1465	A611	done	数据库
+W774	IR-KIT	2026-11-10	Oracle MySQL 客户端 history（B2 闭环）	V-1466	A612	done	数据库
+W775	IR-KIT	2026-11-10	--defaults-file 客户端假零与双证据判活	V-1467	A613	done	数据库
+W776	IR-KIT	2026-11-10	一主两从拓扑、复制数据面与 master.info 凭据面	V-1468	A614	done	数据库
+W777	IR-KIT	2026-11-10	从库重放的事务边界形态与 ROW binlog 离线解码	V-1469	A615	done	数据库
+W778	IR-KIT	2026-11-10	暂停/恢复复制的延迟判读与自动补齐	V-1470	A616	done	数据库
+W779	IR-KIT	2026-11-10	离线工具锁、外层返回码与停服正样本	V-1471	A617	done	数据库
+W780	IR-KIT	2026-11-10	myisamchk error 140 边界与正样本反转	V-1472	A618	done	数据库
+W781	IR-KIT	2026-11-10	UDF 全链与四载体留痕（含正样本 .so 自编译）	V-1473	A619	done	数据库
+W782	IR-KIT	2026-11-10	LOAD_FILE 静默 NULL 与 secure_file_priv 两臂	V-1474	A620	done	数据库
+W783	IR-KIT	2026-11-10	OUTFILE 产物权限与白名单目录边界	V-1475	A621	done	数据库
+W784	IR-KIT	2026-11-10	general_log 任意路径写文件与头三行指纹	V-1476	A622	done	数据库
+W785	IR-KIT	2026-11-10	NO_AUTO_CREATE_USER 两臂与后门账户证据面	V-1477	A623	done	数据库
+W786	IR-KIT	2026-11-10	触发器/事件持久化与调度器状态位	V-1478	A624	done	数据库
+W787	IR-KIT	2026-11-10	performance_schema 回溯边界与探针自匹配	V-1479	A625	done	数据库
+W788	IR-KIT	2026-11-10	mysqld 属主与 plugin_dir 前置判定	V-1480	A626	done	数据库
+W789	IR-KIT	2026-11-10	8.4 工具链与直接可跑性	V-1481	A627	done	数据库
+W790	IR-KIT	2026-11-10	8.4 默认 binlog 与文件名形态	V-1482	A628	done	数据库
+W791	IR-KIT	2026-11-10	8.4 认证失败留痕两臂（verbosity 2/3）	V-1483	A629	done	数据库
+W792	IR-KIT	2026-11-10	8.4 事件默认执行与行数实测	V-1484	A630	done	数据库
+W793	IR-KIT	2026-11-10	8.4 mysql.ibd 与 .MYD 缺失	V-1485	A631	done	数据库
+W794	IR-KIT	2026-11-10	8.4 GRANT 语法与 caching_sha2 哈希	V-1486	A632	done	数据库
+W795	IR-KIT	2026-11-10	8.4 UDF 链与 mysql.func 列变更	V-1487	A633	done	数据库
+W796	IR-KIT	2026-11-10	8.4 local_infile 与 X Plugin 33060	V-1488	A634	done	数据库
+W797	IR-KIT	2026-11-10	8.0.45 三版本混合态总判据	V-1489	A635	done	数据库
+W798	IR-KIT	2026-11-10	8.0 mysql_native_password 三态与哈希双形态	V-1490	A636	done	数据库
+W799	IR-KIT	2026-11-10	8.0 mysql.func 列结构（ret 仍在）	V-1491	A637	done	数据库
+W800	IR-KIT	2026-11-10	8.0 认证失败 error.log 三态两臂	V-1492	A638	done	数据库
+W801	IR-KIT	2026-11-10	8.0 默认变量面与事件 68 秒臂	V-1493	A639	done	数据库
+W802	IR-KIT	2026-11-10	8.0 UDF 链、进程树与 webshell 指纹	V-1494	A640	done	数据库
+W803	IR-KIT	2026-11-10	8.0 mysql.ibd 字符串级读取与 GRANT 1064	V-1495	A641	done	数据库
+W804	IR-KIT	2026-11-10	8.0 认证变量、ldd 与 33060	V-1496	A642	done	数据库
+W805	IR-KIT	2026-11-10	history_long 环形 FIFO 与重启清空	V-1497	A643	done	数据库
+W806	IR-KIT	2026-11-10	mysql.ibd 页级定位（9 页 / 非标准页头）	V-1498	A644	done	数据库
+W807	IR-KIT	2026-11-10	plugin_dir 父路径 x 权限对照臂	V-1499	A645	done	数据库
+W808	IR-KIT	2026-11-10	--skip-grant-tables 提权四载体	V-1500	A646	done	数据库
+W809	IR-KIT	2026-11-10	破坏性臂带凭据复原与归零复验	V-1501	A647	done	数据库
+W810	IR-KIT	2026-11-10	TongWeb 授权冷启动与回拨起服	V-1502	A648	done	数据库
+W811	IR-KIT	2026-11-10	MQ quorum leader 重选与 Term	V-1503	A649	done	数据库
+W812	IR-KIT	2026-11-10	MQ 在线成员收缩对照	V-1504	A650	done	数据库
+W813	IR-KIT	2026-11-10	MQ 消息计数延迟与静置对照	V-1505	A651	done	数据库
+W814	IR-KIT	2026-11-10	MQ 工具链跨发行版差异	V-1506	A652	done	数据库
+W815	IR-KIT	2026-11-10	TongWeb 验证码阈值六次臂	V-1507	A653	done	数据库
+W816	IR-KIT	2026-11-10	TongWeb 审计文件重建与静置对照	V-1508	A654	done	数据库
+W817	IR-KIT	2026-11-10	K8S conntrack 正样本与 pod IP 过滤	V-1509	A655	done	数据库
+W818	IR-KIT	2026-11-10	K8S Calico namespace 与冷启动震荡	V-1510	A656	done	数据库
+W819	IR-KIT	2026-11-10	GTID 双实例与 FILE+POS 对照臂	V-1511	A657	done	数据库
+W820	IR-KIT	2026-11-10	半同步插件与 yes_tx 量化	V-1512	A658	done	数据库
+W821	IR-KIT	2026-11-10	MGR 插件加载与组建前置	V-1513	A659	done	数据库
+W822	IR-KIT	2026-11-10	TongWeb 审计配置只读三账户对照	V-1514	A660	done	数据库
+W823	IR-KIT	2026-11-10	TongWeb result 三臂筛选	V-1515	A661	done	数据库
+W824	IR-KIT	2026-11-10	K8S 多 Service 并发与归零复验	V-1516	A662	done	数据库
