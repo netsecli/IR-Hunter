@@ -1,0 +1,93 @@
+# 运行期与构建产物（不入库）
+__pycache__/
+*.pyc
+*.pyo
+
+# 开发态构建与案件数据（含真实主机名/账号的证据，绝不入库）
+app/_build/
+app/_cases/
+app/_probe_pkg/
+app/cases/
+eval/out/
+eval/verify_release_*/
+
+# 出包中间产物与发布物（zip 体积大且可复算）
+release/build/
+release/out/
+
+# ★ 密钥与运行期工作区 —— 绝不入库
+*.dpapi
+mcp_proto/_work/
+mcp_proto/_probe_work/
+modelcfg_proto/_demo*/
+gate_proto/_demo/
+
+# 探针 / 自证输出（可重新生成）
+mcp_proto/sel*.txt
+mcp_proto/err_selftest.txt
+eval/archive/
+
+# ★ NIST 基准镜像（RM#2 485 MB + PC 镜像 5.43 GB，可从官方重新下载，sha256 记在覆盖对照.md 里）
+eval/nist_cfreds/images/
+# ★ 从 PC 镜像抽出的 .evtx（真实第三方主机日志，绝不入库）
+eval/nist_cfreds/pc_evtx/
+
+# ★ 真实 .evtx 取证样本（33 MB，宿主机真实日志，含本机账户/活动痕迹，绝不入库）
+#    用 wevtutil epl 可随时重新导出
+eval/evtx_probe/
+
+# ===== 2026-12-11 起启用 git 版本控制后补充 =====
+# ★ 手工备份文件（改为 git 承担版本管理，不再入库）
+*.bak
+*.bak-*
+*.bak-*/
+.bak-*
+app/.bak-*
+
+# ★ 鉴权数据（账号/会话/登录限流）与运行期数据库 —— 绝不入库
+app/_auth/
+app/_auth/*
+*.db
+*.db-wal
+*.db-shm
+
+# ★ 案件数据与备份（含真实主机名/账号/IOC，绝不入库）
+app/_cases/
+app/_cases.bak-*/
+app/cases.bak-*/
+
+# 临时与中间目录
+_backups/
+_tmp/
+.tmp/
+logs/
+_auth_*_result.txt
+
+# 打包产物
+*.zip
+release/*.zip
+build/
+dist/
+
+# ★ release/qa 下的解包/烟雾测试产物（exe+dll 数百 MB，可随时重新解压复核，不入库）
+release/qa/**/irhunter.exe
+release/qa/**/_internal/
+release/qa/**/full_extract/
+release/qa/**/lite_extract/
+release/qa/**/extract*/
+release/qa/**/*.dll
+release/qa/**/*.pyd
+release/qa/**/*.so
+release/qa/**/auth/
+release/qa/**/users.json
+release/qa/**/sessions.json
+release/qa/**/login_rate.json
+
+# ★ 测试用案件数据与真实日志（含真实主机名/账号/取证日志，绝不入库）
+release/qa/**/cases/
+*.evtx
+*.evt
+*.bak.*
+
+# 临时测试目录（禁止入库：临时库/临时鉴权/临时案例根）
+_test_*/

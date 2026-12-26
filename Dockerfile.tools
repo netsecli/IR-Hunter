@@ -1,0 +1,33 @@
+# 猎影 IR-Hunter · 应急工具链镜像（纯工具，不含平台）
+# v1.4.7：工具服务化 —— 容器内跑 /opt/toolsvc/server.py，平台经内部 HTTP 调用
+# 说明：Debian 源在本环境不可达，故不装系统 ssh，改用 paramiko 做 SSH 通道（更稳，口令/密钥都支持）
+FROM python:3.12-slim
+ENV LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONUNBUFFERED=1 TZ=Asia/Shanghai
+RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+RUN pip install --no-cache-dir -i https://mirrors.aliyun.com/pypi/simple/ paramiko pywinrm requests-ntlm python-evtx \
+ && rm -rf /root/.cache/pip
+COPY release/build/vendor/ir-kit-work/ /opt/ir-kit-work/
+# ★ 工具链补丁：kit 是猎影包产物（release/build 被 gitignore），改过的脚本必须显式覆盖进来，
+#   否则重建镜像会把修复丢掉（2026-12-13 实测：ir_remote_run 缺 ssh 回拷）。
+COPY tools/kit-patches/ir_remote_run.py /opt/ir-kit-work/skills/incident-response/scripts/ir_remote_run.py
+# ★ v1.5：Windows 采集载荷（.ps1 是下发到 Windows 靶机的脚本，不能裁剪）
+COPY tools/kit-patches/01-triage-win.ps1 /opt/ir-kit-work/skills/incident-response/scripts/01-triage-win.ps1
+# ★ v1.5.37：evtlog 单通道超时补丁
+COPY tools/kit-patches/ir_evtlog_collect.ps1 /opt/ir-kit-work/skills/incident-response/scripts/ir_evtlog_collect.ps1
+# ★ 工具镜像补 busybox（宿主机 /usr/bin/busybox 是静态链接，直接拷进包内 bin/）：
+#   采集脚本优先用「包内独立副本」做交叉验证通道；python:slim 本身没有 ps/ss/busybox，
+#   而本环境 Debian 源不可达（apt 502），只能这样补。
+# ★ 脚本按 "$(dirname $0)/../bin/busybox" 找包内副本 ⇒ 必须落在 skills/incident-response/bin/
+COPY tools/kit-patches/busybox /opt/ir-kit-work/skills/incident-response/bin/busybox
+RUN chmod 0755 /opt/ir-kit-work/skills/incident-response/bin/busybox && ln -sf /opt/ir-kit-work/skills/incident-response/bin/busybox /usr/local/bin/busybox
+# 工具层单源 + 门禁核心（ir_mcp_server 启动即 import gate_proto，缺了起不来）
+COPY gate_proto/ /opt/gate_proto/
+COPY mcp_proto/ir_mcp_server.py /opt/toolsvc/
+COPY app/paths.py /opt/app/paths.py
+COPY tools/toolsvc/server.py /opt/toolsvc/
+ENV IR_PKG_ROOT=/opt/ir-kit-work \
+    PYTHONPATH=/opt/toolsvc:/opt/app \
+    IR_TOOL_PORT=8100
+WORKDIR /cases
+EXPOSE 8100
+CMD ["python", "/opt/toolsvc/server.py"]

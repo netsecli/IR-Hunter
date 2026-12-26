@@ -1,0 +1,22 @@
+# v1.3.0 构建上下文（staging = git archive 干净源 + vendor）：
+# 只排除与镜像无关的目录，不排任何 .sh/.ps1/.py（脚本红线）
+# v1.4.7：tools/ 只放行 tools/toolsvc/（工具服务要进工具镜像）
+.git/
+__pycache__/
+*.pyc
+*.pyo
+*.bak-*
+docs/
+eval/
+skills/
+tools/*
+!tools/toolsvc/
+!tools/toolsvc/**
+!tools/kit-patches/
+!tools/kit-patches/**
+licensing/
+_iris_tmp/
+_build_tmp/
+_test_*/
+release/qa/
+release/out/
