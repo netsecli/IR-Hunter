@@ -58,7 +58,7 @@
 
 ### 预构建镜像（GHCR，推荐）
 
-`ash
+`ash
 docker pull ghcr.io/netsecli/irhunter:1.6.6
 docker pull ghcr.io/netsecli/irhunter-tools:1.6.6
 `
